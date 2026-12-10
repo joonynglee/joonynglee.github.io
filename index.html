@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joonyoung Lee Portfolio</title>
+<meta name="description" content="Joonyoung Lee, mechanical engineering student at Waseda University. CFD research, projects, experience and contact.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  precise and quiet, like a well-made engineering drawing set; one fancy, real thing
+   IDEA   a drawing sheet + CAE viewport: hairline rules, title block, figures with axes and a colour bar
+   PICTURE a live potential-flow solution around a Joukowski airfoil (cool-warm speed field, streamlines, particles)
+   COLOUR white paper, graphite ink, faint drafting grid, cool-warm CFD colormap; the warm red is the single UI accent
+   TYPE   IBM Plex Sans for text and titles, IBM Plex Mono only for numbers, units and coordinates
+   LAYOUT name + title block across the top, full-width viewport under it; sheets below on a 12-column grid; phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1013);--paper:light-dark(#fbfcfd,#11161a);--ink:light-dark(#11171c,#e7ecef);--mute:light-dark(#5b6670,#9aa6b0);--rule:light-dark(#d5dbe0,#28313a);--hair:light-dark(#e8ecef,#1b2228);--acc:light-dark(#c0392b,#f0806f);--cool:light-dark(#3b4cc0,#8fa6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:8px}
+h3{font-size:20px}
+p{margin:0 0 14px}
+a{color:var(--ink);text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--acc)}
+.mono,.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.w{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.sec{padding:80px 0 40px}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 48px;align-items:end;padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:36px}
+.shead p{color:var(--mute);margin:0;max-width:62ch}
+@media(max-width:760px){.shead{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{border-bottom:1px solid var(--rule);background:var(--bg)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;min-height:60px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:600}
+.brand svg{width:28px;height:28px}
+.nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px}
+.nav a{text-decoration:none;color:var(--mute);padding:8px 0}
+.nav a:hover{color:var(--ink)}
+</style>
+<header class="bar">
+  <div class="w">
+    <a class="brand" href="#home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x=".5" y=".5" width="27" height="27" fill="none" stroke="currentColor"/><path d="M4 17C9 9 17 8 24 12C17 13 10 15 4 17Z" fill="currentColor"/></svg>Joonyoung Lee</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main data-view="home">
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px;padding:56px 0 32px;align-items:end}
+.id{display:flex;gap:22px;align-items:center;margin-bottom:22px}
+.id img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:1px solid var(--rule);flex:none}
+.top h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.03em;line-height:1}
+.role{font-size:18px;max-width:52ch;margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);background:var(--bg)}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.fill:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink);font-size:14.5px}
+.tb div{padding:9px 12px 10px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tb div:nth-child(2n){border-right:0}
+.tb div:last-child{border-bottom:0}
+.tb span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3;margin-bottom:2px}
+.tb b{font-weight:500}
+.tb .wide{grid-column:1/-1;border-right:0}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);align-items:start}}
+</style>
+<div class="w">
+  <section class="top">
+    <div>
+      <div class="id"><img src="data:image/jpeg;base64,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" alt="Portrait of Joonyoung Lee"><div><h1>Joonyoung Lee</h1></div></div>
+      <p class="role">Mechanical engineering student at Waseda University. I build meshes and run flow simulations in Prof. Kenji Takizawa's computational fluid–structure interaction lab, and I'm looking for aerospace or automotive R&amp;D internships.</p>
+      <div class="cta">
+        <a class="btn fill" href="#work">See the work</a>
+        <a class="btn" href="https://www.linkedin.com/in/joonyoung-lee-mechaero/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#summary">2-minute summary</a>
+      </div>
+    </div>
+    <div class="tb">
+      <div><span>Degree</span><b>B.Eng. Mechanical Engineering</b></div>
+      <div><span>School</span><b>Waseda University, EBSE</b></div>
+      <div><span>Minor</span><b>Aerospace Eng. &amp; Applied Mechanics</b></div>
+      <div><span>Graduating</span><b class="num">Sep 2028</b></div>
+      <div><span>Research</span><b>T★AFSM, Prof. K. Takizawa</b></div>
+      <div><span>Focus</span><b>CFD, moving meshes, IGA</b></div>
+      <div><span>Languages</span><b>Korean, English, Japanese</b></div>
+      <div><span>Based in</span><b>Tokyo, Japan</b></div>
+      <div class="wide"><span>Looking for</span><b>Aerospace / automotive R&amp;D internship: aerodynamics, CAE</b></div>
+    </div>
+  </section>
+</div>
+
+<style>
+.vpw{padding-bottom:12px}
+.vp{position:relative;height:clamp(300px,40vw,470px);background:#0e1216;border:1px solid var(--ink);overflow:hidden}
+.vp canvas,.vp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vp svg text{font:12.5px "IBM Plex Mono",ui-monospace,monospace;fill:#0e1216;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:3px}
+.vp .lbl{position:absolute;left:12px;top:12px;background:rgba(10,13,16,.78);color:#e8edf1;font:12.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;padding:7px 10px;border:1px solid rgba(255,255,255,.14);max-width:calc(100% - 24px)}
+.vnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:13.5px;color:var(--mute);padding-top:10px}
+.vnote button{font:inherit;color:var(--ink);background:none;border:1px solid var(--rule);min-height:36px;padding:0 12px;cursor:pointer}
+.vnote button:hover{border-color:var(--acc)}
+@media(max-width:600px){.vp .lbl{font-size:11.5px}}
+</style>
+<div class="w vpw">
+  <div class="vp" id="vpbox">
+    <canvas id="field"></canvas><canvas id="parts"></canvas><svg id="ov" aria-hidden="true"></svg>
+    <div class="lbl">Potential flow · Joukowski airfoil · α = <span id="aval">6</span>° · Kutta condition</div>
+  </div>
+  <div class="vnote"><span>Computed live in your browser from the analytic solution: colour = speed |u|/U∞, lines = streamlines. An illustration, not lab data; my lab CFD is below.</span><span><button id="am" type="button">α −2°</button> <button id="ap" type="button">α +2°</button></span></div>
+</div>
+
+<style>
+.sheet{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 48px;padding:36px 0;border-bottom:1px solid var(--rule)}
+.sheet:last-child{border-bottom:0}
+.sfig{position:relative;padding-bottom:24px;border:1px solid var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:20px 20px;display:block;text-decoration:none}
+.sfig .cap{position:absolute;left:0;bottom:0;font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);background:var(--paper);border-top:1px solid var(--rule);border-right:1px solid var(--rule);padding:3px 8px}
+.sfig .ph{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;border-bottom:1px solid var(--ink)}
+.sfig .ph.fit{object-fit:contain}
+.art{display:block;aspect-ratio:5/3;--ai:var(--ink);--am:var(--mute);--ab:var(--bg);--aa:var(--acc)}
+.art svg{width:100%;height:100%;display:block}
+.art text{font:13px "IBM Plex Sans",system-ui,sans-serif;fill:var(--am)}
+.art text.k{fill:var(--ai);font-weight:600}
+.kind{font-size:13.5px;color:var(--acc);margin-bottom:6px}
+.sheet h3{font-size:24px;margin-bottom:10px}
+.sheet p{color:var(--ink);max-width:56ch}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);margin:18px 0 20px}
+.spec div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.spec b{display:block;font:500 20px/1.25 "IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}
+.spec span{font-size:13px;color:var(--mute)}
+.open{font-weight:500}
+@media(max-width:820px){.sheet{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="w">
+<section class="sec" id="work">
+  <div class="shead"><h2>Selected work</h2><p>Two lab studies, a competition proposal and a course build. Each opens into a full write-up with method, my part, results and what I changed.</p></div>
+
+  <article class="sheet">
+    <a class="sfig" href="#clark-y"><img class="ph" src="img/clark-y-deep-stall.jpg" alt="CFD flow field around the Clark-Y airfoil in deep stall, with vortices shed downstream" loading="lazy"><span class="cap">Fig. 1 · Clark-Y in deep stall, ParaView</span></a>
+    <div>
+      <div class="kind">Research · Takizawa Lab · Sep 2026 – ongoing</div>
+      <h3>Clark-Y airfoil through stall</h3>
+      <p>I built a 24-zone mesh and ran one rotating-mesh CFD simulation that pitches a Clark-Y from 0° to 60°, capturing attached flow, trailing-edge separation, vortex shedding, stall and deep stall in a single run.</p>
+      <div class="spec">
+        <div><b>≈ 21°</b><span>stall angle, pitching up</span></div>
+        <div><b>1 run</b><span>instead of 5 fixed-angle cases</span></div>
+        <div><b>12,638</b><span>IGA elements</span></div>
+        <div><b>5,000</b><span>time steps, 0.012° each</span></div>
+      </div>
+      <a class="open" href="#clark-y">Open project →</a>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <a class="sfig" href="#counter-drone"><span class="art" data-art="chain"></span><span class="cap">Fig. 2 · System concept</span></a>
+    <div>
+      <div class="kind">Military competition · ROK Army 5th Corps · 2024</div>
+      <h3>Non-kinetic counter-drone concept</h3>
+      <p>With a fellow soldier I wrote a proposal to bring down small drones by injecting EMI into the IMU-to-flight-controller bus, built on peer-reviewed NDSS 2023 research, with a detect–identify–neutralize chain around it.</p>
+      <div class="spec">
+        <div><b>Top 10 / ~23</b><span>division round</span></div>
+        <div><b>Commendation</b><span>Division Commander</span></div>
+        <div><b>25 ms</b><span>to control loss, per source study</span></div>
+        <div><b>~150–310 kW</b><span>at 100 m: the limit we flagged</span></div>
+      </div>
+      <a class="open" href="#counter-drone">Open project →</a>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <a class="sfig" href="#orifice-venturi"><img class="ph" src="img/orifice-venturi-velocity-crop.jpg" alt="Velocity magnitude in the orifice pipe (top) and Venturi pipe (bottom) at the same instant" loading="lazy"><span class="cap">Fig. 3 · Velocity, orifice (top) vs Venturi, t = 10 s</span></a>
+    <div>
+      <div class="kind">Research onboarding · Takizawa Lab · Spring 2026</div>
+      <h3>Orifice vs. Venturi CFD</h3>
+      <p>My first lab simulation: the full path from mesh to solver to a LaTeX report. Vortices from the orifice's sharp edge filled the downstream pipe; in the Venturi they stayed near the throat.</p>
+      <div class="spec">
+        <div><b>1.85 × 10⁵</b><span>Reynolds number</span></div>
+        <div><b>≈ 4×</b><span>shallower pressure dips, Venturi</span></div>
+      </div>
+      <a class="open" href="#orifice-venturi">Open project →</a>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <a class="sfig" href="#lf-robot"><img class="ph fit" src="img/lf-robot-finished-thumb.jpg" alt="The finished line-following robot with a heart-shaped velcro strap on top" loading="lazy"><span class="cap">Fig. 4 · The finished robot</span></a>
+    <div>
+      <div class="kind">Course project · Mechatronics Laboratory · Waseda</div>
+      <h3>Line-following robot from logic gates</h3>
+      <p>No microcontroller: two IR sensors, NAND logic, an S-R latch as one bit of memory, MOSFET drivers and a 555 PWM board I designed in KiCad.</p>
+      <div class="spec">
+        <div><b>29 s</b><span>3 laps, 3rd of 8</span></div>
+        <div><b>114.7 → 38.2</b><span>gear ratio</span></div>
+      </div>
+      <a class="open" href="#lf-robot">Open project →</a>
+    </div>
+  </article>
+</section>
+</div>
+
+<style>
+.gantt{margin-bottom:40px}
+.gr{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--rule);min-height:44px}
+.gr .nm{font-size:14.5px;padding:6px 12px 6px 0;line-height:1.3}
+.gr .nm small{display:block;color:var(--mute);font-size:12.5px}
+.trk{position:relative;height:44px;background-image:linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:10% 100%}
+.bx{position:absolute;top:14px;height:16px;background:var(--ink)}
+.bx.acc{background:var(--acc)}
+.bx.ghost{background:repeating-linear-gradient(135deg,var(--rule) 0 4px,transparent 4px 8px);border:1px solid var(--rule)}
+.bx.dash{background:none;border:1.5px dashed var(--ink)}
+.now{position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid var(--acc)}
+.axis .trk{height:30px;background:none}
+.axis .trk span{position:absolute;top:6px;transform:translateX(-50%);font:12.5px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute)}
+.axis .nm{font-size:12.5px;color:var(--mute)}
+.axis .trk span:first-child{transform:none}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.rl{padding:18px 0;border-bottom:1px solid var(--rule)}
+.rl .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.rl h3{font-size:18px}
+.rl .d{font:13px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);white-space:nowrap}
+.rl .o{color:var(--mute);font-size:14.5px;margin:2px 0 8px}
+.rl ul{margin:0;padding-left:18px;font-size:15px}
+.rl li{margin-bottom:4px}
+.rl.wide{grid-column:1/-1}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.gal figure{margin:0;border:1px solid var(--ink);background:var(--paper)}
+.gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;cursor:zoom-in;border-bottom:1px solid var(--rule)}
+.gal figcaption{padding:8px 10px;font-size:13px;color:var(--mute);line-height:1.4}
+.gnote{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.gr{grid-template-columns:minmax(0,1fr)}.gr .nm{padding:8px 0 0}.axis .nm{display:none}.axis .trk span:nth-child(even){display:none}.roles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="w">
+<section class="sec" id="experience">
+  <div class="shead"><h2>Experience</h2><p>Study, service, research, teaching and clubs on one time axis. The hatched stretch is my leave from Waseda for mandatory military service.</p></div>
+  <div class="gantt">
+    <div class="gr axis"><div class="nm">Year</div><div class="trk"><span style="left:0%">2019</span><span style="left:10%">2020</span><span style="left:20%">2021</span><span style="left:30%">2022</span><span style="left:40%">2023</span><span style="left:50%">2024</span><span style="left:60%">2025</span><span style="left:70%">2026</span><span style="left:80%">2027</span><span style="left:90%">2028</span></div></div>
+    <div class="gr"><div class="nm">IB Diploma<small>Horizon Japan Intl. School</small></div><div class="trk"><i class="bx" style="left:5%;width:30%"></i></div></div>
+    <div class="gr"><div class="nm">B.Eng. Mechanical Eng.<small>Waseda University</small></div><div class="trk"><i class="bx" style="left:36.7%;width:10%"></i><i class="bx ghost" style="left:46.7%;width:20%"></i><i class="bx" style="left:66.7%;width:12.5%"></i><i class="bx dash" style="left:79.2%;width:17.5%"></i></div></div>
+    <div class="gr"><div class="nm">Assistant drill instructor<small>ROK Army, 5th Infantry Division</small></div><div class="trk"><i class="bx" style="left:46.7%;width:15%"></i></div></div>
+    <div class="gr"><div class="nm">Private tutor<small>IGCSE / IB mathematics</small></div><div class="trk"><i class="bx" style="left:62.5%;width:16.7%"></i></div></div>
+    <div class="gr"><div class="nm">Teaching staff<small>Tokyo Global Academy</small></div><div class="trk"><i class="bx" style="left:63.3%;width:3.4%"></i></div></div>
+    <div class="gr"><div class="nm">Vice president<small>JOEUM band club</small></div><div class="trk"><i class="bx" style="left:71.7%;width:5.8%"></i></div></div>
+    <div class="gr"><div class="nm"><b>Undergraduate researcher</b><small>T★AFSM, Takizawa Lab</small></div><div class="trk"><i class="bx acc" style="left:72.5%;width:6.7%"></i><i class="now" style="left:79.2%"></i></div></div>
+    <div class="gr"><div class="nm">Football, LW / LAM<small>AKAONI, Waseda Korean FC</small></div><div class="trk"><i class="bx" style="left:76.7%;width:2.5%"></i><i class="now" style="left:79.2%"></i></div></div>
+  </div>
+  <div class="roles">
+    <div class="rl"><div class="hd"><h3>Undergraduate Student Researcher</h3><span class="d">Apr 2026 – now</span></div><div class="o">Team for Advanced Flow Simulation and Modeling (T★AFSM), Waseda</div><ul><li>Group known internationally for space-time computational methods and FSI</li><li>Projects: <a href="#orifice-venturi">orifice vs. Venturi</a>, <a href="#clark-y">Clark-Y through stall</a></li></ul></div>
+    <div class="rl"><div class="hd"><h3>Vice President</h3><span class="d">Mar 2026 – Oct 2026</span></div><div class="o">JOEUM, Waseda University band club</div><ul><li>Promoted after 6 months as band manager; ran club operations and represented the club at university events</li><li>Drummer</li></ul></div>
+    <div class="rl"><div class="hd"><h3>Private Tutor</h3><span class="d">Apr 2025 – now</span></div><div class="o">Freelance, Tokyo</div><ul><li>IGCSE and IB mathematics: conceptual clarity and exam strategy</li><li>Several students reached 95%+ on final mathematics exams</li></ul></div>
+    <div class="rl"><div class="hd"><h3>Teaching Staff</h3><span class="d">May 2025 – Sep 2025</span></div><div class="o">Tokyo Global Academy, Shinjuku (part-time)</div><ul><li>Chemistry and English (TOEFL, SAT) for middle and high school students, in English, Japanese and Korean</li></ul></div>
+    <div class="rl wide"><div class="hd"><h3>Assistant Drill Instructor</h3><span class="d">Sep 2023 – Mar 2025</span></div><div class="o">5th Infantry Division, Republic of Korea Army</div><ul><li>Basic training and discipline for 3,000+ new recruits</li><li>Best Drill Assistant at brigade and battalion level</li><li>Commendation for the <a href="#counter-drone">counter-drone proposal</a></li></ul><div class="gal">
+        <figure><img src="img/army-recruits-completion.jpg" alt="With a group of recruits in berets and white gloves; other faces are hidden" loading="lazy"><figcaption>With recruits on the day they finished basic training.</figcaption></figure>
+        <figure><img src="img/army-field-training-smoke.jpg" alt="Crouching with an evaluation sheet during recruits' individual combat training, yellow smoke behind" loading="lazy"><figcaption>Evaluating recruits on individual combat training.</figcaption></figure>
+        <figure><img src="img/army-instructors-parade-stand.jpg" alt="Four assistant drill instructors on the steps of a parade stand with a unit flag; faces hidden" loading="lazy"><figcaption>With fellow assistant drill instructors at the parade stand.</figcaption></figure>
+        <figure><img src="img/army-field-day.jpg" alt="With two fellow instructors in march gear in front of a white horse statue after a 20 km tactical march; other faces hidden" loading="lazy"><figcaption>With two fellow instructors after the recruits' final exercise, a 20 km GOP tactical march we joined.</figcaption></figure>
+      </div><p class="gnote">Other people's faces are hidden for privacy.</p></div>
+  </div>
+</section>
+</div>
+
+<style>
+.cr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.cr h3{font-size:15px;font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--ink);margin-bottom:4px}
+.it{padding:14px 0;border-bottom:1px solid var(--rule)}
+.it b{font-weight:600;display:block}
+.it span{color:var(--mute);font-size:14.5px;display:block}
+.it .num{color:var(--ink);font-size:13.5px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.g2 img{aspect-ratio:4/3;object-fit:contain;background:#fff}
+.g2 figcaption{font-size:12.5px;padding:6px 8px}
+.cid{font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:900px){.cr{grid-template-columns:minmax(0,1fr)}.cr>div+div{margin-top:28px}}
+</style>
+<div class="w">
+<section class="sec" id="credentials">
+  <div class="shead"><h2>Credentials</h2><p>Education, certificates and awards.</p></div>
+  <div class="cr">
+    <div>
+      <h3>Education</h3>
+      <div class="it"><span class="num">Sep 2022 – Sep 2028 (expected)</span><b>Waseda University</b><span>B.Eng. Mechanical Engineering, English-based EBSE program. Minor in Aerospace Engineering and Applied Mechanics. Leave Sep 2023 – Sep 2025 for military service.</span></div>
+      <div class="it"><span class="num">2019 – 2022</span><b>Horizon Japan International School</b><span>IB Diploma, 40/45. Student council treasurer.</span></div>
+    </div>
+    <div>
+      <h3>Certificates</h3>
+      <div class="it"><span class="num">Aug 2025</span><b>AE1110x: Introduction to Aeronautical Engineering, TU Delft</b><span>Verified certificate (DelftX on edX). 87% overall against a 60% pass mark; 100% in materials &amp; structures, aerodynamics, and flight performance.</span>
+        <div class="gal g2">
+          <figure><img src="img/tudelft-certificate.jpg" alt="DelftX verified certificate for AE1110x Introduction to Aeronautical Engineering, issued 5 August 2025" loading="lazy"><figcaption>Verified certificate, issued 5 Aug 2025</figcaption></figure>
+          <figure><img src="img/tudelft-grades.jpg" alt="Grade summary: 87% weighted grade, 100% in Materials and Structures, Aerodynamics and Flight Performance" loading="lazy"><figcaption>Grade summary: 87%</figcaption></figure>
+        </div><span class="cid">Credential ID 7162128cd7de489aa599558bc1c3efc7</span></div>
+      <div class="it"><span class="num">Nov 2021</span><b>TOEFL iBT 112/120</b></div>
+    </div>
+    <div>
+      <h3>Awards</h3>
+      <div class="it"><span class="num">2024</span><b>Division Commander's Commendation</b><span>ROK Army 5th Corps Defense Science &amp; Technology Competition, top 10 of ~23.</span></div>
+      <div class="it"><span class="num">2023 – 2025</span><b>Best Drill Assistant</b><span>Brigade level and battalion level.</span></div>
+      <div class="it"><span>Waseda</span><b>3rd of 8, line-follower time trial</b><span>Mechatronics Laboratory Fundamentals.</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.tw2{overflow-x:auto}
+.ev{width:100%;border-collapse:collapse;font-size:15px;min-width:600px}
+.ev th{text-align:left;font-weight:600;font-size:13.5px;color:var(--mute);padding:0 16px 10px 0;border-bottom:1px solid var(--ink)}
+.ev td{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ev td:first-child{font-weight:500;white-space:nowrap}
+.ev .grp td{font-size:13px;color:var(--acc);padding-top:22px;border-bottom:0}
+</style>
+<div class="w">
+<section class="sec" id="skills">
+  <div class="shead"><h2>Skills, with evidence</h2><p>Each tool is listed with what I actually did with it and where you can see it.</p></div>
+  <div class="tw2"><table class="ev">
+    <thead><tr><th>Tool or skill</th><th>What I did with it</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3">Simulation</td></tr>
+      <tr><td>Pointwise</td><td>Built a 24-zone structured mesh with a rotating region, blunt trailing edge and wake blocks</td><td><a href="#clark-y">Clark-Y</a></td></tr>
+      <tr><td>Isogeometric analysis</td><td>Converted CGNS meshes to merged NURBS/B-spline patches for the lab solver</td><td><a href="#clark-y">Clark-Y</a>, <a href="#orifice-venturi">Orifice/Venturi</a></td></tr>
+      <tr><td>Moving-mesh CFD (ST-SI)</td><td>Set up a rotating inner mesh with a space-time slip interface; fixed a CFL violation by halving the time step</td><td><a href="#clark-y">Clark-Y</a></td></tr>
+      <tr><td>ParaView</td><td>Post-processed velocity and pressure fields client–server over SSH</td><td><a href="#clark-y">Clark-Y</a>, <a href="#orifice-venturi">Orifice/Venturi</a></td></tr>
+      <tr><td>Linux cluster</td><td>Ran the final 5,000-step rotating-mesh case on the lab cluster</td><td><a href="#clark-y">Clark-Y</a></td></tr>
+      <tr class="grp"><td colspan="3">Programming and writing</td></tr>
+      <tr><td>Python</td><td>Ran mesh preprocessing scripts; generated report figures and tables</td><td><a href="#orifice-venturi">Orifice/Venturi</a></td></tr>
+      <tr><td>LaTeX</td><td>Wrote the lab report with figures built in Python</td><td><a href="#orifice-venturi">Orifice/Venturi</a></td></tr>
+      <tr><td>Technical writing</td><td>Co-wrote a full proposal with a feasibility and limits assessment</td><td><a href="#counter-drone">Counter-drone</a></td></tr>
+      <tr class="grp"><td colspan="3">Electronics and build</td></tr>
+      <tr><td>Digital logic</td><td>NAND inverters and an S-R latch as one bit of steering memory</td><td><a href="#lf-robot">LF robot</a></td></tr>
+      <tr><td>KiCad, soldering</td><td>Designed and soldered a 555-timer PWM board</td><td><a href="#lf-robot">LF robot</a></td></tr>
+      <tr><td>MOSFET motor drive</td><td>Low-side switching with flyback diodes</td><td><a href="#lf-robot">LF robot</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+</div>
+<style>
+.ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ol img{aspect-ratio:4/3}
+.ol figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14.5px;margin-bottom:2px}
+@media(max-width:600px){.ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="w">
+<section class="sec" id="outside">
+  <div class="shead"><h2>Outside the lab</h2><p>What I do when I'm not running simulations.</p></div>
+  <div class="gal ol">
+    <figure><img src="img/futsal-tournament-1st.jpg" alt="Futsal team posing on a rooftop pitch in Tokyo after winning a tournament; other faces hidden" loading="lazy"><figcaption><b>1st place, inter-university futsal tournament in Tokyo</b>I'm in the AC Milan shirt, back row.</figcaption></figure>
+    <figure><img src="img/band-concert-drums.jpg" alt="Playing drums on stage at a band concert" loading="lazy"><figcaption><b>On drums at a JOEUM band concert</b>Waseda University band club, where I also served as vice president.</figcaption></figure>
+  </div>
+  <p class="gnote">Other people's faces are hidden for privacy.</p>
+</section>
+</div>
+
+</main>
+
+<style>
+.pv{padding:44px 0 72px}
+.back{display:inline-block;margin-bottom:24px;font:600 14.5px Montserrat,system-ui,sans-serif;text-decoration:none}
+.pv h1{font-size:clamp(30px,4.2vw,44px);font-weight:700;margin-bottom:10px;max-width:24ch}
+.pv .tl{font-size:18px;color:var(--mute);max-width:60ch;margin-bottom:28px}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px 48px;align-items:start}
+.facts{background:var(--band);border-radius:6px;padding:20px 22px;font-size:14.5px}
+.facts dl{margin:0;display:grid;gap:12px}
+.facts dt{font:600 13px Montserrat,system-ui,sans-serif;color:var(--mute)}
+.facts dd{margin:0}
+.big{background:var(--tile);border-radius:6px;margin-bottom:28px;overflow:hidden}
+.big .art{aspect-ratio:2/1}
+.fig{position:relative;height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:14px "Open Sans",system-ui,sans-serif;fill:var(--ink)}
+.fig text.b{font-weight:600}
+.fig text.m{fill:var(--mute)}
+.capt{font-size:14px;color:var(--mute);padding:10px 16px 12px;margin:0}
+.kn{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin:0 0 32px}
+.kn div{border-top:3px solid var(--acc);padding-top:10px}
+.kn b{display:block;font:700 22px/1.2 Montserrat,system-ui,sans-serif;white-space:nowrap}
+.kn span{font-size:14px;color:var(--mute)}
+.body h2{font-size:22px;margin:34px 0 12px}
+.body ul,.body ol{padding-left:22px;margin:0 0 14px}
+.body li{margin-bottom:6px}
+.body p,.body li{max-width:70ch}
+.tw{overflow-x:auto;margin:6px 0 16px}
+.tw table{border-collapse:collapse;font-size:14.5px;min-width:480px}
+.tw th,.tw td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule)}
+.tw th{font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:13.5px}
+.nextp{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--rule);font:600 15px Montserrat,system-ui,sans-serif}
+.nextp a{text-decoration:none}
+.ref{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}.facts{order:-1}}
+@media(max-width:520px){.fig{height:240px}.fig text{font-size:13px}}
+</style>
+
+<article class="pv" data-view="clark-y" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#projects">← All projects</a>
+    <h1>Clark-Y Airfoil Through Stall: Rotating-Mesh CFD</h1>
+    <p class="tl">One continuous 0° to 60° pitch-up simulation that follows a Clark-Y airfoil from attached flow to deep stall.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big pic"><img src="img/clark-y-deep-stall.jpg" alt="CFD flow field around the Clark-Y airfoil in deep stall"><figcaption class="capt">Deep stall: large vortices shed from the pitching airfoil and carried downstream. ParaView output from my midterm presentation.</figcaption></figure>
+        <div class="big"><div class="fig" id="regime"><svg id="af"></svg></div><p class="capt">Flow regimes I identified, by angle of attack. These are dynamic-stall angles (reduced pitch rate k ≈ 0.021). Airfoil drawn from the standard Clark-Y coordinates.</p></div>
+        <p>I built the mesh, then set up and ran a 2D incompressible flow simulation of a Clark-Y airfoil pitching continuously from 0° to 60°. A rotating inner mesh joined to a fixed outer mesh through a slip interface let a single run capture the whole path from attached flow through trailing-edge separation and vortex shedding to stall and deep stall.</p>
+        <div class="kn">
+          <div><b class="num">≈ 21°</b><span>stall during pitch-up</span></div>
+          <div><b class="num">≈ 15° / 26°</b><span>separation onset / deep stall</span></div>
+          <div><b class="num">1 run</b><span>in place of 5 planned fixed-angle runs</span></div>
+          <div><b class="num">12,638</b><span>IGA elements, 14,110 control points</span></div>
+        </div>
+        <h2>Why</h2>
+        <p>I first came across the Clark-Y while designing my personal solar UAV. Its flat lower surface makes it easy to build, and it flew on classic light aircraft such as the Lockheed Vega and the Spirit of St. Louis. I wanted to see how it behaves as the angle of attack rises from cruise to well past stall.</p>
+        <p>Objectives: visualize the flow from 0° to 60°, evaluate C<sub>L</sub>, C<sub>D</sub> and L/D against α, and find the angle of maximum L/D and the stall onset.</p>
+        <h2>How</h2>
+        <ol>
+          <li><b>Mesh.</b> A 24-zone structured mesh built in Pointwise, with a circular rotating region around the airfoil, a blunt trailing edge without a pole singularity, and two wake blocks.</li>
+          <li><b>IGA conversion.</b> CGNS to finite-element mesh, Bézier extraction, then merged NURBS/B-spline patches, so the solver works on smooth spline basis functions.</li>
+          <li><b>Setup.</b> Velocity inflow at 67 m/s (chord 1 m), pressure outflow, fixed vertical velocity on the top and bottom boundaries, fixed velocity on the airfoil, and a space-time slip interface (ST-SI) between the rotating and fixed regions.</li>
+          <li><b>Rotation.</b> α increases by 0.012° per time step over 5,000 steps, about 161°/s.</li>
+        </ol>
+        <figure class="big pic pair"><div class="pp"><div><img src="img/clark-y-mesh-rotating-region.jpg" alt="Structured mesh with a circular rotating region around the airfoil" loading="lazy"><span>Rotating region and slip interface</span></div><div><img src="img/clark-y-mesh-near-wall.jpg" alt="Close-up of the structured mesh around the Clark-Y airfoil" loading="lazy"><span>Near the airfoil</span></div></div><figcaption class="capt">My Pointwise mesh. Left: the circular rotating region that turns with the airfoil, joined to the fixed outer mesh. Right: cells clustered at the wall and along the wake.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="6" data-max="60" src="img/clark-y-mesh-rotation.mp4" poster="img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="The rotating mesh pitching the airfoil up"></video><figcaption class="capt"><b>The rotating mesh in motion.</b> The circular inner region turns with the airfoil while the outer mesh stays fixed; the two meet at the sliding interface, so the cells around the wall never distort.</figcaption></figure>
+        <h2>My contribution</h2>
+        <ul>
+          <li>Built the 24-zone Pointwise mesh from the Clark-Y coordinates, following a senior's sketch for the sliding-interface topology</li>
+          <li>Ran the full mesh conversion pipeline from CGNS to merged IGA patches</li>
+          <li>Configured the solver and ran a first non-rotating case; diagnosed under-resolved near-wall cells and rebuilt the near-wall mesh</li>
+          <li>Ran the final 5,000-step rotating-mesh simulation on the lab cluster</li>
+          <li>Post-processed the results in ParaView (client–server over SSH), identified the flow regimes, and presented them at the midterm review</li>
+          <li>Traced a 200× gap between the viscosity used in the run and that of air at the flight condition by checking the run value against the input file</li>
+        </ul>
+        <h2>Results</h2>
+        <ul>
+          <li>α ≤ 11.5°: attached flow, thin wake</li>
+          <li>α ≈ 15°: separation starts near the trailing edge</li>
+          <li>α ≈ 17–18°: vortex shedding from the trailing edge</li>
+          <li>α ≈ 21°: separation reaches the leading edge and the airfoil stalls</li>
+          <li>α ≥ 26°: deep stall with large leading-edge vortices</li>
+        </ul>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="img/clark-y-velocity.mp4" poster="img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="Velocity field over the full 0 to 60 degree pitch-up"></video><figcaption class="capt"><b>Velocity, the full 0° → 60° run.</b> Attached flow first, then trailing-edge separation, vortex shedding, stall and deep stall, all in one simulation.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="img/clark-y-pressure.mp4" poster="img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="Pressure field over the full 0 to 60 degree pitch-up"></video><figcaption class="capt"><b>Pressure, same run.</b> The vortex cores show up as ringed spots that roll off the airfoil and travel downstream as the angle of attack grows.</figcaption></figure>
+        <p>The airfoil pitches up at k ≈ 0.021, so stall can appear later than in a static wind-tunnel test. The run also used a viscosity 1/200 of air at this condition, so it corresponds to Re ≈ 7.8 × 10⁸ rather than the flight value of about 3.9 × 10⁶.</p>
+        <h2>What didn't work → what changed</h2>
+        <ul>
+          <li>The first run's near-wall cells were too coarse to resolve the boundary layer → rebuilt the near-wall mesh.</li>
+          <li>A time step of 0.01 violated the CFL limit → halved it to 0.005.</li>
+          <li>Five separate fixed-angle runs were planned → replaced them with one rotating-mesh sweep, which needs fewer cases and shows the stall process continuously.</li>
+        </ul>
+        <h2>Next</h2>
+        <p>Extract C<sub>L</sub>, C<sub>D</sub> and L/D against α from the force history, check near-wall resolution (y+), study the effect of rotation speed, and compare with published wind-tunnel data.</p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>Date</dt><dd>Sep 2026 – ongoing</dd></div>
+        <div><dt>Type</dt><dd>Research, Takizawa Lab undergraduate mini-project</dd></div>
+        <div><dt>Team</dt><dd>Individual, advised by Thejaka Jayasinghe</dd></div>
+        <div><dt>My role</dt><dd>Meshing, preprocessing, solver setup, simulation, analysis</dd></div>
+        <div><dt>Tools</dt><dd>Pointwise, in-house IGA flow solver, ParaView, Linux cluster</dd></div>
+        <div><dt>Status</dt><dd>Phase 1 (flow visualization) complete; force coefficients in progress</dd></div>
+        <div><dt>Skills</dt><dd>CFD, moving-mesh simulation (ST-SI), isogeometric analysis</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#projects">← All projects</a><a href="#orifice-venturi">Next: Orifice vs. Venturi →</a></div>
+  </div>
+</article>
+
+<article class="pv" data-view="orifice-venturi" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#projects">← All projects</a>
+    <h1>Orifice vs. Venturi: My First Lab CFD Study</h1>
+    <p class="tl">A lab-assigned onboarding project: the full workflow from mesh to solver to a LaTeX report, on a classic internal-flow problem.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big pic"><img src="img/orifice-venturi-velocity-full.jpg" alt="Velocity magnitude along the full orifice pipe (top) and Venturi pipe (bottom) at t = 10 s"><figcaption class="capt">Velocity magnitude at t = 10 s on the same 0–50 m/s colour scale: orifice (top), Venturi (bottom), flow left to right. The orifice wake fills the pipe; the Venturi disturbance stays near the throat.</figcaption></figure>
+        <p>This was the lab's introduction to CFD and to technical writing in LaTeX with Python. I ran 2D incompressible simulations of air flowing through an orifice pipe and a Venturi pipe of the same size and compared the two. Vortices shed from the orifice's sharp edge spread through the whole downstream pipe. In the Venturi, with its rounded throat, they stayed near the throat, and its pressure dips were about four times shallower.</p>
+        <div class="kn">
+          <div><b class="num">Re ≈ 1.85 × 10⁵</b><span>air at 20 °C, U = 20 m/s, D = 140 mm</span></div>
+          <div><b class="num">−4.8 kPa</b><span>lowest wake pressure, orifice</span></div>
+          <div><b class="num">−1.2 kPa</b><span>lowest wake pressure, Venturi</span></div>
+        </div>
+        <h2>What I did</h2>
+        <ul>
+          <li>Regenerated the isogeometric (IGA) meshes for both pipes with the lab's Python preprocessing scripts</li>
+          <li>Ran both transient simulations under identical settings (no-slip walls, velocity inflow, pressure outflow)</li>
+          <li>Converted the output and post-processed velocity and pressure fields in ParaView</li>
+          <li>Took every reported parameter from the run's own configuration files rather than from lecture examples</li>
+          <li>Wrote my first lab report in LaTeX, building the figures and tables in Python and bringing them straight into the document</li>
+        </ul>
+        <figure class="big pic pair"><div class="pp"><div><img src="img/orifice-mesh-throat.jpg" alt="Mesh around the sharp-edged orifice plate" loading="lazy"><span>Orifice throat</span></div><div><img src="img/venturi-mesh-throat.jpg" alt="Mesh around the rounded Venturi throat" loading="lazy"><span>Venturi throat</span></div></div><figcaption class="capt">IGA meshes near the throat, refined most where the geometry changes fastest: the sharp orifice edge and the curved Venturi wall.</figcaption></figure>
+        <h2>What I learned</h2>
+        <ul>
+          <li>How a research CFD pipeline actually runs: mesh, solver settings, raw output, physically meaningful plots</li>
+          <li>Reading velocity and pressure together: low-pressure spots sit on vortex cores, and separation at a sharp edge explains why an orifice loses more pressure than a Venturi</li>
+          <li>Making a report reproducible: figures and tables come from Python, not from hand-copied numbers</li>
+        </ul>
+        <figure class="big pic"><img src="img/orifice-venturi-pressure-full.jpg" alt="Pressure along the orifice pipe (top) and Venturi pipe (bottom) at t = 10 s" loading="lazy"><figcaption class="capt">Gauge pressure at t = 10 s: orifice (top, −4.8 to −0.5 kPa) and Venturi (bottom, −1.2 to 0.4 kPa). The ringed blue spots are low-pressure vortex cores; they sit where the velocity plot shows fast swirling patches. The two colour scales differ.</figcaption></figure>
+        <p>This set up my next lab project, a <a href="#clark-y">rotating-mesh simulation of a Clark-Y airfoil through stall</a>.</p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>Date</dt><dd>Spring 2026</dd></div>
+        <div><dt>Type</dt><dd>Lab onboarding project, Takizawa Lab B3 seminar</dd></div>
+        <div><dt>Team</dt><dd>Individual, supervised by Prof. Kenji Takizawa</dd></div>
+        <div><dt>Tools</dt><dd>In-house IGA flow solver, Python, ParaView, LaTeX</dd></div>
+        <div><dt>Skills</dt><dd>CFD fundamentals, IGA, ParaView, Python, LaTeX</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#clark-y">← Clark-Y airfoil</a><a href="#counter-drone">Next: Counter-drone concept →</a></div>
+  </div>
+</article>
+
+<article class="pv" data-view="counter-drone" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#projects">← All projects</a>
+    <h1>Non-Kinetic Counter-Drone Concept: EMI on the Sensor-to-Flight-Controller Link</h1>
+    <p class="tl">A two-person counter-UAS proposal, written during military service, that attacks a drone's internal sensor bus instead of its radio link.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <div class="big"><span class="art" data-art="chain"></span><p class="capt">System concept: detect, confirm identity, neutralize through the sensor bus, then assess.</p></div>
+        <p>With a fellow soldier, I researched and wrote a technical proposal for a mobile system that brings down small drones by injecting electromagnetic interference (EMI) into the wired link between the IMU and the flight controller. That collapses attitude control without jamming GNSS or shooting the drone down. We built the concept on peer-reviewed KAIST research (NDSS 2023), added a detection and visual-identification chain around it, and received a Division Commander's Commendation as the only enlisted team in a field of officers and NCOs.</p>
+        <div class="kn">
+          <div><b class="num">Top 10 of ~23</b><span>entries in the division round</span></div>
+          <div><b class="num">25 ms</b><span>one control cycle to failure, measured in the source study</span></div>
+          <div><b class="num">~150–310 kW</b><span>estimated power at 100 m, the main limit we flagged</span></div>
+        </div>
+        <h2>Why</h2>
+        <p>Small drones fly low and slow and are hard for radar to tell apart from birds and other small objects. A drone flying a preloaded GPS route ignores link jamming, and hard-kill options (missiles, guns, lasers) miss often and risk debris near friendly or civilian sites. We wanted a soft-kill option that still works on autonomous drones and leaves no permanent damage if identification turns out to be wrong.</p>
+        <h2>How</h2>
+        <ol>
+          <li><b>Survey of fielded systems.</b> Reviewed counter-drone systems in service (air-defense vehicles, jammers, radar and laser rangefinder detection, hard-kill weapons, drone-on-drone interception) and where each falls short.</li>
+          <li><b>Scientific basis.</b> Every inertial sensor reports to the flight controller over one shared digital bus (I²C/SPI). Disturbing that bus corrupts gyro, accelerometer and magnetometer data at once, so sensor fusion has no clean sensor to fall back on and the PID loop fails within one cycle.</li>
+          <li><b>System concept.</b> Radar, EO/IR and a laser rangefinder detect; a PTZ camera confirms identity before engagement under the rules of engagement; a directional EMI emitter neutralizes; a drone-on-drone interceptor serves as fallback.</li>
+          <li><b>Feasibility and limits.</b> Separated measured, simulated and extrapolated figures, and traced how required power grows with standoff distance.</li>
+        </ol>
+        <h2>My contribution</h2>
+        <p>We researched and wrote the proposal together, so each item below was shared work.</p>
+        <ul>
+          <li>Co-surveyed fielded counter-UAS systems and identified the gap: autonomous drones, low collateral risk</li>
+          <li>Co-adapted the NDSS 2023 findings into an operational system concept</li>
+          <li>Co-designed the Detect–Identify–Neutralize–Assess architecture and the fallback interceptor role</li>
+          <li>Co-wrote the full proposal, including the feasibility and limitations assessment</li>
+        </ul>
+        <h2>Design decisions</h2>
+        <ul>
+          <li><b>Sensor bus over radio link:</b> drones on a preloaded GPS route ignore link jamming, and GNSS spoofing would also corrupt the timing signals that nearby base stations and substations depend on.</li>
+          <li><b>Visual identification before engagement:</b> a PTZ camera confirms the target, and a mistaken engagement leaves no permanent damage.</li>
+          <li><b>Fallback interceptor:</b> covers unknown flight-control boards and areas where emission is not allowed.</li>
+        </ul>
+        <h2>Results</h2>
+        <ul>
+          <li>Selected in the top 10 of ~23 division entries and awarded a Division Commander's Commendation.</li>
+          <li>The method needs far less power than reported EMP/HPEM systems, but commercial flight controllers need 10–100 W at 0.1–0.5 m in the lab, so a drone at 100 m would take a transmitter in the hundreds of kW. The realistic first use is close-range protection.</li>
+          <li>No hardware was built or tested; every quantitative claim traces to the peer-reviewed source.</li>
+        </ul>
+        <figure class="big pic cert"><img src="img/counter-drone-award-certificate.jpg" alt="Award certificate from the Commanding General of the ROK Army 5th Infantry Division, dated 1 August 2024" loading="lazy"><figcaption><b>The certificate I received.</b> An award from the Commanding General of the 5th Infantry Division, dated 1 August 2024, for the proposal "Development of a Mobile Multi-Function Anti-Drone System" in the division preliminary round. <span>The commander's name and official seal are blurred for security reasons.</span></figcaption></figure>
+        <h2>Takeaway and next</h2>
+        <p>A clever attack is only half a system; detection, identification and power at range decide whether it can be fielded. Next steps toward a real system: a per-model database of board susceptibility, power–distance measurements in a shielded chamber, then licensed outdoor tests.</p>
+        <p class="ref">J. Jang, M. Cho, J. Kim, D. Kim, Y. Kim, "Paralyzing Drones via EMI Signal Injection on Sensory Communication Channels," NDSS 2023. <a href="https://doi.org/10.14722/ndss.2023.24616">doi:10.14722/ndss.2023.24616</a></p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>Date</dt><dd>Jun 2024 – Aug 2024</dd></div>
+        <div><dt>Type</dt><dd>Military competition, ROK Army 5th Corps 2024 Defense Science &amp; Technology Competition</dd></div>
+        <div><dt>Team</dt><dd>2 (with a fellow soldier)</dd></div>
+        <div><dt>My role</dt><dd>Co-researched and co-wrote the full proposal</dd></div>
+        <div><dt>Status</dt><dd>Concept proposal, literature-based; no hardware built</dd></div>
+        <div><dt>Skills</dt><dd>Systems engineering, counter-UAS concepts, flight control (PID, state estimation), technical writing</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#orifice-venturi">← Orifice vs. Venturi</a><a href="#lf-robot">Next: Line-following robot →</a></div>
+  </div>
+</article>
+
+<article class="pv" data-view="lf-robot" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#projects">← All projects</a>
+    <h1>Line-Following Robot Built from Logic Gates</h1>
+    <p class="tl">A 3 V line follower with no microcontroller, just one bit of memory and PWM speed control. 3rd of 8 in the end-of-term time trial.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big cert hero"><img src="img/lf-robot-finished.jpg" alt="The finished line-following robot"><figcaption><b>The finished robot.</b> Battery box on the front plate, IR sensors on the front legs, drive wheels at the rear. <span>The heart on top is a velcro strap I shaped as decoration.</span></figcaption></figure>
+        <p>I built a robot that follows a black line using two IR sensors, four NAND gates and MOSFET motor switches, with no microcontroller. Adding a one-bit memory (an S-R latch) turned a robot that stopped whenever it lost the line into one that finished the course, and a faster gearbox with PWM speed limiting brought it to 29 s for 3 laps, 3rd of 8.</p>
+        <div class="kn">
+          <div><b class="num">29 s</b><span>3 laps, 3rd of 8</span></div>
+          <div><b class="num">114.7 → 38.2</b><span>gear ratio: ~3× wheel speed at ⅓ the torque</span></div>
+          <div><b class="num">4 versions</b><span>of the circuit, LF1 to LF4</span></div>
+        </div>
+        <figure class="big pic vid"><video src="img/lf-robot-3-laps.mp4" poster="img/lf-robot-3-laps-poster.jpg" controls muted playsinline preload="metadata" aria-label="The robot running three laps of the track"></video><figcaption class="capt"><b>Three laps in 29 s, uncut.</b> The robot running three clockwise laps of the black-line track on a 3 V supply.</figcaption></figure>
+        <h2>Why</h2>
+        <p>The goal was to finish 3 laps of a black-line track on a 3 V supply, then race the clock. With no microcontroller, every steering decision comes straight from how the logic is wired, so each circuit change shows up directly in how the robot drives.</p>
+        <h2>How it steers</h2>
+        <div class="tw"><table>
+          <thead><tr><th>Left sensor</th><th>Right sensor</th><th>Left motor</th><th>Right motor</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Black</td><td>Black</td><td>ON</td><td>ON</td><td>Straight</td></tr>
+            <tr><td>White</td><td>Black</td><td>ON</td><td>OFF</td><td>Turn right, back to line</td></tr>
+            <tr><td>Black</td><td>White</td><td>OFF</td><td>ON</td><td>Turn left, back to line</td></tr>
+            <tr><td>White</td><td>White</td><td>hold</td><td>hold</td><td>Keep last correction</td></tr>
+          </tbody>
+        </table></div>
+        <h2>How</h2>
+        <ol>
+          <li><b>Mechanical base.</b> Sensors at the front, breadboard and battery box in the middle, drive wheels on a double gearbox at the rear, and a sliding skid under the front.</li>
+          <li><b>Sensing.</b> Two IR reflective sensors (TCRT5000-based, digital output), each threshold set with a trimmer for clean black/white signals.</li>
+          <li><b>Logic.</b> A 74HC00 used as two inverters plus a cross-coupled S-R latch that decides which motor runs.</li>
+          <li><b>Drive.</b> Each motor switched by a low-side N-channel MOSFET, with a flyback diode and a status LED.</li>
+          <li><b>Speed.</b> A 555-timer PWM board designed in KiCad and soldered, switching a shared MOSFET to set both motors' average voltage.</li>
+        </ol>
+        <figure class="big pic pair"><div class="pp"><div><img src="img/lf-robot-logic-stage.jpg" alt="Breadboard on the robot chassis with the logic chip, two MOSFETs and two LEDs" loading="lazy"><span>Logic stage</span></div><div><img src="img/lf-robot-underside.jpg" alt="Underside of the robot showing the double gearbox, two motors and two IR sensors" loading="lazy"><span>Underside</span></div></div><figcaption class="capt">Build in progress. Left: the breadboard with the 74HC00 in the middle and a MOSFET driver and status LED for each motor. Right: the underside, with the double gearbox and motors at the rear, the IR sensors at the front and the sliding skid between them.</figcaption></figure>
+        <figure class="big pic pair"><div class="pp"><div><img src="img/lf-pwm-board-front.jpg" alt="Assembled PWM board with a 555 timer IC, two blue trimmer potentiometers and a slide switch" loading="lazy"><span>Component side</span></div><div><img src="img/lf-pwm-board-back.jpg" alt="Solder side of the PWM board" loading="lazy"><span>Solder side</span></div></div><figcaption class="capt">The PWM board I designed in KiCad and soldered by hand. Left: the 555 timer, two trimmers for frequency and duty, and a selector switch. Right: the solder side; every joint is my own work.</figcaption></figure>
+        <figure class="big pic"><img src="img/lf-pwm-bench-test.jpg" alt="PWM board plugged into a breadboard during a bench test, with an oscilloscope probe" loading="lazy"><figcaption class="capt"><b>Bench test before mounting.</b> The finished PWM board plugged into a breadboard with an oscilloscope probe attached, checked on the bench before it went on the robot.</figcaption></figure>
+        <h2>My contribution</h2>
+        <ul>
+          <li>Assembled the chassis and gearbox, mounted the sensors, and calibrated their height and threshold</li>
+          <li>Wired and debugged the inverter, latch and MOSFET driver stages against the circuit diagrams</li>
+          <li>Designed the 555 PWM board in KiCad and soldered it</li>
+          <li>Swapped in the faster gearbox and tuned PWM duty and sensor placement over test runs</li>
+        </ul>
+        <h2>What didn't work → what changed</h2>
+        <ul>
+          <li><b>Lost line = dead stop (LF2).</b> With both sensors on white, the logic had no input saying which way to turn → added the S-R latch, which remembers the last side that saw the line.</li>
+          <li><b>Too fast for the curves.</b> At 3× wheel speed the corrections could not keep up → kept the fast gearbox and lowered the average motor voltage with PWM.</li>
+          <li><b>Running off on curves.</b> Sensor height sets the black/white margin, and position sets how early a curve is seen → re-adjusted both over repeated runs, then fixed them.</li>
+          <li><b>Circuit dead on first power-up.</b> Wiring errors in the NAND pins and latch cross-connections → checked every connection against the diagram.</li>
+          <li><b>Battery at the front (found in hindsight).</b> Weight at the front loads the sliding skid, adding drag and yaw inertia → next time, move it toward the drive axle. Not tested, so no lap-time gain is claimed.</li>
+        </ul>
+        <h2>Takeaway</h2>
+        <p>One bit of memory mattered more than any speed upgrade: without it the robot could not finish, and with it the rest became a tuning problem where electrical settings and mechanical layout had to be optimized together.</p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>Type</dt><dd>Course project, Mechatronics Laboratory Fundamentals, Waseda</dd></div>
+        <div><dt>Duration</dt><dd>4 lab sessions + final time trial</dd></div>
+        <div><dt>Team</dt><dd>Individual (one robot per student)</dd></div>
+        <div><dt>My role</dt><dd>Built, wired, debugged and tuned the whole robot</dd></div>
+        <div><dt>Tools</dt><dd>74HC00 NAND logic, MOSFET motor drivers, LMC555 PWM, KiCad, soldering</dd></div>
+        <div><dt>Skills</dt><dd>Digital logic, MOSFET drive, PWM, PCB design, mechatronic tuning</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#counter-drone">← Counter-drone concept</a><a href="#projects">All projects →</a></div>
+  </div>
+</article>
+
+<style>
+.s2 .top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px 28px;align-items:center;margin-bottom:32px}
+.s2 .top img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+.s2 h1{max-width:none}
+.s2 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.s2 h2{font-size:20px;margin:0 0 12px}
+.s2 ul{margin:0;padding-left:20px}
+.s2 li{margin-bottom:8px}
+@media(max-width:700px){.s2 .grid{grid-template-columns:minmax(0,1fr)}.s2 .top{grid-template-columns:80px minmax(0,1fr)}.s2 .top img{width:80px;height:80px}}
+</style>
+<article class="pv s2" data-view="summary" hidden>
+  <div class="w">
+    <a class="back" href="#home">← Home</a>
+    <div class="top"><img src="data:image/jpeg;base64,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" alt=""><div><h1>Joonyoung Lee in 2 minutes</h1><p class="tl" style="margin:0">3rd-year mechanical engineering, Waseda University (aerospace minor). Graduating Sep 2028. Tokyo.</p></div></div>
+    <div class="grid">
+      <div><h2>What I do</h2><ul><li>CFD research in Prof. Kenji Takizawa's lab (T★AFSM): meshing, IGA conversion, cluster runs, ParaView</li><li>Looking for aerospace / automotive R&amp;D internships (aerodynamics, CAE); MSc in aerospace next</li><li>Korean (native), English (TOEFL 112), Japanese</li></ul></div>
+      <div><h2>Best evidence</h2><ul><li><a href="#clark-y">Clark-Y through stall</a>: one 0°→60° rotating-mesh run; stall at ≈ 21°</li><li><a href="#counter-drone">Counter-drone proposal</a>: Division Commander's Commendation, top 10 of ~23</li><li><a href="#lf-robot">Logic-gate robot</a>: 29 s, 3rd of 8</li><li><a href="#orifice-venturi">Orifice vs. Venturi</a>: first lab CFD, report in LaTeX + Python</li></ul></div>
+      <div><h2>Beyond engineering</h2><ul><li>Football: I play LW / LAM for AKAONI, Waseda's Korean football club, and love watching games too. Big Messi fan.</li><li>Band club VP and drummer</li><li>Maths and science tutor in three languages since 2025</li></ul></div>
+      <div><h2>Also</h2><ul><li>TU Delft Aeronautical Engineering certificate, 87%</li><li>IB Diploma 40/45</li><li>Building toward a small solar UAV</li></ul></div>
+    </div>
+  </div>
+</article>
+
+<style>
+.pv{padding:0 0 72px}
+.s2{padding-top:44px}
+.pband{border-bottom:1px solid var(--ink);padding:40px 0 30px;margin-bottom:36px}
+.pv h1{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.025em;font-weight:600}
+.pband .tl{color:var(--mute);margin-bottom:0}
+.back{color:var(--acc);font-weight:500;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.pv h2{font-size:22px}
+.big{border:1px solid var(--ink);border-radius:0;background-color:var(--paper);background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:20px 20px}
+.pic{margin:0 0 28px;padding:0}
+.pic img{display:block;width:100%;height:auto;border-bottom:1px solid var(--rule)}
+.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border-bottom:1px solid var(--rule)}
+.pp div{position:relative;background:var(--paper)}
+.pp img{display:block;width:100%;height:auto}
+.pp span{position:absolute;left:0;top:0;font:12px "IBM Plex Mono",ui-monospace,monospace;background:var(--paper);color:var(--ink);padding:3px 8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+@media(max-width:600px){.pp{grid-template-columns:minmax(0,1fr)}}
+.pr{padding:22px 20px 14px;background:var(--paper)}
+.prb{width:calc(66.67% - 4px);border:1px solid var(--ink);border-bottom:0;padding:5px 10px;font:12.5px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);margin-bottom:0}
+.pr ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;border-top:1px solid var(--ink)}
+.pr li{position:relative;padding:22px 12px 6px 0}
+.pr li::before{content:"";position:absolute;left:0;top:-7px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.pr li.win::before{background:var(--acc);border-color:var(--acc)}
+.pr b{display:block;font-weight:600;font-size:15px}
+.pr li.win b{color:var(--acc)}
+.pr span{display:block;font-size:13.5px;color:var(--mute);line-height:1.4;margin-top:2px}
+@media(max-width:760px){.prb{width:auto;border-bottom:1px solid var(--ink);margin-bottom:14px}.pr ol{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid var(--ink);margin-left:7px}.pr li{padding:0 0 16px 20px}.pr li::before{left:-7px;top:3px}}
+.cert.hero{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.cert{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0;align-items:end;margin:0 0 28px}
+.cert img{display:block;width:100%;height:auto;border-right:1px solid var(--rule)}
+.cert figcaption{padding:16px 18px;font-size:14px;color:var(--mute);background:var(--paper);line-height:1.55}
+.cert figcaption b{color:var(--ink);font-weight:600}
+.cert figcaption span{display:block;margin-top:8px;font-size:13px}
+@media(max-width:600px){.cert,.cert.hero{grid-template-columns:minmax(0,1fr)}.cert img{border-right:0;border-bottom:1px solid var(--rule)}}
+.pv figure img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(9,12,15,.92);display:none;grid-template-rows:auto minmax(0,1fr) auto;color:#e9edf0}
+.lb.on{display:grid}
+.lb .bar2{display:flex;justify-content:space-between;align-items:center;padding:8px max(2vw,10px);font:13px "IBM Plex Mono",ui-monospace,monospace;color:#aeb6bd}
+.lb button{font:inherit;font-size:22px;line-height:1;color:#fff;background:none;border:1px solid rgba(255,255,255,.3);min-width:44px;min-height:44px;cursor:pointer}
+.lb button:hover,.lb button:focus-visible{border-color:#fff;outline:none}
+.lb .stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:0 max(2vw,10px);min-height:0}
+.lb .stage img{max-width:100%;max-height:100%;width:auto;height:auto;margin:auto;display:block;object-fit:contain;background:#fff;cursor:zoom-out}
+.lb .imgw{display:flex;align-items:center;justify-content:center;height:100%;min-height:0}
+.lb p{margin:0;padding:10px max(2vw,10px) 16px;font-size:14px;line-height:1.5;color:#cfd5da;max-width:90ch;justify-self:center;text-align:center}
+@media(max-width:600px){.lb .stage{grid-template-columns:minmax(0,1fr)}.lb .nav2{display:none}}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1216;border-bottom:1px solid var(--rule)}
+.big .capt b{color:var(--ink);font-weight:600}
+.ab{padding:12px 16px 10px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.ar{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:8px}
+.av{font:500 22px/1.1 "IBM Plex Mono",ui-monospace,monospace;min-width:7.5ch;white-space:nowrap}
+.ag{font-size:14px;color:var(--acc);font-weight:500}
+.an{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.at{position:relative;height:16px;border:1px solid var(--ink);cursor:pointer;touch-action:none;background:var(--bg)}
+.at i{position:absolute;top:0;bottom:0}
+.at b{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.at u{position:absolute;top:0;bottom:0;left:0;background:color-mix(in srgb,var(--ink) 12%,transparent);text-decoration:none}
+.ax{position:relative;height:18px;font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute)}
+.ax span{position:absolute;top:3px;transform:translateX(-50%)}
+.ax span:first-child{transform:none}.ax span:last-child{transform:translateX(-100%)}
+@media(max-width:600px){.an{margin-left:0;width:100%}.ax span.o{display:none}}
+.big .capt{border-top:1px solid var(--rule);background:var(--paper);font-size:13.5px}
+.facts{background:none;border:1px solid var(--ink);border-radius:0;padding:0}
+.facts dl{gap:0}
+.facts dl>div{padding:10px 14px;border-bottom:1px solid var(--rule)}
+.facts dl>div:last-child{border-bottom:0}
+.facts dt{font:400 12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--mute)}
+.kn{gap:0;border-top:1px solid var(--ink)}
+.kn div{border-top:0;border-bottom:1px solid var(--rule);padding:10px 12px 10px 0}
+.kn b{font:500 20px/1.25 "IBM Plex Mono",ui-monospace,monospace}
+.tw th{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.nextp{font-family:"IBM Plex Sans",system-ui,sans-serif;border-top-color:var(--ink)}
+.nextp a{color:var(--ink)}
+.ft{border-top:1px solid var(--ink);margin-top:40px;padding:56px 0 40px}
+.ft .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 56px;align-items:start}
+.ft p{color:var(--mute);max-width:48ch}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink)}
+.ct a,.ct div{display:block;padding:14px 16px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);text-decoration:none;color:var(--ink);min-height:44px}
+.ct>*:nth-child(2n){border-right:0}
+.ct>*:nth-last-child(-n+2){border-bottom:0}
+.ct span{display:block;font-size:12.5px;color:var(--mute)}
+.ct a b{font-weight:500;overflow-wrap:anywhere}
+.ct a:hover b{color:var(--acc)}
+.ft small{display:block;margin-top:40px;color:var(--mute);font-size:13px}
+@media(max-width:760px){.ft .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="ft" id="contact">
+  <div class="w">
+    <div class="grid">
+      <div><h2>Contact</h2><p>I'm open to internships and research collaborations in aerospace and automotive R&amp;D. The fastest way to reach me is email.</p></div>
+      <div class="ct">
+        <a href="mailto:joonyounglee2003@gmail.com"><span>Email</span><b>joonyounglee2003@gmail.com</b></a>
+        <a href="https://www.linkedin.com/in/joonyoung-lee-mechaero/" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/joonyoung-lee-mechaero</b></a>
+        <div><span>Open to</span><b>Internships, research collaboration</b></div>
+        <div><span>Based in</span><b>Tokyo, Japan</b></div>
+      </div>
+    </div>
+    <small>© 2026 Joonyoung Lee · Last updated December 2026</small>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <div class="bar2"><span id="lbn"></span><button type="button" id="lbx" aria-label="Close">×</button></div>
+  <div class="stage"><button type="button" class="nav2" id="lbp" aria-label="Previous image">‹</button><div class="imgw"><img id="lbi" alt=""></div><button type="button" class="nav2" id="lbf" aria-label="Next image">›</button></div>
+  <p id="lbc"></p>
+</div>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- Clark-Y outline (standard coordinates, % chord) ---------- */
+const pts=[[0,3.5],[1.25,5.45],[2.5,6.5],[5,7.9],[7.5,8.85],[10,9.6],[15,10.69],[20,11.36],[30,11.7],[40,11.4],[50,10.52],[60,9.15],[70,7.35],[80,5.22],[90,2.8],[95,1.49],[100,.12],[100,0],[80,0],[60,0],[40,0],[30,0],[20,.03],[15,.15],[10,.42],[7.5,.63],[5,.93],[2.5,1.47],[1.25,1.93]].map(([x,y])=>[x/100,y/100]);
+const foil=(cx,cy,c,a)=>{const r=a*Math.PI/180,co=Math.cos(r),si=Math.sin(r);return pts.map(([x,y],k)=>{const dx=x-.25;return (k?'L':'M')+(cx+(dx*co+y*si)*c).toFixed(1)+' '+(cy-(-dx*si+y*co)*c).toFixed(1)}).join('')+'Z'};
+const bands=[[0,15,.14],[15,21,.38],[21,26,.68],[26,61,1]];
+const mixv=(a,base,acc)=>{const b=bands.find(b=>a>=b[0]&&a<b[1]);return `color-mix(in srgb, ${acc} ${Math.round(b[2]*100)}%, ${base})`};
+const amix=a=>mixv(a,'var(--bg)','var(--aa)');
+const arrow=(x1,y,x2)=>`<path d="M${x1} ${y}H${x2}m-7 -5l7 5l-7 5" fill="none" stroke="var(--am)" stroke-width="1.5"/>`;
+
+/* ---------- project figures ---------- */
+const art={
+clark:()=>{let g='';[0,15,21,26].forEach(a=>{g+=`<path d="${foil(170,96,230,a)}" fill="${amix(a)}" fill-opacity=".92" stroke="var(--ai)" stroke-width="1.1"/>`});
+ 
+ return g+[60,90,120].map(y=>arrow(18,y,70)).join('')+`<text x="20" y="44">U∞</text>`},
+pipes:()=>{const w='var(--ai)';let g=`<text class="k" x="30" y="26">Orifice</text><text class="k" x="30" y="146">Venturi</text>`;
+ g+=`<path d="M30 40H370M30 110H370" stroke="${w}" stroke-width="2"/><rect x="170" y="40" width="4" height="13" fill="${w}"/><rect x="170" y="97" width="4" height="13" fill="${w}"/>`;
+ g+=`<path d="M30 160H140L180 175H230L310 160H370M30 230H140L180 215H230L310 230H370" fill="none" stroke="${w}" stroke-width="2"/>`;
+ g+=`<path d="M352 40V110M346 46l6-6l6 6M346 104l6 6l6-6" fill="none" stroke="var(--am)"/><text x="344" y="80" text-anchor="end">D 140</text>`;
+ g+=arrow(50,75,100)+arrow(50,195,100)+`<text x="370" y="128" text-anchor="end">sharp edge, d 88</text><text x="205" y="206" text-anchor="middle">throat d 80</text>`;
+ return `<path d="M174 53Q240 40 300 70Q240 100 174 97" fill="color-mix(in srgb, var(--aa) 22%, transparent)"/>`+g},
+chain:()=>{const n=['Detect','Identify','Neutralize','Assess'],s=[['radar,','EO/IR'],['PTZ','camera'],['EMI on','IMU bus'],['fallback:','interceptor']];let g='';
+ n.forEach((t,i)=>{const x=14+i*96;g+=`<rect x="${x}" y="110" width="84" height="46" fill="${i==2?'var(--aa)':'var(--ab)'}" stroke="var(--ai)" stroke-width="1.2"/><text class="k" x="${x+42}" y="138" text-anchor="middle" ${i==2?'style="fill:#fff"':''}>${t}</text><text x="${x+42}" y="178" text-anchor="middle">${s[i][0]}</text><text x="${x+42}" y="195" text-anchor="middle">${s[i][1]}</text>`;if(i<3)g+=`<path d="M${x+86} 133h8m-5 -4l5 4l-5 4" fill="none" stroke="var(--ai)" stroke-width="1.4"/>`});
+ const q=(cx,cy)=>`<path d="M${cx-24} ${cy-14}L${cx+24} ${cy+14}M${cx+24} ${cy-14}L${cx-24} ${cy+14}" stroke="var(--ai)" stroke-width="3"/>`+[[-24,-14],[24,-14],[-24,14],[24,14]].map(([a,b])=>`<ellipse cx="${cx+a}" cy="${cy+b}" rx="13" ry="4" fill="var(--ab)" stroke="var(--ai)" stroke-width="1.5"/>`).join('')+`<rect x="${cx-9}" y="${cy-6}" width="18" height="12" rx="3" fill="var(--ai)"/>`;
+ return g+q(200,58)+`<path d="M200 80V104" stroke="var(--am)" stroke-dasharray="3 3"/>`},
+robot:()=>`<path d="M0 120H230C300 120 320 70 400 50" fill="none" stroke="var(--ai)" stroke-opacity=".85" stroke-width="10"/>
+ <rect x="140" y="80" width="140" height="80" fill="var(--ab)" stroke="var(--ai)" stroke-width="1.5"/>
+ <rect x="148" y="64" width="40" height="14" fill="var(--ai)"/><rect x="148" y="162" width="40" height="14" fill="var(--ai)"/>
+ <path d="M280 104H304M280 136H304" stroke="var(--ai)" stroke-width="2"/>
+ <rect x="300" y="98" width="14" height="12" fill="var(--aa)"/><rect x="300" y="130" width="14" height="12" fill="var(--aa)"/>
+ <circle cx="262" cy="120" r="7" fill="none" stroke="var(--ai)" stroke-width="1.5"/>
+ <text class="k" x="210" y="116" text-anchor="middle">74HC00</text><text x="210" y="134" text-anchor="middle">S-R latch</text>
+ <path d="M314 146L330 186" stroke="var(--am)"/><text x="334" y="200" text-anchor="middle">IR sensors</text>
+ <path d="M168 178L160 200" stroke="var(--am)"/><text x="160" y="216" text-anchor="middle">drive wheels (rear)</text>
+ <path d="M262 112L270 58" stroke="var(--am)"/><text x="272" y="50" text-anchor="middle">skid</text>`
+};
+document.querySelectorAll('[data-art]').forEach(el=>{el.innerHTML=`<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${art[el.dataset.art]()}</svg>`});
+
+/* ---------- live potential flow: Joukowski airfoil with Kutta condition ---------- */
+const box=document.getElementById('vpbox'),cf=document.getElementById('field'),cp=document.getElementById('parts'),ov=document.getElementById('ov');
+const MU=[-0.09,0.10],R=Math.hypot(1-MU[0],MU[1]);
+let AL=6,G=0;
+const cm=[[59,76,192],[124,159,249],[221,221,221],[244,154,123],[180,4,38]];
+const cmap=t=>{t=Math.max(0,Math.min(1,t))*4;const i=Math.min(3,Math.floor(t)),f=t-i,a=cm[i],b=cm[i+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
+const setG=()=>{const a=AL*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),sx=1-MU[0],sy=-MU[1],s2x=sx*sx-sy*sy,s2y=2*sx*sy,d=s2x*s2x+s2y*s2y;
+  const tx=R*R*(ca*s2x+sa*s2y)/d,ty=R*R*(sa*s2x-ca*s2y)/d,Ax=ca-tx,Ay=-sa-ty;
+  G=2*Math.PI*(-(sx*Ay+sy*Ax))};
+const solve=(x,y)=>{ /* returns [u,v,psi] or null inside the airfoil */
+  const zx=x*x-y*y-4,zy=2*x*y,m=Math.hypot(zx,zy);let qx=Math.sqrt((m+zx)/2),qy=Math.sign(zy||1)*Math.sqrt(Math.max(0,(m-zx)/2));
+  let a1x=(x+qx)/2,a1y=(y+qy)/2,a2x=(x-qx)/2,a2y=(y-qy)/2;
+  const r1=Math.hypot(a1x-MU[0],a1y-MU[1]),r2=Math.hypot(a2x-MU[0],a2y-MU[1]);
+  let zx2=a1x,zy2=a1y,rr=r1;if(r2>r1){zx2=a2x;zy2=a2y;rr=r2}
+  if(rr<R*1.0004)return null;
+  const a=AL*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),sx=zx2-MU[0],sy=zy2-MU[1],s2=sx*sx+sy*sy;
+  const isx=sx/s2,isy=-sy/s2,is2x=isx*isx-isy*isy,is2y=2*isx*isy;
+  /* dF/dzeta */
+  let dfx=ca-R*R*(ca*is2x-sa*is2y),dfy=-sa-R*R*(ca*is2y+sa*is2x);
+  dfx+=-G/(2*Math.PI)*isy;dfy+=G/(2*Math.PI)*isx;
+  /* dz/dzeta = 1 - 1/zeta^2 */
+  const z2=zx2*zx2+zy2*zy2,ix=zx2/z2,iy=-zy2/z2,i2x=ix*ix-iy*iy,i2y=2*ix*iy,gx=1-i2x,gy=-i2y,gm=gx*gx+gy*gy;
+  const wx=(dfx*gx+dfy*gy)/gm,wy=(dfy*gx-dfx*gy)/gm;
+  const psi=(sy*ca-sx*sa)+R*R*(sa*sx-ca*sy)/s2+G/(2*Math.PI)*Math.log(Math.sqrt(s2));
+  return [wx,-wy,psi]};
+let V={x0:-3.3,x1:3.9,yc:.25,W:0,H:0,s:1};
+const toZ=(px,py)=>[V.x0+px*V.s,V.yc-(py-V.H/2)*V.s];
+const toP=(x,y)=>[(x-V.x0)/V.s,V.H/2-(y-V.yc)/V.s];
+const render=()=>{
+  const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  V.W=W;V.H=H;const span=W<600?5.6:7.2;V.x0=W<600?-2.7:-3.3;V.x1=V.x0+span;V.s=span/W;
+  const k=W<600?1:2,fw=Math.ceil(W/k),fh=Math.ceil(H/k);cf.width=fw;cf.height=fh;
+  const ctx=cf.getContext('2d'),img=ctx.createImageData(fw,fh),D=img.data,dl=.22,px=V.s*k;
+  for(let j=0;j<fh;j++)for(let i=0;i<fw;i++){const [x,y]=toZ(i*k+k/2,j*k+k/2),r=solve(x,y),o=(j*fw+i)*4;
+    if(!r){D[o]=36;D[o+1]=41;D[o+2]=47;D[o+3]=255;continue}
+    const sp=Math.hypot(r[0],r[1]);let c=cmap((sp-.4)/1.2);
+    const f=r[2]/dl-Math.floor(r[2]/dl),d=Math.min(f,1-f)*dl/(Math.max(sp,.05)*px);
+    if(d<.55){const t=.42*(1-d/.55);c=[c[0]*(1-t),c[1]*(1-t),c[2]*(1-t)]}
+    D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255}
+  ctx.putImageData(img,0,0);
+  /* overlay: outline, axis ticks in x/c, colour bar, triad */
+  let xmin=1e9,path='';for(let t=0;t<=240;t++){const th=t/240*2*Math.PI,zx=MU[0]+R*Math.cos(th),zy=MU[1]+R*Math.sin(th),q=zx*zx+zy*zy,X=zx+zx/q,Y=zy-zy/q;xmin=Math.min(xmin,X);const [p,qq]=toP(X,Y);path+=(t?'L':'M')+p.toFixed(1)+' '+qq.toFixed(1)}
+  const chord=2-xmin,xc=v=>xmin+v*chord;
+  let g=`<path d="${path}Z" fill="none" stroke="#f2f5f7" stroke-width="1.2"/>`;
+  const by=H-1;[-0.5,0,0.5,1,1.5].forEach(v=>{const [p]=toP(xc(v),0);if(p<40||p>W-90)return;g+=`<path d="M${p} ${by}v-8" stroke="#0e1216"/><text x="${p}" y="${by-12}" text-anchor="middle">${v}</text>`});
+  if(W>=600)g+=`<text x="${W-96}" y="${by-12}" text-anchor="end">x/c</text>`;
+  const cbx=W-44,cby=W<600?96:64,cbh=Math.min(180,H-cby-80);
+  g+=`<defs><linearGradient id="cg" x1="0" y1="1" x2="0" y2="0">${cm.map((c,i)=>`<stop offset="${i/4}" stop-color="rgb(${c.join(',')})"/>`).join('')}</linearGradient></defs>`;
+  g+=`<rect x="${cbx}" y="${cby}" width="12" height="${cbh}" fill="url(#cg)" stroke="#0e1216" stroke-width=".8"/>`;
+  [[0,'0.4'],[.5,'1.0'],[1,'1.6']].forEach(([t,l])=>{const y=cby+cbh*(1-t);g+=`<path d="M${cbx-4} ${y}h4" stroke="#0e1216"/><text x="${cbx-7}" y="${y+4}" text-anchor="end">${l}</text>`});
+  g+=`<text x="${cbx+12}" y="${cby-12}" text-anchor="end">|u|/U∞</text>`;
+  const tx=24,ty=H-34;g+=`<path d="M${tx} ${ty}h30M${tx} ${ty}v-30" stroke="#0e1216" stroke-width="1.4"/><path d="M${tx+30} ${ty}l-6-4v8z M${tx} ${ty-30}l-4 6h8z" fill="#0e1216"/><text x="${tx+36}" y="${ty+4}">x</text><text x="${tx-4}" y="${ty-36}">y</text>`;
+  ov.setAttribute('viewBox',`0 0 ${W} ${H}`);ov.innerHTML=g;
+  cp.width=W;cp.height=H;seed()};
+let P=[];const NP=()=>Math.round(Math.min(170,V.W*V.H/2800));
+const spawn=(left)=>{const x=left?V.x0+Math.random()*.2:V.x0+Math.random()*(V.x1-V.x0),y=V.yc+(Math.random()-.5)*V.H*V.s;return {x,y,a:0}};
+const seed=()=>{P=[];for(let i=0;i<NP();i++)P.push(spawn(false))};
+let run=false,raf=0;
+const step=()=>{const c=cp.getContext('2d');c.clearRect(0,0,V.W,V.H);c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=1.6;c.beginPath();
+  const dt=.018;
+  for(const p of P){const r=solve(p.x,p.y);if(!r||p.x>V.x1||Math.abs(p.y-V.yc)>V.H*V.s/2){Object.assign(p,spawn(true));continue}
+    const nx=p.x+r[0]*dt,ny=p.y+r[1]*dt;const [a,b]=toP(p.x,p.y),[c2,d]=toP(p.x-r[0]*dt*4,p.y-r[1]*dt*4);c.moveTo(a,b);c.lineTo(c2,d);p.x=nx;p.y=ny}
+  c.stroke();if(run)raf=requestAnimationFrame(step)};
+setG();
+const ro=new ResizeObserver(()=>{render();if(RM||!run)step()});ro.observe(box);
+const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting&&!RM;if(v&&!run){run=true;raf=requestAnimationFrame(step)}else if(!v){run=false;cancelAnimationFrame(raf)}});io.observe(box);
+const setA=d=>{AL=Math.max(-4,Math.min(14,AL+d));document.getElementById('aval').textContent=AL;setG();render();if(!run)step()};
+document.getElementById('am').addEventListener('click',()=>setA(-2));
+document.getElementById('ap').addEventListener('click',()=>setA(2));
+
+/* ---------- Clark-Y regime figure on the project page ---------- */
+const s=document.getElementById('af');
+const cols=[{a:0,t:'Attached flow'},{a:15,t:'Separation starts'},{a:21,t:'Stall'},{a:26,t:'Deep stall'},{a:60,t:'End of sweep'}];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const small=W<520,cw=W/cols.length,c=Math.min(cw*.72,130,(H-150)/.96);
+  const cy=26+.3*c,ly=cy+.68*c+24,by=H-50,bh=14,m=16,x=a=>m+a/60*(W-2*m-10);
+  const fa=a=>mixv(a,'var(--paper)','var(--acc)');
+  let g='';
+  bands.forEach(b=>{g+=`<rect x="${x(b[0])}" y="${by}" width="${x(Math.min(b[1],60))-x(b[0])}" height="${bh}" fill="${fa(b[0])}"/>`});
+  g+=`<rect x="${x(0)}" y="${by}" width="${x(60)-x(0)}" height="${bh}" fill="none" stroke="var(--ink)"/>`;
+  cols.forEach((o,i)=>{const cx=(i+.5)*cw;
+    g+=`<path d="${foil(cx,cy,c,o.a)}" fill="${fa(o.a)}" stroke="var(--ink)" stroke-width="1.2"/><text class="b" x="${cx}" y="${ly}" text-anchor="middle">${o.a}°</text>`;
+    if(!small)g+=`<text class="m" x="${cx}" y="${ly+19}" text-anchor="middle">${o.t}</text>`;
+    g+=`<line x1="${cx}" y1="${small?ly+8:ly+28}" x2="${x(o.a)}" y2="${by-3}" stroke="var(--mute)"/>`});
+  [0,15,21,26,60].forEach(a=>{g+=`<text class="m" x="${x(a)}" y="${by+bh+19}" text-anchor="middle">${a}°</text>`});
+  if(!small)g+=`<text class="m" x="${x(43)}" y="${by+bh+19}" text-anchor="middle">angle of attack α</text>`;
+  s.innerHTML=g};
+const ra=new ResizeObserver(draw);ra.observe(s);
+
+
+/* ---------- lightbox for project photos ---------- */
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),lbn=document.getElementById('lbn');
+let set=[],cur=0,back=null;
+const capOf=img=>{const f=img.closest('figure');if(!f)return img.alt||'';const lab=img.closest('.pp')?img.parentElement.querySelector('span'):null;const fc=f.querySelector('figcaption');return ((lab&&img.closest('.pp'))?lab.textContent+'. ':'')+(fc?fc.textContent.trim():img.alt||'')};
+const show=i=>{cur=(i+set.length)%set.length;const im=set[cur];lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lbc.textContent=capOf(im);lbn.textContent=(cur+1)+' / '+set.length;document.getElementById('lbp').style.visibility=document.getElementById('lbf').style.visibility=set.length>1?'visible':'hidden'};
+const openLb=img=>{set=[...img.closest('.pv, .gal').querySelectorAll('figure img')];back=img;show(set.indexOf(img));lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
+const closeLb=()=>{lb.classList.remove('on');document.body.style.overflow='';lbi.removeAttribute('src');if(back)back.focus({preventScroll:true})};
+document.querySelectorAll('.pv figure img, .gal figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge image: '+(img.alt||''));img.addEventListener('click',()=>openLb(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img)}})});
+document.getElementById('lbx').addEventListener('click',closeLb);
+document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbf').addEventListener('click',()=>show(cur+1));
+lbi.addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage')||e.target.classList.contains('imgw'))closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1)});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
+
+/* ---------- live angle-of-attack readout under the Clark-Y videos ---------- */
+const REG=[[0,15,'Attached flow',.14],[15,17,'Trailing-edge separation',.3],[17,21,'Vortex shedding',.45],[21,26,'Stall',.7],[26,61,'Deep stall',1]];
+document.querySelectorAll('video[data-rate]').forEach(v=>{
+  const rate=+v.dataset.rate,amax=+v.dataset.max,reg=!!v.dataset.reg;
+  const ab=document.createElement('div');ab.className='ab';
+  const ticks=reg?[0,15,21,26,60]:[0,15,30,45,60];
+  ab.innerHTML=`<div class="ar"><span class="av">α = 0.0°</span>${reg?'<span class="ag">Attached flow</span>':''}<span class="an">α read from the video frames · drag the bar to scrub</span></div><div class="at" role="slider" tabindex="0" aria-label="Angle of attack" aria-valuemin="0" aria-valuemax="${amax}" aria-valuenow="0">${reg?REG.map(r=>`<i style="left:${r[0]/amax*100}%;width:${(Math.min(r[1],amax)-r[0])/amax*100}%;background:color-mix(in srgb, var(--acc) ${r[3]*100}%, var(--bg))"></i>`).join(''):''}<u></u><b></b></div><div class="ax">${ticks.map((t,i)=>`<span class="${i&&i<ticks.length-1&&reg?'o':''}" style="left:${t/amax*100}%">${t}°</span>`).join('')}</div>`;
+  v.after(ab);
+  const av=ab.querySelector('.av'),ag=ab.querySelector('.ag'),bar=ab.querySelector('.at'),mk=bar.querySelector('b'),fill=bar.querySelector('u');
+  const paint=()=>{const a=Math.min(amax,Math.max(0,rate*v.currentTime));av.textContent='α = '+a.toFixed(1)+'°';const p=a/amax*100;mk.style.left=p+'%';fill.style.width=reg?'0':p+'%';bar.setAttribute('aria-valuenow',a.toFixed(1));if(ag){const r=REG.find(r=>a>=r[0]&&a<r[1]);ag.textContent=r?r[2]:''}};
+  let raf2=0;const loop=()=>{paint();if(!v.paused&&!v.ended)raf2=requestAnimationFrame(loop)};
+  v.addEventListener('play',()=>{cancelAnimationFrame(raf2);loop()});
+  ['pause','seeked','timeupdate','loadedmetadata'].forEach(e=>v.addEventListener(e,paint));
+  const seek=x=>{const r=bar.getBoundingClientRect();const a=Math.max(0,Math.min(1,(x-r.left)/r.width))*amax;if(isFinite(v.duration))v.currentTime=Math.min(v.duration,a/rate);paint()};
+  let drag=false;
+  bar.addEventListener('pointerdown',e=>{drag=true;bar.setPointerCapture(e.pointerId);seek(e.clientX)});
+  bar.addEventListener('pointermove',e=>{if(drag)seek(e.clientX)});
+  bar.addEventListener('pointerup',()=>{drag=false});
+  bar.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const a=Math.max(0,Math.min(amax,rate*v.currentTime+(e.key==='ArrowRight'?1:-1)));v.currentTime=a/rate;paint()}});
+  paint()});
+/* ---------- views ---------- */
+const views=[...document.querySelectorAll('[data-view]')],home=views[0];
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const v=views.find(e=>e.dataset.view===h&&e!==home);
+  views.forEach(e=>{e.hidden=e!==(v||home)});
+  if(v||!h||h==='home')window.scrollTo(0,0);else{const t=document.getElementById(h);if(t)t.scrollIntoView()}
+  if(v&&v.dataset.view==='clark-y')draw();if(!v){render();step()}};
+addEventListener('hashchange',()=>{if(lb.classList.contains('on'))closeLb();route()});route();
+}
+</script>
+</body>
+</html>
