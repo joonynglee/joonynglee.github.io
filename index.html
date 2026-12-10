@@ -358,7 +358,7 @@ a:hover{color:var(--acc)}
       <tr><td>MATLAB</td><td>Numerical computation and plotting in coursework</td><td>Waseda coursework</td></tr>
       <tr><td>Technical writing</td><td>Co-wrote a full proposal with a feasibility and limits assessment</td><td><a href="#counter-drone">Counter-drone</a></td></tr>
       <tr class="grp"><td colspan="3">CAD</td></tr>
-      <tr><td>Fusion 360</td><td>3D part modelling in coursework</td><td>Waseda coursework</td></tr>
+      <tr><td>Fusion 360</td><td>Modelled parts with revolve and extrude features; drew a lightened steel plate with 576 patterned holes (−18% mass)</td><td><a href="#fusion360">Micro/Nano Machine coursework</a></td></tr>
       <tr class="grp"><td colspan="3">Electronics and build</td></tr>
       <tr><td>Digital logic</td><td>NAND inverters and an S-R latch as one bit of steering memory</td><td><a href="#lf-robot">LF robot</a></td></tr>
       <tr><td>KiCad, soldering</td><td>Designed and soldered a 555-timer PWM board</td><td><a href="#lf-robot">LF robot</a></td></tr>
@@ -673,6 +673,45 @@ a:hover{color:var(--acc)}
       </dl></aside>
     </div>
     <div class="nextp"><a href="#counter-drone">← Counter-drone concept</a><a href="#projects">All projects →</a></div>
+  </div>
+</article>
+
+
+<article class="pv" data-view="fusion360" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#skills">← Skills</a>
+    <h1>Fusion 360 Coursework: A Lightened Steel Plate</h1>
+    <p class="tl">Two CAD assignments in Micro/Nano Machine at Waseda: a first model to learn the tool, then a design brief turned into a dimensioned drawing.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big pic"><img src="img/cad-steel-plate-drawing.jpg" alt="Fusion 360 drawing sheet of a 500 by 500 by 10 mm steel plate with a 24 by 24 grid of 10 mm through-holes, front, side and isometric views"><figcaption class="capt"><b>Assignment 2, my drawing.</b> 500 × 500 × 10 mm steel plate with 576 Ø10 through-holes on an 18 mm pitch. Click to read the dimensions.</figcaption></figure>
+        <p>The brief was to keep a square steel plate's outer dimensions (0.5 m × 0.5 m × 10 mm) while making it lighter and better at getting rid of heat, without giving up structural rigidity. I answered with a regular grid of small through-holes that stops 43 mm from every edge, so the plate keeps a solid frame around the perforated field.</p>
+        <div class="kn">
+          <div><b class="num">−18%</b><span>mass: 16.07 kg vs 19.6 kg solid</span></div>
+          <div><b class="num">+17%</b><span>surface area: 6105 vs 5200 cm²</span></div>
+          <div><b class="num">576 × Ø10</b><span>through-holes, 24 × 24 grid</span></div>
+          <div><b class="num">18 mm</b><span>pitch, 43 mm solid border</span></div>
+        </div>
+        <h2>Design choices</h2>
+        <ul>
+          <li><b>Many small holes, not a few large cut-outs:</b> the material removed is spread evenly, so no single region of the plate is left weak.</li>
+          <li><b>Solid border:</b> the 43 mm frame around the hole field keeps the edges intact.</li>
+          <li><b>More exposed area:</b> each hole adds its inner wall, which is why the surface area goes up 17% even though material is removed.</li>
+        </ul>
+        <h2>Assignment 1: learning the tool</h2>
+        <figure class="big pic"><img src="img/cad-snowman-fusion360.jpg" alt="Fusion 360 screenshot of a snowman model built from revolved and extruded bodies" loading="lazy"><figcaption class="capt"><b>My first Fusion 360 model.</b> A snowman built from revolved bodies with extruded details (hat, buttons, arms), following the course's tutorial video.</figcaption></figure>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>Date</dt><dd>Oct – Nov 2026</dd></div>
+        <div><dt>Course</dt><dd>Micro/Nano Machine, Waseda University (Prof. Kazuyoshi Tsuchiya)</dd></div>
+        <div><dt>Type</dt><dd>Individual coursework, 2 CAD assignments</dd></div>
+        <div><dt>Tools</dt><dd>Autodesk Fusion 360 (modelling, drawing sheet)</dd></div>
+        <div><dt>Skills</dt><dd>3D modelling, revolve and extrude features, patterned features, technical drawing</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#skills">← Skills</a><a href="#work">Selected work →</a></div>
   </div>
 </article>
 
@@ -1014,7 +1053,7 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const v=view
   const bh=(changed||RMv)?'instant':'smooth';
   if(v||!h||h==='home')window.scrollTo({top:0,behavior:bh});
   else{const t=document.getElementById(h);if(t)t.scrollIntoView({behavior:bh})}
-  curView=nv;if(v&&v.dataset.view==='clark-y')draw();if(!v){render();step()};reveal()};
+  curView=nv;if(v)document.querySelectorAll('.nav a.on').forEach(l=>l.classList.remove('on'));if(v&&v.dataset.view==='clark-y')draw();if(!v){render();step()};reveal()};
 /* in-page anchors glide instead of jumping */
 const glide=id=>{if(!id||id==='home'){window.scrollTo({top:0,behavior:RMv?'instant':'smooth'});return}const t=document.getElementById(id);if(t)t.scrollIntoView({behavior:RMv?'instant':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const id=decodeURIComponent(a.getAttribute('href').slice(1));
