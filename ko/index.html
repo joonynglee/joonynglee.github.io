@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Joonyoung Lee 포트폴리오</title>
+<meta name="description" content="와세다대학교 기계공학과 학생 Joonyoung Lee의 포트폴리오. CFD 연구, 프로젝트, 경력, 연락처.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://joonynglee.github.io/">
+<link rel="alternate" hreflang="ko" href="https://joonynglee.github.io/ko/">
+<link rel="alternate" hreflang="ja" href="https://joonynglee.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://joonynglee.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  precise and quiet, like a well-made engineering drawing set; one fancy, real thing
+   IDEA   a drawing sheet + CAE viewport: hairline rules, title block, figures with axes and a colour bar
+   PICTURE a live potential-flow solution around a Joukowski airfoil (cool-warm speed field, streamlines, particles)
+   COLOUR aerospace-industry palette: deep navy bands (header, hero, footer), white paper, steel-grey text, one signal-blue accent; cool-warm CFD colormap stays as data
+   TYPE   IBM Plex Sans for text and titles, IBM Plex Mono only for numbers, units and coordinates
+   LAYOUT name + title block across the top, full-width viewport under it; sheets below on a 12-column grid; phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#060d19);--paper:light-dark(#f3f6fa,#0b1526);--ink:light-dark(#0a1a33,#e6edf7);--mute:light-dark(#50617a,#93a5bf);--rule:light-dark(#cfd8e4,#1d2d47);--hair:light-dark(#e6ecf3,#121f35);--acc:light-dark(#0b5ed7,#4f9dff);--cool:light-dark(#3b4cc0,#8fa6ff);--navy:light-dark(#0a1f44,#0c1b35);--navy-ink:#eef3fa;--navy-mute:#a9bad3;--navy-rule:rgba(255,255,255,.18);--navy-acc:#4da3ff}
+/* navy bands: header, hero and footer re-map the palette locally */
+.bar,.top,.ft{--ink:var(--navy-ink);--mute:var(--navy-mute);--rule:var(--navy-rule);--hair:rgba(255,255,255,.08);--acc:var(--navy-acc);--bg:var(--navy);--paper:var(--navy);color:var(--ink)}
+.bar .btn:hover,.top .btn:hover,.ft .btn:hover,.top .btn.fill:hover{color:var(--navy)}
+.shead h2{text-transform:uppercase;letter-spacing:.01em}
+.shead h2::before,.ft h2::before{content:"";display:block;width:44px;height:4px;background:var(--acc);margin-bottom:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+::selection{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:8px}
+h3{font-size:20px}
+p{margin:0 0 14px}
+a{color:var(--ink);text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--acc)}
+.mono,.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.w{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.sec{padding:80px 0 40px}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 48px;align-items:end;padding-bottom:20px;border-bottom:1px solid var(--ink);margin-bottom:36px}
+.shead p{color:var(--mute);margin:0;max-width:62ch}
+@media(max-width:760px){.shead{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{word-break:keep-all;overflow-wrap:anywhere}
+.shead h2{letter-spacing:0}em,i{font-style:normal}
+.nav,.kind,.btn,.top .btn{letter-spacing:.02em}.pv h1{letter-spacing:-.01em}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;border-bottom:1px solid transparent;background:var(--navy);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+.bar.scrolled{border-bottom-color:var(--rule);box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
+.bar.hide{transform:translateY(-100%)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;min-height:60px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.brand img{display:block;height:36px;width:auto}
+.nav{display:flex;flex-wrap:wrap;gap:0 26px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.nav a{position:relative;text-decoration:none;color:var(--mute);padding:8px 0;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1);transform-origin:left}
+.nav a.on{color:var(--ink)}
+@media(max-width:480px){.nav{gap:0 9px;font-size:11px;letter-spacing:.02em}}
+/* language switcher: sits after the nav on wide screens, next to the logo on narrow ones */
+.bar .w{justify-content:flex-start}
+.nav{margin-left:auto}
+.lang{display:flex;align-items:center;gap:2px;padding-left:16px;border-left:1px solid var(--rule);font-size:13px;font-weight:500;line-height:1.2}
+.lang svg{width:15px;height:15px;margin-right:5px;color:var(--mute);flex:none}
+.lang a{color:var(--mute);text-decoration:none;padding:7px 7px 6px;border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+@media(max-width:1100px){.lang{order:1;margin-left:auto;border-left:0;padding-left:0}.nav{order:2;margin-left:0;flex-basis:100%}}
+@media(max-width:520px){.lang svg{display:none}.lang a{padding:6px 5px;font-size:12.5px}}
+@media(max-width:440px){.brand span{display:none}}
+</style>
+<header class="bar">
+  <div class="w">
+    <a class="brand" href="#home" aria-label="Joonyoung Lee, 홈"><img src="../img/logo-jl.png" alt="" width="81" height="36"><span>Joonyoung Lee</span></a>
+    <nav class="nav" aria-label="메인 메뉴">
+      <a href="#work">프로젝트</a>
+      <a href="#experience">경력</a>
+      <a href="#credentials">학력·자격</a>
+      <a href="#skills">스킬</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">연락처</a>
+    </nav>
+    <nav class="lang" aria-label="언어">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8M2.6 4.6h10.8M2.6 11.4h10.8"/></g></svg>
+      <a href="../" hreflang="en" lang="en">EN</a>
+      <a href="./" hreflang="ko" lang="ko" aria-current="page">한국어</a>
+      <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main data-view="home">
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px;padding:64px 0 40px;align-items:end;position:relative;isolation:isolate}
+.top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--navy)}
+.id{display:flex;gap:22px;align-items:center;margin-bottom:22px}
+.id img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:1px solid var(--rule);flex:none}
+.top h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.03em;line-height:1}
+.role{font-size:18px;max-width:52ch;margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.top .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
+.top .btn{padding:0 22px;justify-content:center}
+@media(max-width:480px){.top .btn{padding:0 10px;font-size:12px;letter-spacing:.04em}.top .btn::after{display:none}}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--bg);transition:color .3s,border-color .3s,transform .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.btn::after{content:"→";position:absolute;right:7px;top:50%;line-height:1;margin-top:-.5em;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.btn:active{transform:scale(.98)}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc);color:#fff}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn:hover::after{opacity:1;transform:none}
+.btn.fill:hover{border-color:var(--acc);color:#fff}
+.tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink);font-size:14.5px}
+.tb div{padding:9px 12px 10px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tb div:nth-child(2n){border-right:0}
+.tb div:last-child{border-bottom:0}
+.tb span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3;margin-bottom:2px}
+.tb b{font-weight:500}
+.tb .wide{grid-column:1/-1;border-right:0}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);align-items:start}}
+</style>
+<div class="w">
+  <section class="top">
+    <div>
+      <div class="id"><img src="data:image/jpeg;base64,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" alt="Joonyoung Lee 프로필 사진"><div><h1>Joonyoung Lee</h1></div></div>
+      <p class="role">와세다대학교 기계공학과 학생입니다. 다키자와 겐지 교수의 유체-구조 연성해석(FSI) 연구실에서 격자 생성부터 결과 분석까지 유동 해석의 전 과정을 맡고 있고, 수업에서는 로봇을 직접 만들고 프로그래밍합니다. 공력·CAE 분야의 항공우주·자동차 R&amp;D 인턴십을 찾고 있습니다.</p>
+      <div class="cta">
+        <a class="btn fill" href="#work">프로젝트 보기</a>
+        <a class="btn" href="https://www.linkedin.com/in/joonyoung-lee-mechaero/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#summary">2분 요약</a>
+        <a class="btn" href="../cv/Joonyoung_Lee_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
+    </div>
+    <div class="tb">
+      <div><span>학위</span><b>기계공학 학사 (B.Eng.)</b></div>
+      <div><span>학교</span><b>와세다대학교 EBSE</b></div>
+      <div><span>부전공</span><b>항공우주공학·응용역학</b></div>
+      <div><span>졸업 예정</span><b class="num">2028.09</b></div>
+      <div><span>연구</span><b><a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>, 다키자와 겐지 교수</b></div>
+      <div><span>연구 분야</span><b>CFD, 이동 격자, IGA</b></div>
+      <div class="wide"><span>언어</span><b>한국어(모국어), 영어(이중언어 구사, TOEFL 112), 일본어(제한적 업무 수준)</b></div>
+    </div>
+  </section>
+</div>
+
+<style>
+.vpw{padding-bottom:12px;position:relative;isolation:isolate}
+.vpw::before{content:"";position:absolute;z-index:-1;top:0;height:calc(clamp(300px,40vw,470px) * .45);left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--navy)}
+.vp{position:relative;height:clamp(300px,40vw,470px);background:#0e1216;border:1px solid var(--ink);overflow:hidden}
+.vp canvas,.vp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vp svg text{font:12.5px "IBM Plex Mono",ui-monospace,monospace;fill:#0e1216;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:3px}
+.vp .lbl{position:absolute;left:12px;top:12px;background:rgba(10,13,16,.78);color:#e8edf1;font:12.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;padding:7px 10px;border:1px solid rgba(255,255,255,.14);max-width:calc(100% - 24px)}
+.vnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:13.5px;color:var(--mute);padding-top:10px}
+.vnote button{font:inherit;color:var(--ink);background:none;border:1px solid var(--rule);min-height:36px;padding:0 12px;cursor:pointer}
+.vnote button:hover{border-color:var(--acc)}
+@media(max-width:600px){.vp .lbl{font-size:11.5px}}
+</style>
+<div class="w vpw">
+  <div class="vp" id="vpbox">
+    <canvas id="field"></canvas><canvas id="parts"></canvas><svg id="ov" aria-hidden="true"></svg>
+    <div class="lbl">포텐셜 유동 · 주콥스키 익형 · α = <span id="aval">6</span>° · 쿠타 조건</div>
+  </div>
+  <div class="vnote"><span>해석해로부터 브라우저에서 실시간으로 계산한 결과입니다. 색 = 속도 |u|/U∞, 선 = 유선. 연구실 데이터가 아닌 예시이며, 실제 연구실 CFD는 아래에 있습니다.</span><span><button id="am" type="button">α −2°</button> <button id="ap" type="button">α +2°</button></span></div>
+</div>
+
+<style>
+.sheet{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 48px;padding:36px 0;border-bottom:1px solid var(--rule)}
+.sheet:last-child{border-bottom:0}
+.sfig{position:relative;padding-bottom:24px;border:1px solid var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:20px 20px;display:block;text-decoration:none}
+.sfig .cap{position:absolute;left:0;bottom:0;font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);background:var(--paper);border-top:1px solid var(--rule);border-right:1px solid var(--rule);padding:3px 8px}
+.sfig .ph{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;border-bottom:1px solid var(--ink)}
+.sfig .ph.fit{object-fit:contain}
+.art{display:block;aspect-ratio:5/3;--ai:var(--ink);--am:var(--mute);--ab:var(--bg);--aa:var(--acc)}
+.art svg{width:100%;height:100%;display:block}
+.art text{font:13px "IBM Plex Sans",system-ui,sans-serif;fill:var(--am)}
+.art text.k{fill:var(--ai);font-weight:600}
+.kind{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.sheet h3{font-size:24px;margin-bottom:10px}
+.sheet p{color:var(--ink);max-width:56ch}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);margin:18px 0 20px}
+.spec div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.spec b{display:block;font:500 20px/1.25 "IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}
+.spec span{font-size:13px;color:var(--mute)}
+.open{font-weight:500;text-decoration:none;background:linear-gradient(var(--acc),var(--acc)) 0 100%/100% 1.5px no-repeat;padding-bottom:2px;transition:background-size .35s,color .2s}
+.open:hover{color:var(--acc);background-size:0 1.5px;background-position:100% 100%}
+.sfig{overflow:hidden}
+.sfig .ph,.sfig .art{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.sheet:hover .sfig .ph,.sheet:hover .sfig .art{transform:scale(1.035)}
+.sheet h3{transition:color .25s}
+.sheet h3 a.tl{color:inherit;text-decoration:none;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.sheet h3 a.tl:hover,.sheet h3 a.tl:focus-visible{background-size:100% 2px}
+.sheet:hover h3{color:var(--acc)}
+@media(max-width:820px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.more{margin:28px 0 0;color:var(--mute);font-size:15px}
+</style>
+<div class="w">
+<section class="sec" id="work">
+  <div class="shead"><h2>주요 프로젝트</h2><p>연구실 CFD 연구 2건, 공모전 제안서 1건, 하드웨어 제작 1건입니다. 각 항목을 열면 결과를 먼저 보여 드리고, 이어서 방법, 제가 맡은 부분, 그리고 무엇을 바꿨는지 정리했습니다.</p></div>
+
+  <article class="sheet">
+    <a class="sfig" href="#clark-y"><img class="ph" src="../img/clark-y-deep-stall.jpg" alt="깊은 실속 상태의 Clark-Y 익형 주위 CFD 유동장과 하류로 방출되는 와류" loading="lazy"><span class="cap">그림 1 · 깊은 실속 상태의 Clark-Y, ParaView</span></a>
+    <div>
+      <div class="kind">연구 · 다키자와 연구실 · 2026.09 – 진행 중</div>
+      <h3><a class="tl" href="#clark-y">Clark-Y 익형의 실속 과정 해석</a></h3>
+      <p>격자를 직접 만들고, Clark-Y를 0°에서 60°까지 피칭시키는 회전 격자 CFD 해석을 수행했습니다. 부착 유동에서 깊은 실속까지의 전 과정을 한 번의 해석으로 따라갑니다.</p>
+      <div class="spec">
+        <div><b>≈ 21°</b><span>실속각 (피치업 중)</span></div>
+        <div><b>해석 1회</b><span>고정 받음각 5케이스 대신</span></div>
+        <div><b>12,638</b><span>IGA 요소, 24-zone 격자</span></div>
+      </div>
+      <a class="open" href="#clark-y">자세히 보기 →</a>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <a class="sfig" href="#orifice-venturi"><img class="ph" src="../img/orifice-venturi-velocity-crop.jpg" alt="같은 순간의 오리피스관(위)과 벤투리관(아래) 속도 크기" loading="lazy"><span class="cap">그림 2 · 속도장, 오리피스(위) vs 벤투리(아래), t = 10 s</span></a>
+    <div>
+      <div class="kind">연구실 온보딩 · 다키자와 연구실 · 2026년 봄</div>
+      <h3><a class="tl" href="#orifice-venturi">오리피스 vs. 벤투리 CFD</a></h3>
+      <p>격자부터 LaTeX 보고서까지, 연구실에서 처음 해 본 해석입니다. 오리피스의 날카로운 모서리에서 생긴 와류는 하류 배관 전체로 퍼졌고, 벤투리에서는 목(throat) 부근에 머물렀습니다.</p>
+      <div class="spec">
+        <div><b>1.85 × 10⁵</b><span>레이놀즈 수</span></div>
+        <div><b>≈ 4×</b><span>더 얕은 압력 저하 (벤투리)</span></div>
+      </div>
+      <a class="open" href="#orifice-venturi">자세히 보기 →</a>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <a class="sfig" href="#counter-drone"><span class="art" data-art="chain"></span><span class="cap">그림 3 · 시스템 개념</span></a>
+    <div>
+      <div class="kind">군 공모전 · 육군 제5군단 · 2024</div>
+      <h3><a class="tl" href="#counter-drone">비물리적 대드론 체계 개념</a></h3>
+      <p>동료 병사와 함께 NDSS 2023 연구를 바탕으로, IMU와 비행 제어기 사이의 버스에 EMI를 주입해 소형 드론을 무력화하는 제안서를 쓰고, 어디까지 실현 가능한지 평가했습니다.</p>
+      <div class="spec">
+        <div><b>4위</b><span>노력상 (1–3등상 다음)</span></div>
+        <div><b>사단장상</b><span>제5보병사단</span></div>
+        <div><b>~150–310 kW</b><span>100 m 기준, 저희가 짚은 한계</span></div>
+      </div>
+      <a class="open" href="#counter-drone">자세히 보기 →</a>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <a class="sfig" href="#lf-robot"><img class="ph fit" src="../img/lf-robot-finished-thumb.jpg" alt="위에 하트 모양 벨크로 끈을 단, 완성된 라인트레이서 로봇" loading="lazy"><span class="cap">그림 4 · 완성된 로봇</span></a>
+    <div>
+      <div class="kind">수업 프로젝트 · 메카트로닉스 실험 · 와세다</div>
+      <h3><a class="tl" href="#lf-robot">논리 게이트로 만든 라인트레이서</a></h3>
+      <p>마이크로컨트롤러 없이 IR 센서 2개, NAND 논리, 1비트 메모리 역할을 하는 S-R 래치, MOSFET 드라이버, 그리고 KiCad로 직접 설계한 555 PWM 보드로 구성했습니다.</p>
+      <div class="spec">
+        <div><b>29 s</b><span>3바퀴, 8명 중 3위</span></div>
+        <div><b>114.7 → 38.2</b><span>기어비</span></div>
+      </div>
+      <a class="open" href="#lf-robot">자세히 보기 →</a>
+    </div>
+  </article>
+  <p class="more">그 밖의 수업 과제: <a href="#scara">MATLAB으로 짠 SCARA 동작 계획</a> · <a href="#fusion360">Fusion 360으로 설계한 경량 강판</a></p>
+</section>
+</div>
+
+<style>
+.gantt{margin-bottom:40px}
+.gr{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--rule);min-height:44px}
+.gr .nm{font-size:14.5px;padding:6px 12px 6px 0;line-height:1.3}
+.gr .nm small{display:block;color:var(--mute);font-size:12.5px}
+.trk{position:relative;height:44px;background-image:linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:10% 100%}
+.bx{position:absolute;top:14px;height:16px;background:var(--ink)}
+.bx.acc{background:var(--acc)}
+.bx.ghost{background:repeating-linear-gradient(135deg,var(--rule) 0 4px,transparent 4px 8px);border:1px solid var(--rule)}
+.bx.dash{background:none;border:1.5px dashed var(--ink)}
+.now{position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid var(--acc)}
+.axis .trk{height:30px;background:none}
+.axis .trk span{position:absolute;top:6px;transform:translateX(-50%);font:12.5px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute)}
+.axis .nm{font-size:12.5px;color:var(--mute)}
+.axis .trk span:first-child{transform:none}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.rl{padding:18px 0;border-bottom:1px solid var(--rule)}
+.rl .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.rl h3{font-size:18px}
+.rl .d{font:13px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);white-space:nowrap}
+.rl .o{color:var(--mute);font-size:14.5px;margin:2px 0 8px}
+.rl ul{margin:0;padding-left:18px;font-size:15px}
+.rl li{margin-bottom:4px}
+.rl.wide{grid-column:1/-1}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.gal figure{margin:0;border:1px solid var(--ink);background:var(--paper)}
+.gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;cursor:zoom-in;border-bottom:1px solid var(--rule)}
+.gal figcaption{padding:8px 10px;font-size:13px;color:var(--mute);line-height:1.4}
+.gnote{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.gr{grid-template-columns:minmax(0,1fr)}.gr .nm{padding:8px 0 0}.axis .nm{display:none}.axis .trk span:nth-child(even){display:none}.roles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="w">
+<section class="sec" id="experience">
+  <div class="shead"><h2>경력</h2><p>학업, 군 복무, 연구, 교육, 동아리 활동을 하나의 타임라인에 정리했습니다. 빗금 친 구간은 병역 의무로 와세다를 휴학한 기간입니다.</p></div>
+  <div class="gantt">
+    <div class="gr axis"><div class="nm">연도</div><div class="trk"><span style="left:0%">2019</span><span style="left:10%">2020</span><span style="left:20%">2021</span><span style="left:30%">2022</span><span style="left:40%">2023</span><span style="left:50%">2024</span><span style="left:60%">2025</span><span style="left:70%">2026</span><span style="left:80%">2027</span><span style="left:90%">2028</span></div></div>
+    <div class="gr"><div class="nm">IB 디플로마<small>Horizon Japan Intl. School</small></div><div class="trk"><i class="bx" style="left:5%;width:30%"></i></div></div>
+    <div class="gr"><div class="nm">기계공학 학사<small>와세다대학교</small></div><div class="trk"><i class="bx" style="left:36.7%;width:10%"></i><i class="bx ghost" style="left:46.7%;width:20%"></i><i class="bx" style="left:66.7%;width:12.5%"></i><i class="bx dash" style="left:79.2%;width:17.5%"></i></div></div>
+    <div class="gr"><div class="nm">신병교육대 조교<small>대한민국 육군 제5보병사단</small></div><div class="trk"><i class="bx" style="left:46.7%;width:15%"></i></div></div>
+    <div class="gr"><div class="nm">개인 과외<small>IGCSE / IB 수학</small></div><div class="trk"><i class="bx" style="left:62.5%;width:16.7%"></i></div></div>
+    <div class="gr"><div class="nm">강사<small>Tokyo Global Academy</small></div><div class="trk"><i class="bx" style="left:63.3%;width:3.4%"></i></div></div>
+    <div class="gr"><div class="nm">드러머·매니저·부회장<small>밴드 동아리 JOEUM</small></div><div class="trk"><i class="bx" style="left:42.5%;width:4.2%"></i><i class="bx" style="left:66.7%;width:10%"></i></div></div>
+    <div class="gr"><div class="nm"><b>학부 연구생</b><small>T★AFSM, 다키자와 연구실</small></div><div class="trk"><i class="bx acc" style="left:72.5%;width:6.7%"></i><i class="now" style="left:79.2%"></i></div></div>
+    <div class="gr"><div class="nm">축구, LW / LAM<small>AKAONI, 와세다 한인 축구부</small></div><div class="trk"><i class="bx" style="left:76.7%;width:2.5%"></i><i class="now" style="left:79.2%"></i></div></div>
+  </div>
+  <div class="roles">
+    <div class="rl"><div class="hd"><h3>학부 연구생</h3><span class="d">2026.04 – 현재</span></div><div class="o"><a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">Team for Advanced Flow Simulation and Modeling (T★AFSM)</a>, 와세다대학교</div><ul><li>2D 유동 해석의 격자 생성(Pointwise), IGA 전처리, 솔버 설정, 클러스터 계산, ParaView 후처리</li><li>프로젝트: <a href="#orifice-venturi">오리피스 vs. 벤투리</a>, <a href="#clark-y">Clark-Y 실속 해석</a></li></ul></div>
+    <div class="rl"><div class="hd"><h3>드러머, 밴드 매니저, 부회장</h3><span class="d">2023.04 – 2026.09</span></div><div class="o">와세다대학교 밴드 동아리 JOEUM</div><ul><li>부회장 겸 드러머 (2026.04 – 2026.09): 동아리 운영을 총괄하고 학내 행사에서 동아리를 대표</li><li>전역 후 복귀해 밴드 매니저 겸 드러머로 활동 (2025.09 – 2026.04)</li><li>2023.04 가입 후 2023.09 입대 전까지 활동. 2026.09부터 활동 휴식 중</li></ul></div>
+    <div class="rl"><div class="hd"><h3>개인 과외 교사</h3><span class="d">2025.04 – 현재</span></div><div class="o">프리랜서, 도쿄</div><ul><li>IGCSE·IB 수학: 개념 이해와 시험 전략 지도</li><li>여러 학생이 수학 기말시험에서 95% 이상 달성</li></ul></div>
+    <div class="rl"><div class="hd"><h3>강사</h3><span class="d">2025.05 – 2025.09</span></div><div class="o">Tokyo Global Academy, 신주쿠 (파트타임)</div><ul><li>중·고등학생 대상 화학·영어(TOEFL, SAT) 수업을 영어, 일본어, 한국어로 진행</li></ul></div>
+    <div class="rl wide"><div class="hd"><h3>신병교육대 조교</h3><span class="d">2023.09 – 2025.03</span></div><div class="o">대한민국 육군 제5보병사단</div><ul><li>신병 3,000명 이상의 기초 군사훈련과 생활 지도</li><li>여단·대대 우수 조교 선정</li><li><a href="#counter-drone">대드론 제안서</a>로 사단장상 수상</li></ul><div class="gal">
+        <figure><img src="../img/army-recruits-completion.jpg" alt="베레모와 흰 장갑 차림의 신병들과 함께. 다른 사람의 얼굴은 가림" loading="lazy"><figcaption>신병 수료식 날, 훈련병들과 함께.</figcaption></figure>
+        <figure><img src="../img/army-field-training-smoke.jpg" alt="신병 각개전투 훈련 중 평가지를 들고 앉아 있는 모습. 뒤로 노란 연막" loading="lazy"><figcaption>각개전투 훈련에서 신병들을 평가하는 중.</figcaption></figure>
+        <figure><img src="../img/army-instructors-parade-stand.jpg" alt="부대기와 함께 사열대 계단에 선 조교 4명. 얼굴은 가림" loading="lazy"><figcaption>사열대에서 동료 조교들과 함께.</figcaption></figure>
+        <figure><img src="../img/army-field-day.jpg" alt="20 km 전술 행군 후 백마 동상 앞에서 행군 장비를 갖춘 동료 조교 2명과 함께. 다른 사람의 얼굴은 가림" loading="lazy"><figcaption>신병들의 마지막 훈련인 20 km GOP 전술 행군에 함께 참가한 뒤, 동료 조교 2명과.</figcaption></figure>
+      </div><p class="gnote">다른 사람들의 얼굴은 사생활 보호를 위해 가렸습니다.</p></div>
+  </div>
+</section>
+</div>
+
+<style>
+.cr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.cr h3{font-size:15px;font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--ink);margin-bottom:4px}
+.it{padding:14px 0;border-bottom:1px solid var(--rule)}
+.it b{font-weight:600;display:block}
+.it span{color:var(--mute);font-size:14.5px;display:block}
+.it .num{color:var(--ink);font-size:13.5px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.g2 img{aspect-ratio:4/3;object-fit:contain;background:#fff}
+.g2 figcaption{font-size:12.5px;padding:6px 8px}
+.cid{font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:900px){.cr{grid-template-columns:minmax(0,1fr)}.cr>div+div{margin-top:28px}}
+</style>
+<div class="w">
+<section class="sec" id="credentials">
+  <div class="shead"><h2>학력·자격</h2><p>학력, 자격증, 수상 내역.</p></div>
+  <div class="cr">
+    <div>
+      <h3>학력</h3>
+      <div class="it"><span class="num">2022.09 – 2028.09 (예정)</span><b>와세다대학교</b><span>기계공학 학사, 영어 기반 EBSE 프로그램. 항공우주공학·응용역학 부전공. 2023.09 – 2025.09 병역으로 휴학.</span></div>
+      <div class="it"><span class="num">2019 – 2022</span><b>Horizon Japan International School</b><span>국제 바칼로레아(IB) 디플로마 40/45. 학생회 회계.</span></div>
+    </div>
+    <div>
+      <h3>자격증</h3>
+      <div class="it"><span class="num">2025.08</span><b>AE1110x: Introduction to Aeronautical Engineering, TU Delft</b><span>인증 수료증 (edX의 DelftX). 합격선 60%에 총점 87%. 재료·구조, 공기역학, 비행 성능 파트는 100%.</span>
+        <div class="gal g2">
+          <figure><img src="../img/tudelft-certificate.jpg" alt="2025년 8월 5일 발급된 AE1110x Introduction to Aeronautical Engineering DelftX 인증 수료증" loading="lazy"><figcaption>수료증</figcaption></figure>
+          <figure><img src="../img/tudelft-grades.jpg" alt="성적 요약: 가중 점수 87%, 재료·구조, 공기역학, 비행 성능 100%" loading="lazy"><figcaption>성적 요약</figcaption></figure>
+        </div><span class="cid">수료증 ID 7162128cd7de489aa599558bc1c3efc7</span></div>
+      <div class="it"><span class="num">2021.11</span><b>TOEFL iBT 112/120</b></div>
+    </div>
+    <div>
+      <h3>수상</h3>
+      <div class="it"><span class="num">2024</span><b>제5보병사단장상 (노력상)</b><span>육군 제5군단 「승진 과학기술강군」 공모전 사단 예선대회: 23개 출품작 중 4위.</span></div>
+      <div class="it"><span class="num">2023 – 2025</span><b>우수 조교</b><span>여단급·대대급 선정.</span></div>
+      <div class="it"><span>와세다</span><b>라인트레이서 타임 트라이얼 8명 중 3위</b><span>메카트로닉스 실험 기초.</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.tw2{overflow-x:auto}
+.ev{width:100%;border-collapse:collapse;font-size:15px;min-width:600px}
+.ev th{text-align:left;font-weight:600;font-size:13.5px;color:var(--mute);padding:0 16px 10px 0;border-bottom:1px solid var(--ink)}
+.ev td{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ev td:first-child{font-weight:500;white-space:nowrap}
+.ev .grp td{font-size:13px;color:var(--acc);padding-top:22px;border-bottom:0}
+</style>
+<div class="w">
+<section class="sec" id="skills">
+  <div class="shead"><h2>스킬과 근거</h2><p>도구마다 제가 실제로 무엇을 했는지, 그리고 어디서 확인할 수 있는지 함께 적었습니다.</p></div>
+  <div class="tw2"><table class="ev">
+    <thead><tr><th>도구·기술</th><th>실제로 한 일</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3">시뮬레이션</td></tr>
+      <tr><td>Pointwise</td><td>회전 영역, 블런트 뒷전, 후류 블록을 포함한 24-zone 정렬 격자(structured grid) 생성</td><td><a href="#clark-y">Clark-Y</a></td></tr>
+      <tr><td>아이소지오메트릭 해석 (IGA)</td><td>연구실 솔버용으로 CGNS 격자를 병합된 NURBS/B-spline 패치로 변환</td><td><a href="#clark-y">Clark-Y</a>, <a href="#orifice-venturi">오리피스/벤투리</a></td></tr>
+      <tr><td>이동 격자 CFD (ST-SI)</td><td>시공간 슬립 인터페이스로 회전 내부 격자를 구성. 시간 간격을 절반으로 줄여 CFL 조건 위반 해결</td><td><a href="#clark-y">Clark-Y</a></td></tr>
+      <tr><td>ParaView</td><td>SSH를 통한 클라이언트–서버 방식으로 속도장·압력장 후처리</td><td><a href="#clark-y">Clark-Y</a>, <a href="#orifice-venturi">오리피스/벤투리</a></td></tr>
+      <tr><td>리눅스 클러스터</td><td>연구실 클러스터에서 최종 5,000스텝 회전 격자 케이스 실행</td><td><a href="#clark-y">Clark-Y</a></td></tr>
+      <tr class="grp"><td colspan="3">프로그래밍·문서 작성</td></tr>
+      <tr><td>Python</td><td>격자 전처리 스크립트 실행, 보고서용 그림·표 생성</td><td><a href="#orifice-venturi">오리피스/벤투리</a></td></tr>
+      <tr><td>LaTeX</td><td>Python으로 만든 그림을 넣어 연구실 보고서 작성</td><td><a href="#orifice-venturi">오리피스/벤투리</a></td></tr>
+      <tr><td>MATLAB</td><td>SCARA 로봇 궤적 계획기 작성: 역기구학, 5차 블렌드, 특이점 검사, 관절 공간·직교 좌표 공간 그래프</td><td><a href="#scara">SCARA 궤적 계획</a></td></tr>
+      <tr><td>기술 문서 작성</td><td>실현 가능성과 한계 평가까지 포함한 제안서 전체를 공동 집필</td><td><a href="#counter-drone">대드론 제안</a></td></tr>
+      <tr class="grp"><td colspan="3">CAD</td></tr>
+      <tr><td>Fusion 360</td><td>회전·돌출 피처로 부품 모델링. 576개 패턴 구멍을 낸 경량 강판 도면 작성 (질량 −18%)</td><td><a href="#fusion360">강판 도면</a></td></tr>
+      <tr class="grp"><td colspan="3">전자회로·제작</td></tr>
+      <tr><td>디지털 논리</td><td>NAND 인버터와, 조향 방향을 기억하는 1비트 메모리로 쓴 S-R 래치</td><td><a href="#lf-robot">라인트레이서</a></td></tr>
+      <tr><td>KiCad, 납땜</td><td>555 타이머 PWM 보드 설계·납땜</td><td><a href="#lf-robot">라인트레이서</a></td></tr>
+      <tr><td>MOSFET 모터 구동</td><td>플라이백 다이오드를 단 로우사이드 스위칭</td><td><a href="#lf-robot">라인트레이서</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+</div>
+<style>
+.cvw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.cvp{display:block;border:1px solid var(--rule);background:#fff;transition:border-color .3s,transform .3s}
+.cvp:hover{border-color:var(--ink);transform:translateY(-2px)}
+.cvp img{display:block;width:100%;height:auto}
+.cvs p{margin:0 0 20px;max-width:46ch}
+.cvs ul{margin:0 0 24px;padding-left:18px;color:var(--mute);font-size:15px}
+.cvs li{margin-bottom:6px}
+@media(max-width:800px){.cvw{grid-template-columns:minmax(0,1fr)}.cvp{max-width:560px}}
+.ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ol img{aspect-ratio:4/3}
+.ol figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14.5px;margin-bottom:2px}
+@media(max-width:600px){.ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="w">
+<section class="sec" id="cv">
+  <div class="shead"><h2>CV</h2><p>인턴십에 지원할 때 실제로 보내는 한 장짜리 CV입니다. 최종 수정: 2026년 12월.</p></div>
+  <div class="cvw">
+    <a class="cvp" href="../cv/Joonyoung_Lee_CV.pdf" target="_blank" rel="noopener" aria-label="CV를 PDF로 열기"><img src="../img/cv-preview.jpg" alt="Joonyoung Lee의 한 장짜리 CV 미리보기" loading="lazy" width="1020" height="1320"></a>
+    <div class="cvs">
+      <p>이 사이트의 내용을 채용 담당자를 위해 한 장으로 압축했습니다.</p>
+      <ul>
+        <li>다키자와 연구실의 CFD 연구 (Clark-Y 실속 해석, 오리피스 vs. 벤투리)</li>
+        <li>대드론 제안서, SCARA 궤적 계획, 논리 게이트 로봇</li>
+        <li>군 복무, 교육 경험, 동아리 리더십</li>
+        <li>관련 수강 과목과 사용 도구</li>
+      </ul>
+      <div class="cta"><a class="btn fill" href="../cv/Joonyoung_Lee_CV.pdf" download>PDF 다운로드</a><a class="btn" href="../cv/Joonyoung_Lee_CV.pdf" target="_blank" rel="noopener">새 탭에서 열기</a></div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="w">
+<section class="sec" id="outside">
+  <div class="shead"><h2>연구실 밖에서</h2><p>시뮬레이션을 돌리지 않을 때는 이런 걸 합니다.</p></div>
+  <div class="gal ol">
+    <figure><img src="../img/futsal-tournament-1st.jpg" alt="대회 우승 후 도쿄의 옥상 구장에서 포즈를 취한 풋살팀. 다른 사람의 얼굴은 가림" loading="lazy"><figcaption><b>도쿄 대학 대항 풋살 대회 우승</b>뒷줄에 AC 밀란 유니폼을 입은 사람이 저입니다.</figcaption></figure>
+    <figure><img src="../img/band-concert-drums.jpg" alt="밴드 공연 무대에서 드럼을 치는 모습" loading="lazy"><figcaption><b>JOEUM 밴드 공연에서 드럼 연주</b>와세다대학교 밴드 동아리로, 부회장도 맡았습니다.</figcaption></figure>
+  </div>
+  <p class="gnote">다른 사람들의 얼굴은 사생활 보호를 위해 가렸습니다.</p>
+</section>
+</div>
+
+</main>
+
+<style>
+.pv{padding:44px 0 72px}
+.back{display:inline-block;margin-bottom:24px;font:600 14.5px Montserrat,system-ui,sans-serif;text-decoration:none}
+.pv h1{font-size:clamp(30px,4.2vw,44px);font-weight:700;margin-bottom:10px;max-width:24ch}
+.pv .tl{font-size:18px;color:var(--mute);max-width:60ch;margin-bottom:28px}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px 48px;align-items:start}
+.facts{background:var(--band);border-radius:6px;padding:20px 22px;font-size:14.5px}
+.facts dl{margin:0;display:grid;gap:12px}
+.facts dt{font:600 13px Montserrat,system-ui,sans-serif;color:var(--mute)}
+.facts dd{margin:0}
+.big{background:var(--tile);border-radius:6px;margin-bottom:28px;overflow:hidden}
+.big .art{aspect-ratio:2/1}
+.fig{position:relative;height:320px}
+.pfig{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;padding:8px 8px 0}
+.pfig svg{display:block;flex:1 1 260px;max-width:360px;height:auto}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:14px "Open Sans",system-ui,sans-serif;fill:var(--ink)}
+.fig text.b{font-weight:600}
+.fig text.m{fill:var(--mute)}
+.capt{font-size:14px;color:var(--mute);padding:10px 16px 12px;margin:0}
+.kn{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin:0 0 32px}
+.kn div{border-top:3px solid var(--acc);padding-top:10px}
+.kn b{display:block;font:700 22px/1.2 Montserrat,system-ui,sans-serif;white-space:nowrap}
+.kn span{font-size:14px;color:var(--mute)}
+.body h2{font-size:22px;margin:34px 0 12px}
+.body ul,.body ol{padding-left:22px;margin:0 0 14px}
+.body li{margin-bottom:6px}
+.body p,.body li{max-width:70ch}
+.tw{overflow-x:auto;margin:6px 0 16px}
+.tw table{border-collapse:collapse;font-size:14.5px;min-width:480px}
+.tw th,.tw td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule)}
+.tw th{font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:13.5px}
+.nextp{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--rule);font:600 15px Montserrat,system-ui,sans-serif}
+.nextp a{text-decoration:none}
+.ref{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}.facts{order:-1}}
+@media(max-width:520px){.fig{height:240px}.fig text{font-size:13px}}
+</style>
+
+<article class="pv" data-view="clark-y" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#work">← 전체 프로젝트</a>
+    <h1>Clark-Y 익형의 실속 과정: 회전 격자 CFD</h1>
+    <p class="tl">0°에서 60°까지 끊김 없이 피치업하며, Clark-Y 익형이 부착 유동에서 깊은 실속에 이르는 과정을 따라간 시뮬레이션입니다.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big pic"><img src="../img/clark-y-deep-stall.jpg" alt="깊은 실속 상태의 Clark-Y 익형 주위 CFD 유동장"><figcaption class="capt">깊은 실속: 피칭하는 익형에서 큰 와류가 떨어져 나와 하류로 흘러갑니다. 중간 발표에 썼던 ParaView 결과입니다.</figcaption></figure>
+        <div class="big"><div class="fig" id="regime"><svg id="af"></svg></div><p class="capt">받음각에 따라 제가 구분한 유동 영역입니다. 동적 실속 기준의 각도입니다 (무차원 피칭률 k ≈ 0.021). 익형은 표준 Clark-Y 좌표로 그렸습니다.</p></div>
+        <p>격자를 직접 만들고, 0°에서 60°까지 연속으로 피칭하는 Clark-Y 익형의 2D 비압축성 유동 해석을 수행했습니다. 회전하는 내부 격자를 슬립 인터페이스로 고정 외부 격자와 연결한 덕분에, 계획했던 고정 받음각 해석 5회를 한 번의 해석으로 대신하면서 익형이 약 21°에서 실속하는 모습까지 확인할 수 있었습니다.</p>
+        <div class="kn">
+          <div><b class="num">≈ 21°</b><span>피치업 중 실속</span></div>
+          <div><b class="num">≈ 15° / 26°</b><span>박리 시작 / 깊은 실속</span></div>
+          <div><b class="num">해석 1회</b><span>계획했던 고정 받음각 해석 5회 대신</span></div>
+          <div><b class="num">12,638</b><span>IGA 요소, 제어점 14,110개</span></div>
+        </div>
+        <h2>배경</h2>
+        <p>Clark-Y는 개인 프로젝트로 태양광 UAV를 설계하다가 처음 알게 됐습니다. 아랫면이 평평해서 만들기 쉽고, 록히드 베가나 스피릿 오브 세인트루이스 같은 고전 경비행기에도 쓰인 익형입니다. 받음각이 순항 상태에서 실속을 한참 넘어설 때까지 커지면 이 익형이 어떻게 거동하는지 직접 보고 싶었습니다.</p>
+        <p>목표: 0°–60° 유동 가시화, α에 따른 C<sub>L</sub>, C<sub>D</sub>, L/D 평가, 그리고 최대 L/D 각도와 실속 시작 각도 찾기.</p>
+        <h2>방법</h2>
+        <ol>
+          <li><b>격자.</b> Pointwise로 만든 24-zone 정렬 격자. 익형 주위의 원형 회전 영역, 극점 특이성(pole singularity)이 없는 블런트 뒷전, 후류 블록 2개로 구성했습니다.</li>
+          <li><b>IGA 변환.</b> CGNS → 유한요소 격자 → 베지에 추출(Bézier extraction) → 병합된 NURBS/B-spline 패치 순으로 변환해, 솔버가 매끄러운 스플라인 기저 함수 위에서 계산하도록 했습니다.</li>
+          <li><b>조건 설정.</b> 유입 속도 67 m/s (시위 1 m), 압력 유출 조건, 위·아래 경계의 수직 속도 고정, 익형 표면 속도 고정, 그리고 회전 영역과 고정 영역 사이의 시공간 슬립 인터페이스(ST-SI).</li>
+          <li><b>회전.</b> 5,000스텝 동안 타임스텝마다 α를 0.012°씩 증가 (약 161°/s).</li>
+        </ol>
+        <figure class="big pic pair"><div class="pp"><div><img src="../img/clark-y-mesh-rotating-region.jpg" alt="익형 주위에 원형 회전 영역이 있는 정렬 격자" loading="lazy"><span>회전 영역과 슬립 인터페이스</span></div><div><img src="../img/clark-y-mesh-near-wall.jpg" alt="Clark-Y 익형 주위 정렬 격자 확대" loading="lazy"><span>익형 근처</span></div></div><figcaption class="capt">제가 Pointwise로 만든 격자. 왼쪽: 익형과 함께 회전하는 원형 영역과, 여기에 연결된 고정 외부 격자. 오른쪽: 벽면과 후류를 따라 조밀하게 모은 셀.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="6" data-max="60" src="../img/clark-y-mesh-rotation.mp4" poster="../img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="익형을 피치업시키는 회전 격자"></video><figcaption class="capt"><b>움직이는 회전 격자.</b> 원형 내부 영역은 익형과 함께 돌고 외부 격자는 그대로 고정되어 있습니다. 둘이 슬라이딩 인터페이스에서 만나기 때문에 벽면 주위 셀이 전혀 찌그러지지 않습니다.</figcaption></figure>
+        <h2>제가 맡은 일</h2>
+        <ul>
+          <li>슬라이딩 인터페이스 토폴로지는 선배의 스케치를 따르고, Clark-Y 좌표로부터 24-zone Pointwise 격자를 직접 구축</li>
+          <li>CGNS에서 병합된 IGA 패치까지 격자 변환 파이프라인 전체를 실행</li>
+          <li>솔버를 설정하고 첫 비회전 케이스를 실행. 벽면 근처 셀의 해상도 부족을 진단하고 벽면 근처 격자를 다시 구축</li>
+          <li>연구실 클러스터에서 최종 5,000스텝 회전 격자 해석을 실행</li>
+          <li>ParaView(SSH 클라이언트–서버)로 결과를 후처리하고, 유동 영역을 구분해 중간 발표에서 발표</li>
+          <li>해석에 실제로 쓰인 값을 입력 파일과 대조해, 해석의 점성계수가 비행 조건의 공기와 200배 차이 난다는 것을 찾아냄</li>
+        </ul>
+        <h2>결과</h2>
+        <ul>
+          <li>α ≤ 11.5°: 부착 유동, 얇은 후류</li>
+          <li>α ≈ 15°: 뒷전 근처에서 박리 시작</li>
+          <li>α ≈ 17–18°: 뒷전에서 와류 방출</li>
+          <li>α ≈ 21°: 박리가 앞전까지 도달하며 실속</li>
+          <li>α ≥ 26°: 앞전에서 큰 와류가 생기는 깊은 실속(deep stall)</li>
+        </ul>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 속도장"></video><figcaption class="capt"><b>속도장, 0° → 60° 전체 구간.</b> 영상 아래 라벨에 각도별 유동 영역이 표시됩니다.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 압력장"></video><figcaption class="capt"><b>압력장, 같은 해석.</b> 와류 중심은 고리 모양의 점으로 나타나고, 받음각이 커질수록 익형에서 말려 떨어져 하류로 이동합니다.</figcaption></figure>
+        <p>익형이 k ≈ 0.021로 피치업하기 때문에, 정적 풍동 시험보다 실속이 늦게 나타날 수 있습니다. 또 이 해석은 해당 조건 공기의 1/200인 점성계수를 사용해서, 비행 조건 값인 약 3.9 × 10⁶이 아니라 Re ≈ 7.8 × 10⁸에 해당합니다.</p>
+        <h2>안 됐던 것 → 바꾼 것</h2>
+        <ul>
+          <li>첫 해석에서는 벽면 근처 셀이 너무 성겨 경계층을 해상하지 못함 → 벽면 근처 격자를 다시 구축.</li>
+          <li>시간 간격(time step) 0.01이 CFL 조건을 만족하지 못함 → 절반인 0.005로 줄임.</li>
+          <li>고정 받음각 해석을 5번 따로 돌릴 계획이었음 → 회전 격자 스윕 1회로 대체. 케이스 수가 줄고, 실속 과정을 연속으로 볼 수 있음.</li>
+        </ul>
+        <h2>다음 단계</h2>
+        <p>공력 이력(force history)에서 α에 따른 C<sub>L</sub>, C<sub>D</sub>, L/D를 추출하고, 벽면 근처 해상도(y+)를 확인하고, 회전 속도의 영향을 살펴본 뒤, 공개된 풍동 데이터와 비교할 계획입니다.</p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>기간</dt><dd>2026.09 – 진행 중</dd></div>
+        <div><dt>유형</dt><dd>연구, <a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">다키자와 연구실</a> 학부생 미니 프로젝트</dd></div>
+        <div><dt>팀</dt><dd>개인 (지도: Thejaka Jayasinghe)</dd></div>
+        <div><dt>담당</dt><dd>격자 생성, 전처리, 솔버 설정, 해석, 분석</dd></div>
+        <div><dt>도구</dt><dd>Pointwise, 연구실 자체 IGA 유동 솔버, ParaView, 리눅스 클러스터</dd></div>
+        <div><dt>진행 상황</dt><dd>1단계(유동 가시화) 완료, 공력 계수는 진행 중</dd></div>
+        <div><dt>기술</dt><dd>CFD, 이동 격자 해석 (ST-SI), 아이소지오메트릭 해석</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#work">← 전체 프로젝트</a><a href="#orifice-venturi">다음: 오리피스 vs. 벤투리 →</a></div>
+  </div>
+</article>
+
+<article class="pv" data-view="orifice-venturi" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#work">← 전체 프로젝트</a>
+    <h1>오리피스 vs. 벤투리: 연구실에서의 첫 CFD 연구</h1>
+    <p class="tl">연구실 온보딩 프로젝트로, 고전적인 내부 유동 문제를 대상으로 격자 → 솔버 → LaTeX 보고서까지 전체 워크플로를 경험했습니다.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big pic"><img src="../img/orifice-venturi-velocity-full.jpg" alt="t = 10 s에서 오리피스관(위)과 벤투리관(아래) 전체의 속도 크기"><figcaption class="capt">t = 10 s의 속도 크기, 같은 0–50 m/s 색 스케일: 오리피스(위), 벤투리(아래), 유동은 왼쪽에서 오른쪽. 오리피스의 후류는 관 전체를 채우고, 벤투리의 교란은 목 부근에 머뭅니다.</figcaption></figure>
+        <p>같은 크기의 오리피스관과 벤투리관을 흐르는 공기의 2D 비압축성 해석을 수행하고 둘을 비교했습니다. 오리피스의 날카로운 모서리에서 떨어져 나온 와류는 하류 배관 전체로 퍼졌습니다. 반면 목이 둥근 벤투리에서는 와류가 목 부근에 머물렀고, 압력 저하도 약 4배 얕았습니다.</p>
+        <div class="kn">
+          <div><b class="num">Re ≈ 1.85 × 10⁵</b><span>20 °C 공기, U = 20 m/s, D = 140 mm</span></div>
+          <div><b class="num">−4.8 kPa</b><span>후류 최저 압력, 오리피스</span></div>
+          <div><b class="num">−1.2 kPa</b><span>후류 최저 압력, 벤투리</span></div>
+        </div>
+        <h2>한 일</h2>
+        <ul>
+          <li>연구실의 Python 전처리 스크립트로 두 관의 아이소지오메트릭(IGA) 격자를 다시 생성</li>
+          <li>동일한 조건(벽면 점착 조건, 속도 유입, 압력 유출)으로 두 비정상 해석을 실행</li>
+          <li>출력 데이터를 변환하고 ParaView로 속도장·압력장을 후처리</li>
+          <li>보고서에 쓴 모든 파라미터를 강의 예제가 아니라 실제 해석의 설정 파일에서 가져옴</li>
+          <li>첫 연구실 보고서를 LaTeX로 작성. 그림과 표는 Python으로 만들어 문서에 바로 넣음</li>
+        </ul>
+        <figure class="big pic pair"><div class="pp"><div><img src="../img/orifice-mesh-throat.jpg" alt="날카로운 모서리를 가진 오리피스판 주위 격자" loading="lazy"><span>오리피스 목</span></div><div><img src="../img/venturi-mesh-throat.jpg" alt="둥근 벤투리 목 주위 격자" loading="lazy"><span>벤투리 목</span></div></div><figcaption class="capt">목 부근의 IGA 격자. 형상이 가장 급하게 변하는 곳, 즉 오리피스의 날카로운 모서리와 벤투리의 곡면 벽을 가장 조밀하게 했습니다.</figcaption></figure>
+        <h2>배운 점</h2>
+        <ul>
+          <li>연구용 CFD 파이프라인이 실제로 돌아가는 방식: 격자, 솔버 설정, 원시 출력, 그리고 물리적으로 의미 있는 그래프까지</li>
+          <li>속도와 압력을 함께 읽는 법: 저압 지점은 와류 중심 위에 있고, 날카로운 모서리에서 생기는 박리가 오리피스의 압력 손실이 벤투리보다 큰 이유를 설명해 줌</li>
+          <li>재현 가능한 보고서 만들기: 그림과 표는 손으로 옮긴 숫자가 아니라 Python에서 바로 생성</li>
+        </ul>
+        <figure class="big pic"><img src="../img/orifice-venturi-pressure-full.jpg" alt="t = 10 s에서 오리피스관(위)과 벤투리관(아래)의 압력" loading="lazy"><figcaption class="capt">t = 10 s의 게이지 압력: 오리피스(위, −4.8 ~ −0.5 kPa), 벤투리(아래, −1.2 ~ 0.4 kPa). 고리 모양의 파란 점이 저압의 와류 중심이며, 속도 그림에서 빠르게 소용돌이치는 부분과 위치가 겹칩니다. 두 그림의 색 스케일은 서로 다릅니다.</figcaption></figure>
+        <p>이 경험이 다음 연구실 프로젝트인 <a href="#clark-y">Clark-Y 익형의 실속 과정 회전 격자 해석</a>으로 이어졌습니다.</p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>기간</dt><dd>2026년 봄</dd></div>
+        <div><dt>유형</dt><dd>연구실 온보딩 프로젝트, <a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">다키자와 연구실</a> 학부 3학년 세미나</dd></div>
+        <div><dt>팀</dt><dd>개인 (지도: 다키자와 겐지 교수)</dd></div>
+        <div><dt>도구</dt><dd>연구실 자체 IGA 유동 솔버, Python, ParaView, LaTeX</dd></div>
+        <div><dt>기술</dt><dd>CFD 기초, IGA, ParaView, Python, LaTeX</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#clark-y">← Clark-Y 익형</a><a href="#counter-drone">다음: 대드론 개념 →</a></div>
+  </div>
+</article>
+
+<article class="pv" data-view="counter-drone" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#work">← 전체 프로젝트</a>
+    <h1>비물리적 대드론 개념: 센서–비행 제어기 링크에 대한 EMI</h1>
+    <p class="tl">군 복무 중 둘이서 작성한 대드론(counter-UAS) 제안서로, 드론의 무선 링크가 아니라 내부 센서 버스를 겨냥합니다.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <div class="big"><span class="art" data-art="chain"></span><p class="capt">시스템 개념: 탐지 → 식별 확인 → 센서 버스를 통한 무력화 → 평가.</p></div>
+        <p>동료 병사와 함께, IMU와 비행 제어기 사이의 유선 링크에 전자기 간섭(EMI)을 주입해 소형 드론을 떨어뜨리는 이동형 시스템의 기술 제안서를 조사하고 작성했습니다. 이 방식은 GNSS를 재밍하거나 드론을 격추하지 않고도 자세 제어를 무너뜨립니다. 동료 심사를 거친 KAIST 연구(NDSS 2023)를 토대로 개념을 세우고 그 주변에 탐지와 시각 식별 체계를 더했으며, 23개 출품작 중 4위(1–3등상 다음인 노력상)로 사단장상을 받았습니다. 장교와 부사관 팀들 사이에서 유일한 병사 팀이었습니다.</p>
+        <div class="kn">
+          <div><b class="num">23개 중 4위</b><span>사단 예선 출품작 (1–3등상 다음인 노력상)</span></div>
+          <div><b class="num">~150–310 kW</b><span>100 m에서 필요한 추정 출력, 저희가 짚은 핵심 한계</span></div>
+        </div>
+        <h2>배경</h2>
+        <p>소형 드론은 낮고 느리게 날아서, 레이더로는 새나 다른 작은 물체와 구별하기 어렵습니다. 미리 입력된 GPS 경로로 비행하는 드론에는 링크 재밍이 통하지 않고, 하드킬 수단(미사일, 화기, 레이저)은 빗나가는 일이 잦은 데다 아군 시설이나 민간 지역 근처에서는 잔해 위험이 있습니다. 저희는 자율 비행 드론에도 통하면서, 식별이 잘못됐더라도 영구적인 손상을 남기지 않는 소프트킬 방식을 원했습니다.</p>
+        <h2>방법</h2>
+        <ol>
+          <li><b>운용 중인 체계 조사.</b> 현재 운용 중인 대드론 체계(방공 차량, 재머, 레이더·레이저 거리측정기 탐지, 하드킬 무기, 드론 대 드론 요격)를 검토하고 각각의 한계를 정리.</li>
+          <li><b>과학적 근거.</b> 모든 관성 센서는 하나의 공유 디지털 버스(I²C/SPI)로 비행 제어기에 데이터를 보냅니다. 이 버스가 교란되면 자이로, 가속도계, 지자기 센서 데이터가 한꺼번에 오염되기 때문에, 센서 융합이 기댈 수 있는 정상 센서가 남지 않고 PID 루프는 한 주기 안에 무너집니다.</li>
+          <li><b>시스템 개념.</b> 레이더, EO/IR, 레이저 거리측정기로 탐지하고, 교전 규칙에 따라 교전 전에 PTZ 카메라로 식별을 확인하며, 지향성 EMI 방사기로 무력화하고, 드론 대 드론 요격기를 예비 수단으로 둡니다.</li>
+          <li><b>실현 가능성과 한계.</b> 측정값, 시뮬레이션 값, 외삽 값을 구분하고, 거리에 따라 필요 출력이 얼마나 커지는지 추적했습니다.</li>
+        </ol>
+        <h2>제가 맡은 일</h2>
+        <p>제안서는 함께 조사하고 썼기 때문에, 아래 항목은 모두 공동 작업입니다.</p>
+        <ul>
+          <li>운용 중인 대드론 체계를 함께 조사하고, 공백(자율 비행 드론 대응, 낮은 부수 피해 위험)을 도출</li>
+          <li>NDSS 2023의 연구 결과를 운용 가능한 시스템 개념으로 함께 발전</li>
+          <li>탐지–식별–무력화–평가 구조와 예비 요격기의 역할을 함께 설계</li>
+          <li>실현 가능성·한계 평가를 포함한 제안서 전체를 공동 집필</li>
+        </ul>
+        <h2>설계 판단</h2>
+        <ul>
+          <li><b>무선 링크 대신 센서 버스:</b> 미리 입력된 GPS 경로로 나는 드론에는 링크 재밍이 통하지 않고, GNSS 기만은 주변 기지국이나 변전소가 의존하는 시각 동기 신호까지 오염시킬 수 있습니다.</li>
+          <li><b>교전 전 시각 식별:</b> PTZ 카메라로 표적을 확인하며, 잘못 교전하더라도 영구적인 손상이 남지 않습니다.</li>
+          <li><b>예비 요격기:</b> 알려지지 않은 비행 제어 보드나, 전파 방사가 허용되지 않는 지역을 담당합니다.</li>
+        </ul>
+        <h2>결과</h2>
+        <ul>
+          <li>이 방식은 보고된 EMP/HPEM 체계보다 훨씬 적은 출력으로 충분하지만, 상용 비행 제어기는 실험실에서 0.1–0.5 m 거리에 10–100 W가 필요했습니다. 따라서 100 m 거리의 드론에는 수백 kW급 송신기가 필요합니다. 현실적인 첫 적용 분야는 근거리 방호입니다.</li>
+          <li>하드웨어는 제작하거나 시험하지 않았으며, 모든 정량적 수치는 동료 심사를 거친 원 논문에 근거합니다.</li>
+        </ul>
+        <figure class="big pic cert"><img src="../img/counter-drone-award-certificate.jpg" alt="2024년 8월 1일자 육군 제5보병사단장 명의의 상장" loading="lazy"><figcaption><b>제가 받은 상장.</b> 「승진 과학기술강군」 공모전 사단 예선대회에서 「이동형 다기능 안티드론 시스템 개발」을 주제로 받은, 2024년 8월 1일자 제5보병사단장 상장(노력상)입니다. <span>보안상의 이유로 사단장 성명과 관인은 가렸습니다.</span></figcaption></figure>
+        <h2>정리와 다음 단계</h2>
+        <p>기발한 공격 기법만으로는 시스템의 절반일 뿐이고, 실제로 배치할 수 있을지는 탐지, 식별, 그리고 원거리에서의 출력이 결정합니다. 실제 시스템으로 가기 위한 다음 단계는 기종별 비행 제어 보드의 EMI 취약성 데이터베이스 구축, 차폐실에서의 출력–거리 측정, 그리고 허가를 받은 야외 시험입니다.</p>
+        <p class="ref">J. Jang, M. Cho, J. Kim, D. Kim, Y. Kim, "Paralyzing Drones via EMI Signal Injection on Sensory Communication Channels," NDSS 2023. <a href="https://doi.org/10.14722/ndss.2023.24616">doi:10.14722/ndss.2023.24616</a></p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>기간</dt><dd>2024.06 – 2024.08</dd></div>
+        <div><dt>유형</dt><dd>군 공모전, 2024 육군 제5군단 「승진 과학기술강군」 공모전 (사단 예선대회)</dd></div>
+        <div><dt>팀</dt><dd>2인 (동료 병사와 함께)</dd></div>
+        <div><dt>담당</dt><dd>제안서 전체를 공동 조사·집필</dd></div>
+        <div><dt>진행 상황</dt><dd>문헌 기반 개념 제안, 하드웨어 미제작</dd></div>
+        <div><dt>기술</dt><dd>시스템 엔지니어링, 대드론 체계 개념, 비행 제어 (PID, 상태 추정), 기술 문서 작성</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#orifice-venturi">← 오리피스 vs. 벤투리</a><a href="#lf-robot">다음: 라인트레이서 →</a></div>
+  </div>
+</article>
+
+<article class="pv" data-view="lf-robot" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#work">← 전체 프로젝트</a>
+    <h1>논리 게이트로 만든 라인트레이서</h1>
+    <p class="tl">마이크로컨트롤러 대신 논리 게이트로 조향하는 3 V 라인트레이서. 학기 말 타임 트라이얼에서 8명 중 3위.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big cert hero"><img src="../img/lf-robot-finished.jpg" alt="완성된 라인트레이서 로봇"><figcaption><b>완성된 로봇.</b> 앞판에 배터리 박스, 앞다리에 IR 센서, 뒤쪽에 구동 바퀴. <span>위의 하트는 벨크로 끈을 장식용으로 모양 낸 것입니다.</span></figcaption></figure>
+        <p>마이크로컨트롤러 없이 IR 센서 2개, NAND 게이트 4개, MOSFET 모터 스위치로 검은 선을 따라가는 로봇을 만들었습니다. 1비트 메모리(S-R 래치)를 추가하자 선을 놓칠 때마다 멈추던 로봇이 코스를 완주하게 됐고, 더 빠른 기어박스와 PWM 속도 제한을 더해 3바퀴 29초, 8명 중 3위를 기록했습니다.</p>
+        <div class="kn">
+          <div><b class="num">29 s</b><span>3바퀴, 8명 중 3위</span></div>
+          <div><b class="num">114.7 → 38.2</b><span>기어비: 토크는 ⅓, 바퀴 속도는 약 3배</span></div>
+          <div><b class="num">4개 버전</b><span>회로 개선, LF1 → LF4</span></div>
+        </div>
+        <figure class="big pic vid"><video src="../img/lf-robot-3-laps.mp4" poster="../img/lf-robot-3-laps-poster.jpg" controls muted playsinline preload="metadata" aria-label="트랙 3바퀴를 도는 로봇"></video><figcaption class="capt"><b>3바퀴 29초, 편집 없음.</b> 3 V 전원으로 검은 선 트랙을 시계 방향으로 3바퀴 도는 모습.</figcaption></figure>
+        <h2>배경</h2>
+        <p>목표는 3 V 전원으로 검은 선 트랙 3바퀴를 완주한 뒤 기록을 줄이는 것이었습니다. 마이크로컨트롤러가 없으니 모든 조향 판단은 논리 회로의 배선에서 그대로 나오고, 회로를 바꿀 때마다 그 변화가 로봇의 주행에 바로 드러납니다.</p>
+        <h2>조향 방식</h2>
+        <div class="tw"><table>
+          <thead><tr><th>왼쪽 센서</th><th>오른쪽 센서</th><th>왼쪽 모터</th><th>오른쪽 모터</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td>검정</td><td>검정</td><td>ON</td><td>ON</td><td>직진</td></tr>
+            <tr><td>흰색</td><td>검정</td><td>ON</td><td>OFF</td><td>우회전, 선으로 복귀</td></tr>
+            <tr><td>검정</td><td>흰색</td><td>OFF</td><td>ON</td><td>좌회전, 선으로 복귀</td></tr>
+            <tr><td>흰색</td><td>흰색</td><td>유지</td><td>유지</td><td>마지막 보정 유지</td></tr>
+          </tbody>
+        </table></div>
+        <h2>방법</h2>
+        <ol>
+          <li><b>기구부.</b> 앞쪽에 센서와 배터리 박스, 가운데에 브레드보드, 뒤쪽에 더블 기어박스로 구동하는 바퀴, 앞쪽 아래에 슬라이딩 스키드.</li>
+          <li><b>센싱.</b> IR 반사형 센서 2개 (TCRT5000 기반, 디지털 출력). 흑/백 신호가 깔끔하게 나오도록 트리머(가변저항)로 각각의 임계값을 조정.</li>
+          <li><b>논리.</b> 74HC00 하나를 인버터 2개와, 어느 모터를 돌릴지 정하는 교차 결합 S-R 래치로 사용.</li>
+          <li><b>구동.</b> 모터마다 로우사이드 N채널 MOSFET로 스위칭하고, 플라이백 다이오드와 상태 LED를 달았습니다.</li>
+          <li><b>속도.</b> KiCad로 설계하고 납땜한 555 타이머 PWM 보드가 공용 MOSFET를 스위칭해 두 모터의 평균 전압을 조절.</li>
+        </ol>
+        <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-robot-logic-stage.jpg" alt="로봇 섀시 위의 브레드보드: 논리 칩, MOSFET 2개, LED 2개" loading="lazy"><span>논리 회로부</span></div><div><img src="../img/lf-robot-underside.jpg" alt="더블 기어박스, 모터 2개, IR 센서 2개가 보이는 로봇 아랫면" loading="lazy"><span>아랫면</span></div></div><figcaption class="capt">제작 중인 모습. 왼쪽: 가운데에 74HC00이 있고 모터마다 MOSFET 드라이버와 상태 LED가 달린 브레드보드. 오른쪽: 아랫면. 뒤쪽에 더블 기어박스와 모터, 앞쪽에 IR 센서, 그 사이에 슬라이딩 스키드.</figcaption></figure>
+        <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-pwm-board-front.jpg" alt="555 타이머 IC, 파란색 트리머 저항 2개, 슬라이드 스위치를 단 PWM 보드" loading="lazy"><span>부품면</span></div><div><img src="../img/lf-pwm-board-back.jpg" alt="PWM 보드의 납땜면" loading="lazy"><span>납땜면</span></div></div><figcaption class="capt">KiCad로 설계하고 손으로 직접 납땜한 PWM 보드. 왼쪽: 555 타이머, 주파수와 듀티를 조절하는 트리머 2개, 선택 스위치. 오른쪽: 납땜면. 납땜은 전부 제가 했습니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/lf-pwm-bench-test.jpg" alt="벤치 테스트 중 브레드보드에 꽂은 PWM 보드와 오실로스코프 프로브" loading="lazy"><figcaption class="capt"><b>장착 전 벤치 테스트.</b> 완성한 PWM 보드를 브레드보드에 꽂고 오실로스코프 프로브를 연결해, 로봇에 올리기 전에 작업대에서 점검했습니다.</figcaption></figure>
+        <h2>제가 맡은 일</h2>
+        <ul>
+          <li>섀시와 기어박스를 조립하고 센서를 장착한 뒤, 높이와 임계값을 보정</li>
+          <li>회로도를 보며 인버터, 래치, MOSFET 드라이버 단을 배선하고 디버깅</li>
+          <li>KiCad로 555 PWM 보드를 설계하고 납땜</li>
+          <li>더 빠른 기어박스로 교체하고, 시험 주행을 거듭하며 PWM 듀티비와 센서 위치를 튜닝</li>
+        </ul>
+        <h2>안 됐던 것 → 바꾼 것</h2>
+        <ul>
+          <li><b>선을 놓치면 그대로 정지 (LF2).</b> 두 센서가 모두 흰색 위에 있으면 어느 쪽으로 돌아야 할지 알려 주는 입력이 없었음 → 마지막으로 선을 본 쪽을 기억하는 S-R 래치를 추가.</li>
+          <li><b>커브에서 너무 빠름.</b> 바퀴 속도가 3배가 되자 보정이 따라가지 못함 → 빠른 기어박스는 그대로 두고 PWM으로 모터 평균 전압을 낮춤.</li>
+          <li><b>커브에서 코스 이탈.</b> 센서 높이는 흑/백 판별 여유를, 위치는 커브를 얼마나 일찍 감지하는지를 결정함 → 주행을 반복하며 둘 다 다시 조정한 뒤 고정.</li>
+          <li><b>처음 전원을 넣었을 때 회로가 동작하지 않음.</b> NAND 핀과 래치 교차 연결에 배선 오류가 있었음 → 모든 연결을 회로도와 하나하나 대조.</li>
+          <li><b>앞쪽에 둔 배터리 (나중에 깨달은 점).</b> 앞쪽 무게가 슬라이딩 스키드에 실리면서 마찰 저항과 요(yaw) 관성이 커짐 → 다음에는 구동축 쪽으로 옮길 것. 실제로 시험하지는 않았기 때문에 랩타임 개선 효과는 주장하지 않습니다.</li>
+        </ul>
+        <h2>핵심 정리</h2>
+        <p>어떤 속도 개선보다 1비트 메모리 하나가 더 중요했습니다. 그게 없으면 로봇은 완주조차 못 했고, 그게 생기자 나머지는 전기적 설정과 기구 배치를 함께 최적화하는 튜닝 문제가 되었습니다.</p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>유형</dt><dd>수업 프로젝트, 메카트로닉스 실험 기초, 와세다</dd></div>
+        <div><dt>기간</dt><dd>실험 4회 + 최종 타임 트라이얼</dd></div>
+        <div><dt>팀</dt><dd>개인 (학생 1인당 로봇 1대)</dd></div>
+        <div><dt>담당</dt><dd>로봇 전체의 제작, 배선, 디버깅, 튜닝</dd></div>
+        <div><dt>도구</dt><dd>74HC00 NAND 논리, MOSFET 모터 드라이버, LMC555 PWM, KiCad, 납땜</dd></div>
+        <div><dt>기술</dt><dd>디지털 논리, MOSFET 구동, PWM, PCB 설계, 메카트로닉스 튜닝</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#counter-drone">← 대드론 개념</a><a href="#work">전체 프로젝트 →</a></div>
+  </div>
+</article>
+
+
+<article class="pv" data-view="fusion360" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#skills">← 스킬</a>
+    <h1>Fusion 360 수업 과제: 경량 강판 설계</h1>
+    <p class="tl">와세다 ‘Micro/Nano Machine’ 수업의 CAD 과제 2건입니다. 툴을 익히기 위한 첫 모델링, 그리고 설계 요구사항을 치수가 들어간 도면으로 옮긴 과제입니다.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big pic"><img src="../img/cad-steel-plate-drawing.jpg" alt="10 mm 관통 구멍을 24 × 24 격자로 배치한 500 × 500 × 10 mm 강판의 Fusion 360 도면 (정면도, 측면도, 등각 투상도)"><figcaption class="capt"><b>과제 2, 제가 그린 도면.</b> 18 mm 피치로 Ø10 관통 구멍 576개를 낸 500 × 500 × 10 mm 강판. 클릭하면 치수를 볼 수 있습니다.</figcaption></figure>
+        <p>과제는 정사각형 강판의 외형 치수(0.5 m × 0.5 m × 10 mm)를 유지하면서, 구조 강성을 희생하지 않고 더 가볍고 방열이 잘 되게 만드는 것이었습니다. 저는 작은 관통 구멍을 규칙적인 격자로 배치하되 모든 가장자리에서 43 mm 안쪽에서 멈추게 해, 구멍 영역 둘레에 꽉 찬 테두리가 남도록 했습니다.</p>
+        <div class="kn">
+          <div><b class="num">−18%</b><span>질량: 16.07 kg (구멍 없는 판 19.6 kg)</span></div>
+          <div><b class="num">+17%</b><span>표면적: 6105 cm² (원래 5200 cm²)</span></div>
+          <div><b class="num">576 × Ø10</b><span>관통 구멍, 24 × 24 격자</span></div>
+          <div><b class="num">18 mm</b><span>피치, 43 mm 테두리</span></div>
+        </div>
+        <h2>설계 판단</h2>
+        <ul>
+          <li><b>큰 구멍 몇 개 대신 작은 구멍 여러 개:</b> 덜어 내는 재료가 고르게 분산되어, 판의 특정 부분만 약해지는 일이 없습니다.</li>
+          <li><b>꽉 찬 테두리:</b> 구멍 영역 둘레의 43 mm 테두리가 가장자리를 온전하게 지켜 줍니다.</li>
+          <li><b>노출 면적 증가:</b> 구멍마다 안쪽 벽면이 생기기 때문에, 재료를 덜어 냈는데도 표면적은 17% 늘어납니다.</li>
+        </ul>
+        <h2>과제 1: 툴 익히기</h2>
+        <figure class="big pic"><img src="../img/cad-snowman-fusion360.jpg" alt="회전체와 돌출 형상으로 만든 눈사람 모델의 Fusion 360 화면" loading="lazy"><figcaption class="capt"><b>첫 Fusion 360 모델.</b> 수업 튜토리얼 영상을 따라 회전체로 몸통을 만들고, 모자·단추·팔 같은 디테일은 돌출로 만든 눈사람.</figcaption></figure>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>기간</dt><dd>2026.10 – 2026.11</dd></div>
+        <div><dt>과목</dt><dd>Micro/Nano Machine, 와세다대학교 (쓰치야 가즈요시 교수)</dd></div>
+        <div><dt>유형</dt><dd>개인 과제, CAD 과제 2건</dd></div>
+        <div><dt>도구</dt><dd>Autodesk Fusion 360 (모델링, 도면)</dd></div>
+        <div><dt>기술</dt><dd>3D 모델링, 회전·돌출 피처, 패턴 피처, 기술 도면</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#skills">← 스킬</a><a href="#work">주요 프로젝트 →</a></div>
+  </div>
+</article>
+
+
+<article class="pv" data-view="scara" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#skills">← 스킬</a>
+    <h1>MATLAB으로 구현한 SCARA 동작 계획</h1>
+    <p class="tl">와세다 ‘Fundamentals of Robotics’ 기말 프로젝트: SCARA 로봇이 장애물을 넘어 A에서 C로 이동하도록, 위치·속도·가속도가 매끄러운 궤적을 계획합니다.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <div class="big"><div class="pfig" style="align-items:flex-start"><svg viewBox="0 0 330 330" role="img" aria-label="장애물을 넘어 A에서 B를 거쳐 C로 가는 계획 경로의 평면도"><text x="16" y="24" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">평면도  x–y [mm]</text><line x1="58.75" y1="170.0" x2="290.75" y2="170.0" style="stroke:var(--rule);stroke-width:1" stroke-dasharray="3 3"/><line x1="95.0" y1="315.0" x2="95.0" y2="25.0" style="stroke:var(--rule);stroke-width:1" stroke-dasharray="3 3"/><text x="87.0" y="290.0" text-anchor="end" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">-80</text><text x="87.0" y="232.0" text-anchor="end" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">-40</text><text x="87.0" y="116.0" text-anchor="end" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">40</text><text x="87.0" y="58.0" text-anchor="end" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">80</text><text x="153.0" y="186.0" text-anchor="middle" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">x 40</text><line x1="95.0" y1="170.0" x2="240.0" y2="170.0" style="stroke:var(--acc);stroke-width:5"/><text x="240.0" y="188.0" text-anchor="end" style="fill:var(--acc);font:11px IBM Plex Mono,monospace">장애물</text><rect x="90.0" y="165.0" width="10" height="10" style="fill:var(--ink)"/><text x="85.0" y="162.0" text-anchor="end" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">베이스</text><polyline points="211.0,286.0 211.0,286.0 211.1,285.8 211.3,285.4 211.6,284.8 212.1,283.7 212.8,282.3 213.6,280.6 214.5,278.5 215.5,276.2 216.4,273.7 217.4,271.2 218.3,268.7 219.1,266.2 219.9,263.7 220.6,261.2 221.3,258.7 221.9,256.2 222.5,253.7 223.0,251.2 223.5,248.7 223.9,246.2 224.3,243.7 224.6,241.2 224.9,238.8 225.1,236.3 225.3,233.8 225.4,231.4 225.5,228.9 225.5,226.5 225.5,224.0 225.4,221.6 225.3,219.2 225.1,216.9 224.9,214.5 224.7,212.1 224.4,209.8 224.1,207.5 223.7,205.2 223.2,202.9 222.8,200.7 222.3,198.4 221.7,196.2 221.1,194.1 220.5,191.9 219.8,189.8 219.1,187.7 218.3,185.6 217.5,183.5 216.7,181.5 215.8,179.5 215.0,177.6 214.1,175.8 213.3,174.1 212.6,172.8 212.0,171.7 211.5,170.9 211.2,170.4 211.1,170.1 211.0,170.0 211.0,170.0 211.0,170.0 211.1,169.9 211.2,169.6 211.5,169.1 212.0,168.3 212.6,167.2 213.3,165.9 214.1,164.2 215.0,162.4 215.8,160.5 216.7,158.5 217.5,156.5 218.3,154.4 219.1,152.3 219.8,150.2 220.5,148.1 221.1,145.9 221.7,143.8 222.3,141.6 222.8,139.3 223.2,137.1 223.7,134.8 224.1,132.5 224.4,130.2 224.7,127.9 224.9,125.5 225.1,123.1 225.3,120.8 225.4,118.4 225.5,116.0 225.5,113.5 225.5,111.1 225.4,108.6 225.3,106.2 225.1,103.7 224.9,101.2 224.6,98.8 224.3,96.3 223.9,93.8 223.5,91.3 223.0,88.8 222.5,86.3 221.9,83.8 221.3,81.3 220.6,78.8 219.9,76.3 219.1,73.8 218.3,71.3 217.4,68.8 216.4,66.3 215.5,63.8 214.5,61.5 213.6,59.4 212.8,57.7 212.1,56.3 211.6,55.2 211.3,54.6 211.1,54.2 211.0,54.0 211.0,54.0" style="fill:none;stroke:var(--cool);stroke-width:2"/><circle cx="211.0" cy="286.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="221.0" y="290.0" text-anchor="start" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">A</text><circle cx="211.0" cy="170.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="223.0" y="162.0" text-anchor="start" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">B</text><circle cx="211.0" cy="54.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="221.0" y="58.0" text-anchor="start" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">C</text></svg><svg viewBox="0 0 330 290" role="img" aria-label="측면도: 경로가 B에서 z = 40 mm까지 올라가 높이 20 mm의 장애물 위를 지남"><text x="16" y="24" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">측면도  y–z [mm]</text><line x1="33.0" y1="250.0" x2="313.0" y2="250.0" style="stroke:var(--ink);stroke-width:1"/><text x="61.0" y="268.0" text-anchor="middle" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">y -80</text><text x="173.0" y="268.0" text-anchor="middle" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">y 0</text><text x="285.0" y="268.0" text-anchor="middle" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">y 80</text><line x1="33.0" y1="178.0" x2="313.0" y2="178.0" style="stroke:var(--rule);stroke-width:1" stroke-dasharray="3 3"/><text x="33.0" y="173.0" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">z 20</text><line x1="33.0" y1="106.0" x2="313.0" y2="106.0" style="stroke:var(--rule);stroke-width:1" stroke-dasharray="3 3"/><text x="33.0" y="101.0" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">z 40</text><rect x="170.0" y="178.0" width="6" height="72.0" style="fill:var(--acc)"/><text x="182" y="192" style="fill:var(--acc);font:11px IBM Plex Mono,monospace">H 20</text><polyline points="61.0,250.0 61.0,250.0 61.2,249.8 61.5,249.3 62.2,248.5 63.2,247.3 64.6,245.6 66.3,243.6 68.3,241.2 70.5,238.5 72.9,235.6 75.3,232.7 77.7,229.8 80.1,227.0 82.5,224.1 84.9,221.2 87.3,218.3 89.7,215.4 92.2,212.6 94.6,209.7 97.0,206.8 99.4,203.9 101.8,201.0 104.2,198.2 106.6,195.3 109.0,192.4 111.4,189.5 113.8,186.6 116.1,183.8 118.5,180.9 120.8,178.0 123.1,175.1 125.5,172.2 127.8,169.4 130.0,166.5 132.3,163.6 134.6,160.7 136.8,157.8 139.0,155.0 141.2,152.1 143.4,149.2 145.5,146.3 147.7,143.4 149.8,140.6 151.9,137.7 153.9,134.8 155.9,131.9 158.0,129.0 159.9,126.2 161.9,123.3 163.8,120.4 165.7,117.5 167.4,114.8 169.0,112.4 170.3,110.4 171.3,108.7 172.1,107.5 172.6,106.7 172.9,106.2 173.0,106.0 173.0,106.0 173.0,106.0 173.1,106.2 173.4,106.7 173.9,107.5 174.7,108.7 175.7,110.4 177.0,112.4 178.6,114.8 180.3,117.5 182.2,120.4 184.1,123.3 186.1,126.2 188.0,129.0 190.1,131.9 192.1,134.8 194.1,137.7 196.2,140.6 198.3,143.4 200.5,146.3 202.6,149.2 204.8,152.1 207.0,155.0 209.2,157.8 211.4,160.7 213.7,163.6 216.0,166.5 218.2,169.4 220.5,172.2 222.9,175.1 225.2,178.0 227.5,180.9 229.9,183.8 232.2,186.6 234.6,189.5 237.0,192.4 239.4,195.3 241.8,198.2 244.2,201.0 246.6,203.9 249.0,206.8 251.4,209.7 253.8,212.6 256.3,215.4 258.7,218.3 261.1,221.2 263.5,224.1 265.9,227.0 268.3,229.8 270.7,232.7 273.1,235.6 275.5,238.5 277.7,241.2 279.7,243.6 281.4,245.6 282.8,247.3 283.8,248.5 284.5,249.3 284.8,249.8 285.0,250.0 285.0,250.0" style="fill:none;stroke:var(--cool);stroke-width:2"/><circle cx="61.0" cy="250.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="61.0" y="238.0" text-anchor="middle" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">A</text><circle cx="173.0" cy="106.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="173.0" y="94.0" text-anchor="middle" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">B</text><circle cx="285.0" cy="250.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="285.0" y="238.0" text-anchor="middle" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">C</text></svg></div><p class="capt" style="max-width:none"><b>계획한 경로.</b> x = 80 mm에서 A에서 C로 곧장 가면 x축 위의 장애물에 부딪히기 때문에, 엔드 이펙터를 z = 40 mm의 경유점 B까지 들어 올렸다가 다시 내립니다. 경로는 제 관절 공간 계획으로부터 다시 계산한 것입니다.</p></div>
+        <p>로봇은 관절 4개(θ₁, θ₂, d₃, θ₄)와 80 mm 링크 2개로 이루어져 있습니다. A→B, B→C 두 구간은 각각 3.0 s, 전환 구간 0.5 s, 샘플링 간격 0.01 s라는 조건이었습니다. 기본 요구사항은 위치와 속도의 연속성이었고, 추가 요구사항은 가속도까지 연속으로 만드는 것이었습니다.</p>
+        <div class="kn">
+          <div><b class="num">2 × 3.0 s</b><span>A → B → C, 0.01 s 샘플링</span></div>
+          <div><b class="num">IK 3회</b><span>A, B, C에서만 풀이</span></div>
+          <div><b class="num">θ₂ 90°–120°</b><span>전체 경로에서 θ₂ = 0°/180° 특이점과 멀리 떨어짐</span></div>
+          <div><b class="num">C² 연속</b><span>위치·속도·가속도 모두 연속</span></div>
+        </div>
+        <h2>계획 방법</h2>
+        <ul>
+          <li><b>직교 좌표 공간이 아닌 관절 공간:</b> 직교 좌표 공간에서 계획하면 매 타임스텝마다 역기구학을 풀어야 하고, 특이 자세에 빠질 수도 있습니다. 관절 공간에서는 A, B, C에서만 IK를 풀면 되고 (B는 θ₁ = −60°, θ₂ = 120°, d₃ = −10 mm), 로봇이 움직이기 전에 전체 경로가 확정됩니다.</li>
+          <li><b>5차 다항식 블렌드:</b> 강의에서 배운 포물선 블렌드 직선 구간(LSPB)은 가속도가 불연속적으로 튑니다. 저는 v = Δq / (T − t<sub>acc</sub>)로 움직이는 등속 중간 구간이라는 형태는 그대로 두고, 각 0.5 s 블렌드를 양 끝에서 위치, 속도, 그리고 가속도 0을 맞추는 6개의 경계 조건을 가진 5차 다항식으로 바꿨습니다.</li>
+          <li><b>특이점과 다중 해:</b> 평면 팔의 경우 det J = L₁L₂ sin θ₂이므로, 특이점은 θ₂ = 0° 또는 180°일 때뿐입니다. 경로는 90°–120° 사이에 머뭅니다. IK는 팔꿈치 해가 두 개 나오는데, θ₂ ≥ 0°로 제한해 전체 경로에서 해가 하나로 정해지도록 했습니다.</li>
+          <li><b>자세:</b> 회전 행렬에서 Z-Y-X 오일러 각을 구했습니다. α가 −90°에서 +90°까지 도는 동안 β = 0°, γ = 180°는 일정하게 유지됩니다.</li>
+        </ul>
+        <p>과제에서 외부 라이브러리 사용이 허용되지 않아서, 기구학 계산, 블렌드 계수, 그래프는 모두 제가 직접 작성한 MATLAB 함수입니다.</p>
+        <h2>결과</h2>
+        <figure class="big pic"><img src="../img/scara-joint-space.jpg" alt="관절 θ1, θ2, d3, θ4의 6초간 위치·속도·가속도 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>관절 공간.</b> θ₁, θ₂, d₃, θ₄의 위치, 속도, 가속도. 속도에는 평평한 등속 구간이 있고, 가속도는 각 블렌드 구간에서 튀는 곳 없이 매끄럽게 올라갔다 내려옵니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/scara-cartesian.jpg" alt="직교 좌표 x, y, z의 6초간 위치·속도·가속도 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>직교 좌표 공간.</b> 엔드 이펙터의 x, y, z. z는 B(t = 3 s)에서 최댓값 40 mm. 관절 공간에서 계획했기 때문에, x는 80 mm에 머물지 않고 경유점 사이에서 약 90 mm까지 벗어납니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/scara-euler.jpg" alt="Z-Y-X 오일러 각 α, β, γ의 6초간 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>Z-Y-X 오일러 각.</b> α는 −90°에서 +90°로 변합니다. β는 0°로 유지되고 (그래프의 값은 10⁻¹⁵ 수준의 반올림 오차), γ는 180°로 유지됩니다.</figcaption></figure>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>기간</dt><dd>2026.07</dd></div>
+        <div><dt>과목</dt><dd>Fundamentals of Robotics, 와세다대학교 (Jia-Yeu Lin 교수)</dd></div>
+        <div><dt>유형</dt><dd>개인 기말 프로젝트: 코드, 보고서, 구술시험</dd></div>
+        <div><dt>도구</dt><dd>MATLAB</dd></div>
+        <div><dt>기술</dt><dd>순기구학·역기구학, 궤적 계획, 야코비안과 특이점 해석, 오일러 각</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#skills">← 스킬</a><a href="#work">주요 프로젝트 →</a></div>
+  </div>
+</article>
+
+<style>
+.s2 .top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px 28px;align-items:center;margin-bottom:32px}
+.s2 .top img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+.s2 h1{max-width:none}
+.s2 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.s2 h2{font-size:20px;margin:0 0 12px}
+.s2 ul{margin:0;padding-left:20px}
+.s2 li{margin-bottom:8px}
+@media(max-width:700px){.s2 .grid{grid-template-columns:minmax(0,1fr)}.s2 .top{grid-template-columns:80px minmax(0,1fr)}.s2 .top img{width:80px;height:80px}}
+</style>
+<article class="pv s2" data-view="summary" hidden>
+  <div class="w">
+    <a class="back" href="#home">← 홈</a>
+    <div class="top"><img src="data:image/jpeg;base64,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" alt=""><div><h1>2분 만에 보는 Joonyoung Lee</h1><p class="tl" style="margin:0">와세다대학교 기계공학과 3학년 (항공우주 부전공). 2028년 9월 졸업 예정. 공력·CAE 분야의 항공우주·자동차 R&amp;D 인턴십을 찾고 있고, 그다음은 항공우주 석사 과정이 목표입니다.</p></div></div>
+    <div class="grid">
+      <div><h2>강점</h2><ul><li><b>연구용 CFD를 처음부터 끝까지:</b> 다키자와 겐지 교수 연구실(<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>)에서 Pointwise 격자 생성, IGA 전처리, 클러스터 계산, ParaView 후처리까지</li><li><b>돌리기만 하지 않고 결과를 검증:</b> 제 해석에서 벽면 근처 격자 해상도 부족, CFL 위반, 점성계수 200배 불일치를 직접 찾아냄</li><li><b>CFD 밖에서도 직접 손으로:</b> 직접 배선하고 납땜한 논리 게이트 로봇, MATLAB 궤적 계획기, Fusion 360 도면</li><li><b>3개 국어:</b> 한국어(모국어), 영어(이중언어 구사, TOEFL 112), 일본어(제한적 업무 수준)</li></ul></div>
+      <div><h2>대표 성과</h2><ul><li><a href="#clark-y">Clark-Y 실속 해석</a>: 0°→60° 회전 격자 해석 1회, 약 21°에서 실속</li><li><a href="#orifice-venturi">오리피스 vs. 벤투리</a>: 연구실 첫 CFD, LaTeX + Python으로 보고서 작성</li><li><a href="#counter-drone">대드론 제안서</a>: 사단장상(노력상), 23개 출품작 중 4위</li><li><a href="#lf-robot">논리 게이트 로봇</a>: 3바퀴 29초, 8명 중 3위</li><li><a href="#scara">SCARA 궤적 계획</a>: 가속도까지 연속인 MATLAB 관절 공간 궤적</li></ul></div>
+      <div><h2>공학 밖에서</h2><ul><li>축구: 와세다 한인 축구부 AKAONI에서 LW / LAM으로 뛰고, 경기 보는 것도 좋아합니다. 메시의 열렬한 팬.</li><li>밴드 동아리 부회장 겸 드러머</li><li>2025년부터 3개 국어로 수학·과학 과외</li></ul></div>
+      <div><h2>그 밖에</h2><ul><li>TU Delft 항공공학 수료증, 87%</li><li>IB 디플로마 40/45</li><li>소형 태양광 UAV 제작을 준비 중</li></ul></div>
+    </div>
+  </div>
+</article>
+
+<style>
+.pv{padding:0 0 72px}
+.s2{padding-top:44px}
+.pband{border-bottom:1px solid var(--ink);padding:40px 0 30px;margin-bottom:36px}
+.pv h1{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.025em;font-weight:600}
+.pband .tl{color:var(--mute);margin-bottom:0}
+.back{color:var(--acc);font-weight:500;font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}
+.pv h2{font-size:22px}
+.big{border:1px solid var(--ink);border-radius:0;background-color:var(--paper);background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:20px 20px}
+.pic{margin:0 0 28px;padding:0}
+.pic img{display:block;width:100%;height:auto;border-bottom:1px solid var(--rule)}
+.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border-bottom:1px solid var(--rule)}
+.pp div{position:relative;background:var(--paper)}
+.pp img{display:block;width:100%;height:auto}
+.pp span{position:absolute;left:0;top:0;font:12px "IBM Plex Mono",ui-monospace,monospace;background:var(--paper);color:var(--ink);padding:3px 8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+@media(max-width:600px){.pp{grid-template-columns:minmax(0,1fr)}}
+.pr{padding:22px 20px 14px;background:var(--paper)}
+.prb{width:calc(66.67% - 4px);border:1px solid var(--ink);border-bottom:0;padding:5px 10px;font:12.5px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);margin-bottom:0}
+.pr ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;border-top:1px solid var(--ink)}
+.pr li{position:relative;padding:22px 12px 6px 0}
+.pr li::before{content:"";position:absolute;left:0;top:-7px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.pr li.win::before{background:var(--acc);border-color:var(--acc)}
+.pr b{display:block;font-weight:600;font-size:15px}
+.pr li.win b{color:var(--acc)}
+.pr span{display:block;font-size:13.5px;color:var(--mute);line-height:1.4;margin-top:2px}
+@media(max-width:760px){.prb{width:auto;border-bottom:1px solid var(--ink);margin-bottom:14px}.pr ol{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid var(--ink);margin-left:7px}.pr li{padding:0 0 16px 20px}.pr li::before{left:-7px;top:3px}}
+.cert.hero{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.cert{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0;align-items:end;margin:0 0 28px}
+.cert img{display:block;width:100%;height:auto;border-right:1px solid var(--rule)}
+.cert figcaption{padding:16px 18px;font-size:14px;color:var(--mute);background:var(--paper);line-height:1.55}
+.cert figcaption b{color:var(--ink);font-weight:600}
+.cert figcaption span{display:block;margin-top:8px;font-size:13px}
+@media(max-width:600px){.cert,.cert.hero{grid-template-columns:minmax(0,1fr)}.cert img{border-right:0;border-bottom:1px solid var(--rule)}}
+.pv figure img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(9,12,15,.92);display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#e9edf0;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.lb.on{opacity:1;visibility:visible;transition:opacity .3s}
+.lb .stage img{transform:scale(.96);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.lb.on .stage img{transform:none}
+.lb .bar2{display:flex;justify-content:space-between;align-items:center;padding:8px max(2vw,10px);font:13px "IBM Plex Mono",ui-monospace,monospace;color:#aeb6bd}
+.lb button{font:inherit;font-size:22px;line-height:1;color:#fff;background:none;border:1px solid rgba(255,255,255,.3);min-width:44px;min-height:44px;cursor:pointer}
+.lb button:hover,.lb button:focus-visible{border-color:#fff;outline:none}
+.lb .stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:0 max(2vw,10px);min-height:0}
+.lb .stage img{max-width:100%;max-height:100%;width:auto;height:auto;margin:auto;display:block;object-fit:contain;background:#fff;cursor:zoom-out}
+.lb .imgw{display:flex;align-items:center;justify-content:center;height:100%;min-height:0}
+.lb p{margin:0;padding:10px max(2vw,10px) 16px;font-size:14px;line-height:1.5;color:#cfd5da;max-width:90ch;justify-self:center;text-align:center}
+@media(max-width:600px){.lb .stage{grid-template-columns:minmax(0,1fr)}.lb .nav2{display:none}}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1216;border-bottom:1px solid var(--rule)}
+.big .capt b{color:var(--ink);font-weight:600}
+.ab{padding:12px 16px 10px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.ar{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:8px}
+.av{font:500 22px/1.1 "IBM Plex Mono",ui-monospace,monospace;min-width:7.5ch;white-space:nowrap}
+.ag{font-size:14px;color:var(--acc);font-weight:500}
+.an{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.at{position:relative;height:16px;border:1px solid var(--ink);cursor:pointer;touch-action:none;background:var(--bg)}
+.at i{position:absolute;top:0;bottom:0}
+.at b{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.at u{position:absolute;top:0;bottom:0;left:0;background:color-mix(in srgb,var(--ink) 12%,transparent);text-decoration:none}
+.ax{position:relative;height:18px;font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute)}
+.ax span{position:absolute;top:3px;transform:translateX(-50%)}
+.ax span:first-child{transform:none}.ax span:last-child{transform:translateX(-100%)}
+@media(max-width:600px){.an{margin-left:0;width:100%}.ax span.o{display:none}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.enter{animation:enter .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.totop{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:30;width:52px;height:52px;border-radius:50%;border:0;padding:0;background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:0 6px 20px -10px rgba(0,0,0,.45);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.totop circle{fill:none;stroke-width:2.5}
+.totop .tr{stroke:var(--rule)}.totop .pg{stroke:var(--acc);stroke-linecap:round}
+.totop span{position:relative;font-size:18px;line-height:52px;display:block;transition:transform .3s}
+.totop:hover span{transform:translateY(-3px)}
+.tb div,.it,.rl,.ev td{transition:background-color .25s}
+.tb div:hover{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.ev tbody tr:hover td{background:color-mix(in srgb,var(--acc) 4%,transparent)}
+.gal figure,.big{transition:box-shadow .35s,transform .35s}
+.gal figure:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(0,0,0,.45)}
+.gal img{transition:filter .35s}.gal figure:hover img{filter:saturate(1.08) contrast(1.03)}
+.bx{transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.gantt.pre .bx{transform:scaleX(0)}
+:is(.rl,.body,.cr,.ev,.s2,.vnote,.ol,.ref,.capt,.more,.tb,.facts) a:not([class]){color:var(--ink);text-decoration:none;padding:0 1px;background:linear-gradient(color-mix(in srgb,var(--acc) 16%,transparent),color-mix(in srgb,var(--acc) 16%,transparent)) 0 100%/0 100% no-repeat,linear-gradient(var(--acc),var(--acc)) 0 100%/100% 1.5px no-repeat;transition:background-size .4s cubic-bezier(.2,.7,.2,1),color .2s}
+:is(.rl,.body,.cr,.ev,.s2,.vnote,.ol,.ref,.capt,.more,.tb,.facts) a:not([class]):hover{background-size:100% 100%,100% 1.5px;color:var(--acc)}
+.ct a{position:relative;transition:background-color .3s}
+.ct a b{background:linear-gradient(color-mix(in srgb,var(--acc) 16%,transparent),color-mix(in srgb,var(--acc) 16%,transparent)) 0 100%/0 100% no-repeat,linear-gradient(var(--acc),var(--acc)) 0 100%/100% 1.5px no-repeat;padding:0 1px;transition:background-size .4s cubic-bezier(.2,.7,.2,1),color .2s}
+.ct a::after{content:"↗";position:absolute;right:14px;top:12px;font-size:15px;color:var(--acc);opacity:0;transform:translate(-4px,4px);transition:opacity .3s,transform .3s}
+.ct a:hover{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.ct a:hover b{background-size:100% 100%,100% 1.5px;color:var(--acc)}
+.ct a:hover::after{opacity:1;transform:none}
+.back,.nextp a{text-decoration:none;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .4s cubic-bezier(.2,.7,.2,1),color .2s}
+.back:hover,.nextp a:hover{background-size:100% 1.5px;color:var(--acc)}
+.brand{transition:color .2s}.brand:hover{color:var(--acc)}
+.big .capt{border-top:1px solid var(--rule);background:var(--paper);font-size:13.5px}
+.facts{background:none;border:1px solid var(--ink);border-radius:0;padding:0}
+.facts dl{gap:0}
+.facts dl>div{padding:10px 14px;border-bottom:1px solid var(--rule)}
+.facts dl>div:last-child{border-bottom:0}
+.facts dt{font:400 12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--mute)}
+.kn{gap:0;border-top:1px solid var(--ink)}
+.kn div{border-top:0;border-bottom:1px solid var(--rule);padding:10px 12px 10px 0}
+.kn b{font:500 20px/1.25 "IBM Plex Mono",ui-monospace,monospace}
+.tw th{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}
+.nextp{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif;border-top-color:var(--ink)}
+.nextp a{color:var(--ink)}
+.ft{background:var(--navy);margin-top:80px;padding:64px 0 40px}
+.ft .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 56px;align-items:start}
+.ft p{color:var(--mute);max-width:48ch}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink)}
+.ct a,.ct div{display:block;padding:14px 16px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);text-decoration:none;color:var(--ink);min-height:44px}
+.ct>*:nth-child(2n){border-right:0}
+.ct>*:nth-last-child(-n+2){border-bottom:0}
+.ct span{display:block;font-size:12.5px;color:var(--mute)}
+.ct a b{font-weight:500;overflow-wrap:anywhere}
+.ct a:hover b{color:var(--acc)}
+.ft small{display:block;margin-top:40px;color:var(--mute);font-size:13px}
+@media(max-width:760px){.ft .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="ft" id="contact">
+  <div class="w">
+    <div class="grid">
+      <div><h2>연락처</h2><p>항공우주·자동차 R&amp;D 분야의 인턴십과 연구 협업에 열려 있습니다. 가장 빠른 연락 방법은 이메일입니다.</p></div>
+      <div class="ct">
+        <a href="mailto:joonyounglee2003@gmail.com"><span>이메일</span><b>joonyounglee2003@gmail.com</b></a>
+        <a href="https://www.linkedin.com/in/joonyoung-lee-mechaero/" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/joonyoung-lee-mechaero</b></a>
+        <a href="../cv/Joonyoung_Lee_CV.pdf" target="_blank" rel="noopener"><span>CV</span><b>한 장짜리 PDF</b></a>
+        <div><span>거주지</span><b>일본 도쿄</b></div>
+      </div>
+    </div>
+    <small>© 2026 Joonyoung Lee · 최종 수정 2026년 12월</small>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="확대 이미지">
+  <div class="bar2"><span id="lbn"></span><button type="button" id="lbx" aria-label="닫기">×</button></div>
+  <div class="stage"><button type="button" class="nav2" id="lbp" aria-label="이전 이미지">‹</button><div class="imgw"><img id="lbi" alt=""></div><button type="button" class="nav2" id="lbf" aria-label="다음 이미지">›</button></div>
+  <p id="lbc"></p>
+</div>
+
+<button class="totop" id="totop" type="button" aria-label="맨 위로"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="tr" cx="26" cy="26" r="24"/><circle class="pg" id="tpg" cx="26" cy="26" r="24"/></svg><span aria-hidden="true">↑</span></button>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- Clark-Y outline (standard coordinates, % chord) ---------- */
+const pts=[[0,3.5],[1.25,5.45],[2.5,6.5],[5,7.9],[7.5,8.85],[10,9.6],[15,10.69],[20,11.36],[30,11.7],[40,11.4],[50,10.52],[60,9.15],[70,7.35],[80,5.22],[90,2.8],[95,1.49],[100,.12],[100,0],[80,0],[60,0],[40,0],[30,0],[20,.03],[15,.15],[10,.42],[7.5,.63],[5,.93],[2.5,1.47],[1.25,1.93]].map(([x,y])=>[x/100,y/100]);
+const foil=(cx,cy,c,a)=>{const r=a*Math.PI/180,co=Math.cos(r),si=Math.sin(r);return pts.map(([x,y],k)=>{const dx=x-.25;return (k?'L':'M')+(cx+(dx*co+y*si)*c).toFixed(1)+' '+(cy-(-dx*si+y*co)*c).toFixed(1)}).join('')+'Z'};
+const bands=[[0,15,.14],[15,21,.38],[21,26,.68],[26,61,1]];
+const mixv=(a,base,acc)=>{const b=bands.find(b=>a>=b[0]&&a<b[1]);return `color-mix(in srgb, ${acc} ${Math.round(b[2]*100)}%, ${base})`};
+const amix=a=>mixv(a,'var(--bg)','var(--aa)');
+const arrow=(x1,y,x2)=>`<path d="M${x1} ${y}H${x2}m-7 -5l7 5l-7 5" fill="none" stroke="var(--am)" stroke-width="1.5"/>`;
+
+/* ---------- project figures ---------- */
+const art={
+clark:()=>{let g='';[0,15,21,26].forEach(a=>{g+=`<path d="${foil(170,96,230,a)}" fill="${amix(a)}" fill-opacity=".92" stroke="var(--ai)" stroke-width="1.1"/>`});
+ 
+ return g+[60,90,120].map(y=>arrow(18,y,70)).join('')+`<text x="20" y="44">U∞</text>`},
+pipes:()=>{const w='var(--ai)';let g=`<text class="k" x="30" y="26">오리피스</text><text class="k" x="30" y="146">벤투리</text>`;
+ g+=`<path d="M30 40H370M30 110H370" stroke="${w}" stroke-width="2"/><rect x="170" y="40" width="4" height="13" fill="${w}"/><rect x="170" y="97" width="4" height="13" fill="${w}"/>`;
+ g+=`<path d="M30 160H140L180 175H230L310 160H370M30 230H140L180 215H230L310 230H370" fill="none" stroke="${w}" stroke-width="2"/>`;
+ g+=`<path d="M352 40V110M346 46l6-6l6 6M346 104l6 6l6-6" fill="none" stroke="var(--am)"/><text x="344" y="80" text-anchor="end">D 140</text>`;
+ g+=arrow(50,75,100)+arrow(50,195,100)+`<text x="370" y="128" text-anchor="end">날카로운 모서리, d 88</text><text x="205" y="206" text-anchor="middle">목 d 80</text>`;
+ return `<path d="M174 53Q240 40 300 70Q240 100 174 97" fill="color-mix(in srgb, var(--aa) 22%, transparent)"/>`+g},
+chain:()=>{const n=['탐지','식별','무력화','평가'],s=[['레이더,','EO/IR'],['PTZ','카메라'],['IMU 버스에','EMI'],['예비:','요격기']];let g='';
+ n.forEach((t,i)=>{const x=14+i*96;g+=`<rect x="${x}" y="110" width="84" height="46" fill="${i==2?'var(--aa)':'var(--ab)'}" stroke="var(--ai)" stroke-width="1.2"/><text class="k" x="${x+42}" y="138" text-anchor="middle" ${i==2?'style="fill:#fff"':''}>${t}</text><text x="${x+42}" y="178" text-anchor="middle">${s[i][0]}</text><text x="${x+42}" y="195" text-anchor="middle">${s[i][1]}</text>`;if(i<3)g+=`<path d="M${x+86} 133h8m-5 -4l5 4l-5 4" fill="none" stroke="var(--ai)" stroke-width="1.4"/>`});
+ const q=(cx,cy)=>`<path d="M${cx-24} ${cy-14}L${cx+24} ${cy+14}M${cx+24} ${cy-14}L${cx-24} ${cy+14}" stroke="var(--ai)" stroke-width="3"/>`+[[-24,-14],[24,-14],[-24,14],[24,14]].map(([a,b])=>`<ellipse cx="${cx+a}" cy="${cy+b}" rx="13" ry="4" fill="var(--ab)" stroke="var(--ai)" stroke-width="1.5"/>`).join('')+`<rect x="${cx-9}" y="${cy-6}" width="18" height="12" rx="3" fill="var(--ai)"/>`;
+ return g+q(200,58)+`<path d="M200 80V104" stroke="var(--am)" stroke-dasharray="3 3"/>`},
+robot:()=>`<path d="M0 120H230C300 120 320 70 400 50" fill="none" stroke="var(--ai)" stroke-opacity=".85" stroke-width="10"/>
+ <rect x="140" y="80" width="140" height="80" fill="var(--ab)" stroke="var(--ai)" stroke-width="1.5"/>
+ <rect x="148" y="64" width="40" height="14" fill="var(--ai)"/><rect x="148" y="162" width="40" height="14" fill="var(--ai)"/>
+ <path d="M280 104H304M280 136H304" stroke="var(--ai)" stroke-width="2"/>
+ <rect x="300" y="98" width="14" height="12" fill="var(--aa)"/><rect x="300" y="130" width="14" height="12" fill="var(--aa)"/>
+ <circle cx="262" cy="120" r="7" fill="none" stroke="var(--ai)" stroke-width="1.5"/>
+ <text class="k" x="210" y="116" text-anchor="middle">74HC00</text><text x="210" y="134" text-anchor="middle">S-R 래치</text>
+ <path d="M314 146L330 186" stroke="var(--am)"/><text x="334" y="200" text-anchor="middle">IR 센서</text>
+ <path d="M168 178L160 200" stroke="var(--am)"/><text x="160" y="216" text-anchor="middle">구동 바퀴 (뒤)</text>
+ <path d="M262 112L270 58" stroke="var(--am)"/><text x="272" y="50" text-anchor="middle">스키드</text>`
+};
+document.querySelectorAll('[data-art]').forEach(el=>{el.innerHTML=`<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${art[el.dataset.art]()}</svg>`});
+
+/* ---------- live potential flow: Joukowski airfoil with Kutta condition ---------- */
+const box=document.getElementById('vpbox'),cf=document.getElementById('field'),cp=document.getElementById('parts'),ov=document.getElementById('ov');
+const MU=[-0.09,0.10],R=Math.hypot(1-MU[0],MU[1]);
+let AL=6,G=0;
+const cm=[[59,76,192],[124,159,249],[221,221,221],[244,154,123],[180,4,38]];
+const cmap=t=>{t=Math.max(0,Math.min(1,t))*4;const i=Math.min(3,Math.floor(t)),f=t-i,a=cm[i],b=cm[i+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
+const setG=()=>{const a=AL*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),sx=1-MU[0],sy=-MU[1],s2x=sx*sx-sy*sy,s2y=2*sx*sy,d=s2x*s2x+s2y*s2y;
+  const tx=R*R*(ca*s2x+sa*s2y)/d,ty=R*R*(sa*s2x-ca*s2y)/d,Ax=ca-tx,Ay=-sa-ty;
+  G=2*Math.PI*(-(sx*Ay+sy*Ax))};
+const solve=(x,y)=>{ /* returns [u,v,psi] or null inside the airfoil */
+  const zx=x*x-y*y-4,zy=2*x*y,m=Math.hypot(zx,zy);let qx=Math.sqrt((m+zx)/2),qy=Math.sign(zy||1)*Math.sqrt(Math.max(0,(m-zx)/2));
+  let a1x=(x+qx)/2,a1y=(y+qy)/2,a2x=(x-qx)/2,a2y=(y-qy)/2;
+  const r1=Math.hypot(a1x-MU[0],a1y-MU[1]),r2=Math.hypot(a2x-MU[0],a2y-MU[1]);
+  let zx2=a1x,zy2=a1y,rr=r1;if(r2>r1){zx2=a2x;zy2=a2y;rr=r2}
+  if(rr<R*1.0004)return null;
+  const a=AL*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),sx=zx2-MU[0],sy=zy2-MU[1],s2=sx*sx+sy*sy;
+  const isx=sx/s2,isy=-sy/s2,is2x=isx*isx-isy*isy,is2y=2*isx*isy;
+  /* dF/dzeta */
+  let dfx=ca-R*R*(ca*is2x-sa*is2y),dfy=-sa-R*R*(ca*is2y+sa*is2x);
+  dfx+=-G/(2*Math.PI)*isy;dfy+=G/(2*Math.PI)*isx;
+  /* dz/dzeta = 1 - 1/zeta^2 */
+  const z2=zx2*zx2+zy2*zy2,ix=zx2/z2,iy=-zy2/z2,i2x=ix*ix-iy*iy,i2y=2*ix*iy,gx=1-i2x,gy=-i2y,gm=gx*gx+gy*gy;
+  const wx=(dfx*gx+dfy*gy)/gm,wy=(dfy*gx-dfx*gy)/gm;
+  const psi=(sy*ca-sx*sa)+R*R*(sa*sx-ca*sy)/s2+G/(2*Math.PI)*Math.log(Math.sqrt(s2));
+  return [wx,-wy,psi]};
+let V={x0:-3.3,x1:3.9,yc:.25,W:0,H:0,s:1};
+const toZ=(px,py)=>[V.x0+px*V.s,V.yc-(py-V.H/2)*V.s];
+const toP=(x,y)=>[(x-V.x0)/V.s,V.H/2-(y-V.yc)/V.s];
+const render=()=>{
+  const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  V.W=W;V.H=H;const span=W<600?5.6:7.2;V.x0=W<600?-2.7:-3.3;V.x1=V.x0+span;V.s=span/W;
+  const k=W<600?1:2,fw=Math.ceil(W/k),fh=Math.ceil(H/k);cf.width=fw;cf.height=fh;
+  const ctx=cf.getContext('2d'),img=ctx.createImageData(fw,fh),D=img.data,dl=.22,px=V.s*k;
+  for(let j=0;j<fh;j++)for(let i=0;i<fw;i++){const [x,y]=toZ(i*k+k/2,j*k+k/2),r=solve(x,y),o=(j*fw+i)*4;
+    if(!r){D[o]=36;D[o+1]=41;D[o+2]=47;D[o+3]=255;continue}
+    const sp=Math.hypot(r[0],r[1]);let c=cmap((sp-.4)/1.2);
+    const f=r[2]/dl-Math.floor(r[2]/dl),d=Math.min(f,1-f)*dl/(Math.max(sp,.05)*px);
+    if(d<.55){const t=.42*(1-d/.55);c=[c[0]*(1-t),c[1]*(1-t),c[2]*(1-t)]}
+    D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255}
+  ctx.putImageData(img,0,0);
+  /* overlay: outline, axis ticks in x/c, colour bar, triad */
+  let xmin=1e9,path='';for(let t=0;t<=240;t++){const th=t/240*2*Math.PI,zx=MU[0]+R*Math.cos(th),zy=MU[1]+R*Math.sin(th),q=zx*zx+zy*zy,X=zx+zx/q,Y=zy-zy/q;xmin=Math.min(xmin,X);const [p,qq]=toP(X,Y);path+=(t?'L':'M')+p.toFixed(1)+' '+qq.toFixed(1)}
+  const chord=2-xmin,xc=v=>xmin+v*chord;
+  let g=`<path d="${path}Z" fill="none" stroke="#f2f5f7" stroke-width="1.2"/>`;
+  const by=H-1;[-0.5,0,0.5,1,1.5].forEach(v=>{const [p]=toP(xc(v),0);if(p<40||p>W-90)return;g+=`<path d="M${p} ${by}v-8" stroke="#0e1216"/><text x="${p}" y="${by-12}" text-anchor="middle">${v}</text>`});
+  if(W>=600)g+=`<text x="${W-96}" y="${by-12}" text-anchor="end">x/c</text>`;
+  const cbx=W-44,cby=W<600?96:64,cbh=Math.min(180,H-cby-80);
+  g+=`<defs><linearGradient id="cg" x1="0" y1="1" x2="0" y2="0">${cm.map((c,i)=>`<stop offset="${i/4}" stop-color="rgb(${c.join(',')})"/>`).join('')}</linearGradient></defs>`;
+  g+=`<rect x="${cbx}" y="${cby}" width="12" height="${cbh}" fill="url(#cg)" stroke="#0e1216" stroke-width=".8"/>`;
+  [[0,'0.4'],[.5,'1.0'],[1,'1.6']].forEach(([t,l])=>{const y=cby+cbh*(1-t);g+=`<path d="M${cbx-4} ${y}h4" stroke="#0e1216"/><text x="${cbx-7}" y="${y+4}" text-anchor="end">${l}</text>`});
+  g+=`<text x="${cbx+12}" y="${cby-12}" text-anchor="end">|u|/U∞</text>`;
+  const tx=24,ty=H-34;g+=`<path d="M${tx} ${ty}h30M${tx} ${ty}v-30" stroke="#0e1216" stroke-width="1.4"/><path d="M${tx+30} ${ty}l-6-4v8z M${tx} ${ty-30}l-4 6h8z" fill="#0e1216"/><text x="${tx+36}" y="${ty+4}">x</text><text x="${tx-4}" y="${ty-36}">y</text>`;
+  ov.setAttribute('viewBox',`0 0 ${W} ${H}`);ov.innerHTML=g;
+  cp.width=W;cp.height=H;seed()};
+let P=[];const NP=()=>Math.round(Math.min(170,V.W*V.H/2800));
+const spawn=(left)=>{const x=left?V.x0+Math.random()*.2:V.x0+Math.random()*(V.x1-V.x0),y=V.yc+(Math.random()-.5)*V.H*V.s;return {x,y,a:0}};
+const seed=()=>{P=[];for(let i=0;i<NP();i++)P.push(spawn(false))};
+let run=false,raf=0;
+const step=()=>{const c=cp.getContext('2d');c.clearRect(0,0,V.W,V.H);c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=1.6;c.beginPath();
+  const dt=.018;
+  for(const p of P){const r=solve(p.x,p.y);if(!r||p.x>V.x1||Math.abs(p.y-V.yc)>V.H*V.s/2){Object.assign(p,spawn(true));continue}
+    const nx=p.x+r[0]*dt,ny=p.y+r[1]*dt;const [a,b]=toP(p.x,p.y),[c2,d]=toP(p.x-r[0]*dt*4,p.y-r[1]*dt*4);c.moveTo(a,b);c.lineTo(c2,d);p.x=nx;p.y=ny}
+  c.stroke();if(run)raf=requestAnimationFrame(step)};
+setG();
+const ro=new ResizeObserver(()=>{render();if(RM||!run)step()});ro.observe(box);
+const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting&&!RM;if(v&&!run){run=true;raf=requestAnimationFrame(step)}else if(!v){run=false;cancelAnimationFrame(raf)}});io.observe(box);
+const setA=d=>{AL=Math.max(-4,Math.min(14,AL+d));document.getElementById('aval').textContent=AL;setG();render();if(!run)step()};
+document.getElementById('am').addEventListener('click',()=>setA(-2));
+document.getElementById('ap').addEventListener('click',()=>setA(2));
+
+/* ---------- Clark-Y regime figure on the project page ---------- */
+const s=document.getElementById('af');
+const cols=[{a:0,t:'부착 유동'},{a:15,t:'박리 시작'},{a:21,t:'실속'},{a:26,t:'깊은 실속'},{a:60,t:'스윕 종료'}];
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const small=W<520,cw=W/cols.length,c=Math.min(cw*.72,130,(H-150)/.96);
+  const cy=26+.3*c,ly=cy+.68*c+24,by=H-50,bh=14,m=16,x=a=>m+a/60*(W-2*m-10);
+  const fa=a=>mixv(a,'var(--paper)','var(--acc)');
+  let g='';
+  bands.forEach(b=>{g+=`<rect x="${x(b[0])}" y="${by}" width="${x(Math.min(b[1],60))-x(b[0])}" height="${bh}" fill="${fa(b[0])}"/>`});
+  g+=`<rect x="${x(0)}" y="${by}" width="${x(60)-x(0)}" height="${bh}" fill="none" stroke="var(--ink)"/>`;
+  cols.forEach((o,i)=>{const cx=(i+.5)*cw;
+    g+=`<path d="${foil(cx,cy,c,o.a)}" fill="${fa(o.a)}" stroke="var(--ink)" stroke-width="1.2"/><text class="b" x="${cx}" y="${ly}" text-anchor="middle">${o.a}°</text>`;
+    if(!small)g+=`<text class="m" x="${cx}" y="${ly+19}" text-anchor="middle">${o.t}</text>`;
+    g+=`<line x1="${cx}" y1="${small?ly+8:ly+28}" x2="${x(o.a)}" y2="${by-3}" stroke="var(--mute)"/>`});
+  [0,15,21,26,60].forEach(a=>{g+=`<text class="m" x="${x(a)}" y="${by+bh+19}" text-anchor="middle">${a}°</text>`});
+  if(!small)g+=`<text class="m" x="${x(43)}" y="${by+bh+19}" text-anchor="middle">받음각 α</text>`;
+  s.innerHTML=g};
+const ra=new ResizeObserver(draw);ra.observe(s);
+
+
+/* ---------- lightbox for project photos ---------- */
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),lbn=document.getElementById('lbn');
+let set=[],cur=0,back=null;
+const capOf=img=>{const f=img.closest('figure');if(!f)return img.alt||'';const lab=img.closest('.pp')?img.parentElement.querySelector('span'):null;const fc=f.querySelector('figcaption');return ((lab&&img.closest('.pp'))?lab.textContent+'. ':'')+(fc?fc.textContent.trim():img.alt||'')};
+const show=i=>{cur=(i+set.length)%set.length;const im=set[cur];lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lbc.textContent=capOf(im);lbn.textContent=(cur+1)+' / '+set.length;document.getElementById('lbp').style.visibility=document.getElementById('lbf').style.visibility=set.length>1?'visible':'hidden'};
+const openLb=img=>{set=[...img.closest('.pv, .gal').querySelectorAll('figure img')];back=img;show(set.indexOf(img));lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
+const closeLb=()=>{lb.classList.remove('on');document.body.style.overflow='';lbi.removeAttribute('src');if(back)back.focus({preventScroll:true})};
+document.querySelectorAll('.pv figure img, .gal figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','이미지 확대: '+(img.alt||''));img.addEventListener('click',()=>openLb(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img)}})});
+document.getElementById('lbx').addEventListener('click',closeLb);
+document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbf').addEventListener('click',()=>show(cur+1));
+lbi.addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage')||e.target.classList.contains('imgw'))closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1)});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
+
+/* ---------- live angle-of-attack readout under the Clark-Y videos ---------- */
+const REG=[[0,15,'부착 유동',.14],[15,17,'뒷전 박리',.3],[17,21,'와류 방출',.45],[21,26,'실속',.7],[26,61,'깊은 실속',1]];
+document.querySelectorAll('video[data-rate]').forEach(v=>{
+  const rate=+v.dataset.rate,amax=+v.dataset.max,reg=!!v.dataset.reg;
+  const ab=document.createElement('div');ab.className='ab';
+  const ticks=reg?[0,15,21,26,60]:[0,15,30,45,60];
+  ab.innerHTML=`<div class="ar"><span class="av">α = 0.0°</span>${reg?'<span class="ag">부착 유동</span>':''}<span class="an">영상 프레임에서 읽은 α · 막대를 드래그해 탐색</span></div><div class="at" role="slider" tabindex="0" aria-label="받음각" aria-valuemin="0" aria-valuemax="${amax}" aria-valuenow="0">${reg?REG.map(r=>`<i style="left:${r[0]/amax*100}%;width:${(Math.min(r[1],amax)-r[0])/amax*100}%;background:color-mix(in srgb, var(--acc) ${r[3]*100}%, var(--bg))"></i>`).join(''):''}<u></u><b></b></div><div class="ax">${ticks.map((t,i)=>`<span class="${i&&i<ticks.length-1&&reg?'o':''}" style="left:${t/amax*100}%">${t}°</span>`).join('')}</div>`;
+  v.after(ab);
+  const av=ab.querySelector('.av'),ag=ab.querySelector('.ag'),bar=ab.querySelector('.at'),mk=bar.querySelector('b'),fill=bar.querySelector('u');
+  const paint=()=>{const a=Math.min(amax,Math.max(0,rate*v.currentTime));av.textContent='α = '+a.toFixed(1)+'°';const p=a/amax*100;mk.style.left=p+'%';fill.style.width=reg?'0':p+'%';bar.setAttribute('aria-valuenow',a.toFixed(1));if(ag){const r=REG.find(r=>a>=r[0]&&a<r[1]);ag.textContent=r?r[2]:''}};
+  let raf2=0;const loop=()=>{paint();if(!v.paused&&!v.ended)raf2=requestAnimationFrame(loop)};
+  v.addEventListener('play',()=>{cancelAnimationFrame(raf2);loop()});
+  ['pause','seeked','timeupdate','loadedmetadata'].forEach(e=>v.addEventListener(e,paint));
+  const seek=x=>{const r=bar.getBoundingClientRect();const a=Math.max(0,Math.min(1,(x-r.left)/r.width))*amax;if(isFinite(v.duration))v.currentTime=Math.min(v.duration,a/rate);paint()};
+  let drag=false;
+  bar.addEventListener('pointerdown',e=>{drag=true;bar.setPointerCapture(e.pointerId);seek(e.clientX)});
+  bar.addEventListener('pointermove',e=>{if(drag)seek(e.clientX)});
+  bar.addEventListener('pointerup',()=>{drag=false});
+  bar.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const a=Math.max(0,Math.min(amax,rate*v.currentTime+(e.key==='ArrowRight'?1:-1)));v.currentTime=a/rate;paint()}});
+  paint()});
+/* ---------- views, smooth scrolling and motion ---------- */
+const RMv=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const views=[...document.querySelectorAll('[data-view]')],home=views[0];
+let curView=null;
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const v=views.find(e=>e.dataset.view===h&&e!==home);const nv=v||home;
+  const changed=curView!==nv;views.forEach(e=>{e.hidden=e!==nv});
+  if(changed&&curView!==null&&!RMv){nv.classList.remove('enter');void nv.offsetWidth;nv.classList.add('enter')}
+  const bh=(changed||RMv)?'instant':'smooth';
+  if(v||!h||h==='home')window.scrollTo({top:0,behavior:bh});
+  else{const t=document.getElementById(h);if(t)t.scrollIntoView({behavior:bh})}
+  curView=nv;if(v)document.querySelectorAll('.nav a.on').forEach(l=>l.classList.remove('on'));if(v&&v.dataset.view==='clark-y')draw();if(!v){render();step()};reveal()};
+/* in-page anchors glide instead of jumping */
+const glide=id=>{if(!id||id==='home'){window.scrollTo({top:0,behavior:RMv?'instant':'smooth'});return}const t=document.getElementById(id);if(t)t.scrollIntoView({behavior:RMv?'instant':'smooth'})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const id=decodeURIComponent(a.getAttribute('href').slice(1));
+  const t=id&&id!=='home'?document.getElementById(id):null;const onHome=curView===home;
+  if(onHome&&(id==='home'||!id||(t&&!t.closest('[hidden]')&&!views.some(v=>v!==home&&v.contains(t))))){e.preventDefault();if(location.hash.slice(1)!==id)history.pushState(null,'','#'+(id||'home'));glide(id)}});
+addEventListener('popstate',()=>route());
+/* header hides on the way down, returns on the way up */
+const barEl=document.querySelector('.bar'),tt=document.getElementById('totop'),tpg=document.getElementById('tpg'),C=2*Math.PI*24;tpg.style.strokeDasharray=C;
+let lastY=scrollY,ticking=false;
+const onScroll=()=>{const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  barEl.classList.toggle('scrolled',y>8);if(!lb.classList.contains('on'))barEl.classList.toggle('hide',y>lastY&&y>240);lastY=y;
+  tt.classList.toggle('show',y>600);tpg.style.strokeDashoffset=C*(1-(max>0?Math.min(1,y/max):0));ticking=false};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+tt.addEventListener('click',()=>window.scrollTo({top:0,behavior:RMv?'auto':'smooth'}));
+/* section spy for the nav */
+const navLinks=[...document.querySelectorAll('.nav a')];
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){navLinks.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+['work','experience','credentials','skills','contact'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+/* gentle reveal for content below the first screen */
+const rvIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');if(en.target.classList.contains('gantt'))en.target.classList.remove('pre');rvIO.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
+const reveal=()=>{if(RMv)return;document.querySelectorAll('.shead,.sheet,.gantt,.rl,.cr>div,.tw2,.gal figure,.pv .body>figure,.pv .body>.kn,.facts').forEach((el,i)=>{if(el.dataset.rv||el.closest('[hidden]'))return;el.dataset.rv=1;const r=el.getBoundingClientRect();if(r.top<innerHeight*.92)return;
+  if(el.classList.contains('gantt')){el.classList.add('pre');el.querySelectorAll('.bx').forEach((b,k)=>b.style.setProperty('--d',(k*.06)+'s'))}
+  el.classList.add('rv');const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.setProperty('--d',(Math.min(sib,4)*.07)+'s');rvIO.observe(el)})};
+addEventListener('hashchange',()=>{if(lb.classList.contains('on'))closeLb();route()});route();onScroll();
+/* language switcher: open the same project or section in the other language */
+document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{
+  if(a.hasAttribute('aria-current')){e.preventDefault();return}
+  const on=curView===home?document.querySelector('.nav a.on'):null;
+  const h=on?on.getAttribute('href'):location.hash;
+  if(h&&h!=='#home'){e.preventDefault();location.href=a.href.split('#')[0]+h}}));
+}
+</script>
+</body>
+</html>

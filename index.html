@@ -7,6 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://joonynglee.github.io/">
+<link rel="alternate" hreflang="ko" href="https://joonynglee.github.io/ko/">
+<link rel="alternate" hreflang="ja" href="https://joonynglee.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://joonynglee.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -60,10 +64,21 @@ a:hover{color:var(--acc)}
 .nav a:hover::after,.nav a.on::after{transform:scaleX(1);transform-origin:left}
 .nav a.on{color:var(--ink)}
 @media(max-width:480px){.nav{gap:0 9px;font-size:11px;letter-spacing:.02em}}
+/* language switcher: sits after the nav on wide screens, next to the logo on narrow ones */
+.bar .w{justify-content:flex-start}
+.nav{margin-left:auto}
+.lang{display:flex;align-items:center;gap:2px;padding-left:16px;border-left:1px solid var(--rule);font-size:13px;font-weight:500;line-height:1.2}
+.lang svg{width:15px;height:15px;margin-right:5px;color:var(--mute);flex:none}
+.lang a{color:var(--mute);text-decoration:none;padding:7px 7px 6px;border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+@media(max-width:1100px){.lang{order:1;margin-left:auto;border-left:0;padding-left:0}.nav{order:2;margin-left:0;flex-basis:100%}}
+@media(max-width:520px){.lang svg{display:none}.lang a{padding:6px 5px;font-size:12.5px}}
+@media(max-width:440px){.brand span{display:none}}
 </style>
 <header class="bar">
   <div class="w">
-    <a class="brand" href="#home"><img src="img/logo-jl.png" alt="" width="81" height="36">Joonyoung Lee</a>
+    <a class="brand" href="#home" aria-label="Joonyoung Lee, home"><img src="img/logo-jl.png" alt="" width="81" height="36"><span>Joonyoung Lee</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
@@ -71,6 +86,12 @@ a:hover{color:var(--acc)}
       <a href="#skills">Skills</a>
       <a href="#cv">CV</a>
       <a href="#contact">Contact</a>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.6 8h12.8M2.6 4.6h10.8M2.6 11.4h10.8"/></g></svg>
+      <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+      <a href="ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="ja/" hreflang="ja" lang="ja">日本語</a>
     </nav>
   </div>
 </header>
@@ -628,7 +649,7 @@ a:hover{color:var(--acc)}
           <li>The method needs far less power than reported EMP/HPEM systems, but commercial flight controllers need 10–100 W at 0.1–0.5 m in the lab, so a drone at 100 m would take a transmitter in the hundreds of kW. The realistic first use is close-range protection.</li>
           <li>No hardware was built or tested; every quantitative claim traces to the peer-reviewed source.</li>
         </ul>
-        <figure class="big pic cert"><img src="img/counter-drone-award-certificate.jpg" alt="Award certificate from the Commanding General of the ROK Army 5th Infantry Division, dated 1 August 2024" loading="lazy"><figcaption><b>The certificate I received.</b> An award from the Commanding General of the 5th Infantry Division, dated 1 August 2024, for the proposal "Development of a Mobile Multi-Function Anti-Drone System" in the division preliminary round. <span>The commander's name and official seal are blurred for security reasons.</span></figcaption></figure>
+        <figure class="big pic cert"><img src="img/counter-drone-award-certificate.jpg" alt="Award certificate from the Commanding General of the ROK Army 5th Infantry Division, dated 1 August 2024" loading="lazy"><figcaption><b>The certificate I received.</b> An award from the Commanding General of the 5th Infantry Division, dated 1 August 2024, for the proposal "Development of a Mobile Multi-Function Anti-Drone System" in the division preliminary round. <span>The commander's name and official seal are redacted for security reasons.</span></figcaption></figure>
         <h2>Takeaway and next</h2>
         <p>A clever attack is only half a system; detection, identification and power at range decide whether it can be fielded. Next steps toward a real system: a per-model database of board susceptibility, power–distance measurements in a shielded chamber, then licensed outdoor tests.</p>
         <p class="ref">J. Jang, M. Cho, J. Kim, D. Kim, Y. Kim, "Paralyzing Drones via EMI Signal Injection on Sensory Communication Channels," NDSS 2023. <a href="https://doi.org/10.14722/ndss.2023.24616">doi:10.14722/ndss.2023.24616</a></p>
@@ -1162,6 +1183,12 @@ const reveal=()=>{if(RMv)return;document.querySelectorAll('.shead,.sheet,.gantt,
   if(el.classList.contains('gantt')){el.classList.add('pre');el.querySelectorAll('.bx').forEach((b,k)=>b.style.setProperty('--d',(k*.06)+'s'))}
   el.classList.add('rv');const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.setProperty('--d',(Math.min(sib,4)*.07)+'s');rvIO.observe(el)})};
 addEventListener('hashchange',()=>{if(lb.classList.contains('on'))closeLb();route()});route();onScroll();
+/* language switcher: open the same project or section in the other language */
+document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{
+  if(a.hasAttribute('aria-current')){e.preventDefault();return}
+  const on=curView===home?document.querySelector('.nav a.on'):null;
+  const h=on?on.getAttribute('href'):location.hash;
+  if(h&&h!=='#home'){e.preventDefault();location.href=a.href.split('#')[0]+h}}));
 }
 </script>
 </body>
