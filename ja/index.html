@@ -242,7 +242,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="shead"><h2>主なプロジェクト</h2><ul class="ql"><li><b>4件：</b>研究室のCFD研究2件、コンペの提案書1件、ハードウェア製作1件</li><li><b>各ページの構成：</b>結果 → 手法 → 自分の担当 → 改善した点</li></ul></div>
 
   <article class="sheet">
-    <a class="sfig" href="#clark-y"><img class="ph" src="../img/clark-y-deep-stall.jpg" alt="深い失速状態のClark-Y翼型まわりのCFD流れ場。下流へ渦が放出されている" loading="lazy"><span class="cap">図1 · 深い失速状態のClark-Y（ParaView）</span></a>
+    <a class="sfig" href="#clark-y"><img class="ph" src="../img/clark-y-deep-stall.jpg" alt="深い失速状態のClark-Y翼型まわりの速度場。下流へ渦が放出されている" loading="lazy"><span class="cap">図1 · 深い失速状態のClark-Yの速度場（ParaView）</span></a>
     <div>
       <div class="kind">研究 · 滝沢研究室 · 2026年9月 – 進行中</div>
       <h3><a class="tl" href="#clark-y">Clark-Y翼型の失速過程を追う</a></h3>
@@ -536,7 +536,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="../img/clark-y-deep-stall.jpg" alt="深い失速状態のClark-Y翼型まわりのCFD流れ場"><figcaption class="capt">深い失速：ピッチングする翼から大きな渦が放出され、下流へ運ばれていきます。中間発表で使ったParaViewの出力です。</figcaption></figure>
+        <figure class="big pic"><img src="../img/clark-y-deep-stall.jpg" alt="深い失速状態のClark-Y翼型まわりの速度場"><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="カラースケール：速度 0〜167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt">深い失速での速度の大きさ：ピッチングする翼から大きな渦が放出され、下流へ運ばれていきます。中間発表で使ったParaViewの出力です。</figcaption></figure>
         <div class="big"><div class="fig" id="regime"><svg id="af"></svg></div><p class="capt">迎角ごとに私が分類した流れの領域です。いずれも動的失速での角度です（無次元角速度 k ≈ 0.021）。翼型は標準のClark-Y座標から描いています。</p></div>
         <p>メッシュを自作し、0°から60°まで連続的にピッチングするClark-Y翼型の2次元非圧縮性流れ解析を行いました。回転する内側メッシュをスリップ界面で固定の外側メッシュとつなぐことで、予定していた固定迎角5ケースを1回の計算に置き換え、翼が約21°で失速する様子まで捉えることができました。</p>
         <div class="kn">
@@ -574,8 +574,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>α ≈ 21°：剥離が前縁まで達し、翼が失速</li>
           <li>α ≥ 26°：前縁から大きな渦が生じる深い失速（ディープストール）</li>
         </ul>
-        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の速度場"></video><figcaption class="capt"><b>速度場、0° → 60°</b>動画の下のラベルに、各迎角での流れの領域を表示しています。</figcaption></figure>
-        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の圧力場"></video><figcaption class="capt"><b>圧力場（同じ計算）</b>渦核はリング状の斑点として現れ、迎角が大きくなるにつれて翼から巻き離れ、下流へ移動していきます。</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の速度場"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="カラースケール：速度 0〜167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt"><b>速度場、0° → 60°</b>動画の下のラベルに、各迎角での流れの領域を表示しています。</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の圧力場"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-pressure.png" alt="カラースケール：圧力 −30.0〜4.4 kPa" width="669" height="173" loading="lazy"></div><figcaption class="capt"><b>圧力場（同じ計算）</b>渦核はリング状の斑点として現れ、迎角が大きくなるにつれて翼から巻き離れ、下流へ移動していきます。</figcaption></figure>
         <p>翼はk ≈ 0.021でピッチアップしているため、静的な風洞試験よりも失速が遅れて現れることがあります。また、この計算ではこの条件の空気の1/200の粘性係数を使っているので、飛行条件の約3.9 × 10⁶ではなく、Re ≈ 7.8 × 10⁸に相当します。</p>
         <h2>うまくいかなかったこと → 変えたこと</h2>
         <ul>
@@ -929,6 +929,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 .lb .imgw{display:flex;align-items:center;justify-content:center;height:100%;min-height:0}
 .lb p{margin:0;padding:10px max(2vw,10px) 16px;font-size:14px;line-height:1.5;color:#cfd5da;max-width:90ch;justify-self:center;text-align:center}
 @media(max-width:600px){.lb .stage{grid-template-columns:minmax(0,1fr)}.lb .nav2{display:none}}
+.leg{background:#fff;border-bottom:1px solid var(--rule);padding:6px 12px;text-align:center}
+.pic .leg img{display:inline-block;width:min(320px,80%);height:auto;border:0;cursor:default}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1216;border-bottom:1px solid var(--rule)}
 .big .capt b{color:var(--ink);font-weight:600}
 .ab{padding:12px 16px 10px;border-bottom:1px solid var(--rule);background:var(--paper)}
@@ -1157,9 +1159,9 @@ const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=do
 let set=[],cur=0,back=null;
 const capOf=img=>{const f=img.closest('figure');if(!f)return img.alt||'';const lab=img.closest('.pp')?img.parentElement.querySelector('span'):null;const fc=f.querySelector('figcaption');return ((lab&&img.closest('.pp'))?lab.textContent+'. ':'')+(fc?fc.textContent.trim():img.alt||'')};
 const show=i=>{cur=(i+set.length)%set.length;const im=set[cur];lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lbc.textContent=capOf(im);lbn.textContent=(cur+1)+' / '+set.length;document.getElementById('lbp').style.visibility=document.getElementById('lbf').style.visibility=set.length>1?'visible':'hidden'};
-const openLb=img=>{set=[...img.closest('.pv, .gal').querySelectorAll('figure img')];back=img;show(set.indexOf(img));lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
+const openLb=img=>{set=[...img.closest('.pv, .gal').querySelectorAll('figure img:not(.lg)')];back=img;show(set.indexOf(img));lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
 const closeLb=()=>{lb.classList.remove('on');document.body.style.overflow='';lbi.removeAttribute('src');if(back)back.focus({preventScroll:true})};
-document.querySelectorAll('.pv figure img, .gal figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','画像を拡大：'+(img.alt||''));img.addEventListener('click',()=>openLb(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img)}})});
+document.querySelectorAll('.pv figure img:not(.lg), .gal figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','画像を拡大：'+(img.alt||''));img.addEventListener('click',()=>openLb(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img)}})});
 document.getElementById('lbx').addEventListener('click',closeLb);
 document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
 document.getElementById('lbf').addEventListener('click',()=>show(cur+1));

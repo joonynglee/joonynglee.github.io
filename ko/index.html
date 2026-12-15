@@ -242,7 +242,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="shead"><h2>주요 프로젝트</h2><ul class="ql"><li><b>프로젝트 4건:</b> 연구실 CFD 연구 2건, 공모전 제안서 1건, 하드웨어 제작 1건</li><li><b>각 페이지 구성:</b> 결과 → 방법 → 담당 업무 → 개선 사항</li></ul></div>
 
   <article class="sheet">
-    <a class="sfig" href="#clark-y"><img class="ph" src="../img/clark-y-deep-stall.jpg" alt="깊은 실속 상태의 Clark-Y 익형 주위 CFD 유동장과 하류로 방출되는 와류" loading="lazy"><span class="cap">그림 1 · 깊은 실속 상태의 Clark-Y, ParaView</span></a>
+    <a class="sfig" href="#clark-y"><img class="ph" src="../img/clark-y-deep-stall.jpg" alt="깊은 실속 상태의 Clark-Y 익형 주위 속도장과 하류로 방출되는 와류" loading="lazy"><span class="cap">그림 1 · 깊은 실속 상태의 Clark-Y 속도장, ParaView</span></a>
     <div>
       <div class="kind">연구 · 다키자와 연구실 · 2026.09 – 진행 중</div>
       <h3><a class="tl" href="#clark-y">Clark-Y 익형의 실속 과정 해석</a></h3>
@@ -536,7 +536,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="../img/clark-y-deep-stall.jpg" alt="깊은 실속 상태의 Clark-Y 익형 주위 CFD 유동장"><figcaption class="capt">깊은 실속: 피칭하는 익형에서 큰 와류가 떨어져 나와 하류로 흘러갑니다. 중간 발표에 사용한 ParaView 결과입니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/clark-y-deep-stall.jpg" alt="깊은 실속 상태의 Clark-Y 익형 주위 속도장"><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="색 범례: 속도 0–167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt">깊은 실속 상태의 속도 크기: 피칭하는 익형에서 큰 와류가 떨어져 나와 하류로 흘러갑니다. 중간 발표에 사용한 ParaView 결과입니다.</figcaption></figure>
         <div class="big"><div class="fig" id="regime"><svg id="af"></svg></div><p class="capt">받음각에 따른 유동 영역 구분입니다. 동적 실속 기준 각도이며(무차원 피칭률 k ≈ 0.021), 익형은 표준 Clark-Y 좌표로 그렸습니다.</p></div>
         <p>격자를 직접 생성하고, 0°에서 60°까지 연속으로 피칭하는 Clark-Y 익형 주위의 2D 비압축성 유동을 해석했습니다. 회전하는 내부 격자를 슬립 인터페이스로 고정 외부 격자와 연결해 계획했던 고정 받음각 해석 5회를 해석 1회로 대체했고, 약 21°에서 실속이 일어나는 것을 확인했습니다.</p>
         <div class="kn">
@@ -574,8 +574,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>α ≈ 21°: 박리가 앞전까지 도달하며 실속</li>
           <li>α ≥ 26°: 앞전에서 큰 와류가 생기는 깊은 실속(deep stall)</li>
         </ul>
-        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 속도장"></video><figcaption class="capt"><b>속도장, 0° → 60°</b> 영상 아래 라벨에 각도별 유동 영역이 표시됩니다.</figcaption></figure>
-        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 압력장"></video><figcaption class="capt"><b>압력장 (같은 해석)</b> 와류 중심은 고리 모양의 저압 점으로 나타나며, 받음각이 커질수록 익형에서 떨어져 하류로 이동합니다.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 속도장"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="색 범례: 속도 0–167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt"><b>속도장, 0° → 60°</b> 영상 아래 라벨에 각도별 유동 영역이 표시됩니다.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 압력장"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-pressure.png" alt="색 범례: 압력 −30.0–4.4 kPa" width="669" height="173" loading="lazy"></div><figcaption class="capt"><b>압력장 (같은 해석)</b> 와류 중심은 고리 모양의 저압 점으로 나타나며, 받음각이 커질수록 익형에서 떨어져 하류로 이동합니다.</figcaption></figure>
         <p>익형이 k ≈ 0.021로 피치업하므로, 정적 풍동 시험보다 실속이 늦게 나타날 수 있습니다. 또한 이 해석은 해당 조건 공기 점성계수의 1/200을 사용해, 비행 조건 값(약 3.9 × 10⁶)이 아닌 Re ≈ 7.8 × 10⁸에 해당합니다.</p>
         <h2>문제와 개선</h2>
         <ul>
@@ -929,6 +929,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 .lb .imgw{display:flex;align-items:center;justify-content:center;height:100%;min-height:0}
 .lb p{margin:0;padding:10px max(2vw,10px) 16px;font-size:14px;line-height:1.5;color:#cfd5da;max-width:90ch;justify-self:center;text-align:center}
 @media(max-width:600px){.lb .stage{grid-template-columns:minmax(0,1fr)}.lb .nav2{display:none}}
+.leg{background:#fff;border-bottom:1px solid var(--rule);padding:6px 12px;text-align:center}
+.pic .leg img{display:inline-block;width:min(320px,80%);height:auto;border:0;cursor:default}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1216;border-bottom:1px solid var(--rule)}
 .big .capt b{color:var(--ink);font-weight:600}
 .ab{padding:12px 16px 10px;border-bottom:1px solid var(--rule);background:var(--paper)}
@@ -1157,9 +1159,9 @@ const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=do
 let set=[],cur=0,back=null;
 const capOf=img=>{const f=img.closest('figure');if(!f)return img.alt||'';const lab=img.closest('.pp')?img.parentElement.querySelector('span'):null;const fc=f.querySelector('figcaption');return ((lab&&img.closest('.pp'))?lab.textContent+'. ':'')+(fc?fc.textContent.trim():img.alt||'')};
 const show=i=>{cur=(i+set.length)%set.length;const im=set[cur];lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lbc.textContent=capOf(im);lbn.textContent=(cur+1)+' / '+set.length;document.getElementById('lbp').style.visibility=document.getElementById('lbf').style.visibility=set.length>1?'visible':'hidden'};
-const openLb=img=>{set=[...img.closest('.pv, .gal').querySelectorAll('figure img')];back=img;show(set.indexOf(img));lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
+const openLb=img=>{set=[...img.closest('.pv, .gal').querySelectorAll('figure img:not(.lg)')];back=img;show(set.indexOf(img));lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
 const closeLb=()=>{lb.classList.remove('on');document.body.style.overflow='';lbi.removeAttribute('src');if(back)back.focus({preventScroll:true})};
-document.querySelectorAll('.pv figure img, .gal figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','이미지 확대: '+(img.alt||''));img.addEventListener('click',()=>openLb(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img)}})});
+document.querySelectorAll('.pv figure img:not(.lg), .gal figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','이미지 확대: '+(img.alt||''));img.addEventListener('click',()=>openLb(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img)}})});
 document.getElementById('lbx').addEventListener('click',closeLb);
 document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
 document.getElementById('lbf').addEventListener('click',()=>show(cur+1));
