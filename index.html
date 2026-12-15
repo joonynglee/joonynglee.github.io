@@ -606,7 +606,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="img/orifice-venturi-velocity-full.jpg" alt="Velocity magnitude along the full orifice pipe (top) and Venturi pipe (bottom) at t = 10 s"><figcaption class="capt">Velocity magnitude at t = 10 s on the same 0–50 m/s colour scale: orifice (top), Venturi (bottom), flow left to right. The orifice wake fills the pipe; the Venturi disturbance stays near the throat.</figcaption></figure>
+        <figure class="big pic"><img src="img/orifice-venturi-velocity-full.jpg" alt="Velocity magnitude along the full orifice pipe (top) and Venturi pipe (bottom) at t = 10 s"><div class="leg"><img class="lg" src="img/orifice-venturi-legend-velocity.png" alt="Colour scale: velocity, 0 to 50 m/s (both pipes)" width="640" height="180" loading="lazy"></div><figcaption class="capt">Velocity magnitude at t = 10 s on the same 0–50 m/s colour scale: orifice (top), Venturi (bottom), flow left to right. The orifice wake fills the pipe; the Venturi disturbance stays near the throat.</figcaption></figure>
         <p>I ran 2D incompressible simulations of air flowing through an orifice pipe and a Venturi pipe of the same size and compared the two. Vortices shed from the orifice's sharp edge spread through the whole downstream pipe. In the Venturi, with its rounded throat, they stayed near the throat, and its pressure dips were about four times shallower.</p>
         <div class="kn">
           <div><b class="num">Re ≈ 1.85 × 10⁵</b><span>air at 20 °C, U = 20 m/s, D = 140 mm</span></div>
@@ -628,7 +628,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>Reading velocity and pressure together: low-pressure spots sit on vortex cores, and separation at a sharp edge explains why an orifice loses more pressure than a Venturi</li>
           <li>Making a report reproducible: figures and tables come from Python, not from hand-copied numbers</li>
         </ul>
-        <figure class="big pic"><img src="img/orifice-venturi-pressure-full.jpg" alt="Pressure along the orifice pipe (top) and Venturi pipe (bottom) at t = 10 s" loading="lazy"><figcaption class="capt">Gauge pressure at t = 10 s: orifice (top, −4.8 to −0.5 kPa) and Venturi (bottom, −1.2 to 0.4 kPa). The ringed blue spots are low-pressure vortex cores; they sit where the velocity plot shows fast swirling patches. The two colour scales differ.</figcaption></figure>
+        <figure class="big pic"><img src="img/orifice-venturi-pressure-full.jpg" alt="Pressure along the orifice pipe (top) and Venturi pipe (bottom) at t = 10 s" loading="lazy"><div class="leg two"><div><span>Orifice (top)</span><img class="lg" src="img/orifice-legend-pressure.png" alt="Colour scale: orifice pressure, −4.8 to −0.5 kPa" width="640" height="180" loading="lazy"></div><div><span>Venturi (bottom)</span><img class="lg" src="img/venturi-legend-pressure.png" alt="Colour scale: Venturi pressure, −1.2 to 0.4 kPa" width="640" height="173" loading="lazy"></div></div><figcaption class="capt">Gauge pressure at t = 10 s: orifice (top, −4.8 to −0.5 kPa) and Venturi (bottom, −1.2 to 0.4 kPa). The ringed blue spots are low-pressure vortex cores; they sit where the velocity plot shows fast swirling patches. The two colour scales differ.</figcaption></figure>
         <p>This set up my next lab project, a <a href="#clark-y">rotating-mesh simulation of a Clark-Y airfoil through stall</a>.</p>
       </div>
       <aside class="facts"><dl>
@@ -928,6 +928,10 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 @media(max-width:600px){.lb .stage{grid-template-columns:minmax(0,1fr)}.lb .nav2{display:none}}
 .leg{background:#fff;border-bottom:1px solid var(--rule);padding:6px 12px;text-align:center}
 .pic .leg img{display:inline-block;width:min(320px,80%);height:auto;border:0;cursor:default}
+.leg.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.leg.two span{display:block;font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);margin-bottom:2px}
+.pic .leg.two img{width:min(300px,100%)}
+@media(max-width:600px){.leg.two{grid-template-columns:minmax(0,1fr)}}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1216;border-bottom:1px solid var(--rule)}
 .big .capt b{color:var(--ink);font-weight:600}
 .ab{padding:12px 16px 10px;border-bottom:1px solid var(--rule);background:var(--paper)}

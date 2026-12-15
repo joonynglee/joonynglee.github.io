@@ -609,7 +609,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="../img/orifice-venturi-velocity-full.jpg" alt="t = 10 s에서 오리피스관(위)과 벤투리관(아래) 전체의 속도 크기"><figcaption class="capt">t = 10 s의 속도 크기, 같은 0–50 m/s 색 스케일: 오리피스(위), 벤투리(아래), 유동은 왼쪽에서 오른쪽. 오리피스의 후류는 관 전체를 채우고, 벤투리의 교란은 목 부근에 머뭅니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/orifice-venturi-velocity-full.jpg" alt="t = 10 s에서 오리피스관(위)과 벤투리관(아래) 전체의 속도 크기"><div class="leg"><img class="lg" src="../img/orifice-venturi-legend-velocity.png" alt="색 범례: 속도 0–50 m/s (두 관 공통)" width="640" height="180" loading="lazy"></div><figcaption class="capt">t = 10 s의 속도 크기, 같은 0–50 m/s 색 스케일: 오리피스(위), 벤투리(아래), 유동은 왼쪽에서 오른쪽. 오리피스의 후류는 관 전체를 채우고, 벤투리의 교란은 목 부근에 머뭅니다.</figcaption></figure>
         <p>같은 치수의 오리피스관과 벤투리관 내부 공기 유동을 2D 비압축성 해석으로 비교했습니다. 오리피스의 날카로운 모서리에서 떨어져 나온 와류는 하류 배관 전체로 퍼진 반면, 목이 둥근 벤투리에서는 와류가 목 부근에 머물렀고 후류 최저 압력의 크기도 약 1/4 수준이었습니다.</p>
         <div class="kn">
           <div><b class="num">Re ≈ 1.85 × 10⁵</b><span>20 °C 공기, U = 20 m/s, D = 140 mm</span></div>
@@ -631,7 +631,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>속도와 압력을 함께 해석하는 법: 저압 지점은 와류 중심과 겹치며, 날카로운 모서리의 유동 박리가 오리피스의 압력 손실이 더 큰 이유를 설명함</li>
           <li>재현 가능한 보고서 작성: 그림과 표를 손으로 옮기지 않고 Python에서 직접 생성</li>
         </ul>
-        <figure class="big pic"><img src="../img/orifice-venturi-pressure-full.jpg" alt="t = 10 s에서 오리피스관(위)과 벤투리관(아래)의 압력" loading="lazy"><figcaption class="capt">t = 10 s의 게이지 압력: 오리피스(위, −4.8 ~ −0.5 kPa), 벤투리(아래, −1.2 ~ 0.4 kPa). 고리 모양의 파란 점이 저압의 와류 중심이며, 속도 그림에서 빠르게 소용돌이치는 부분과 위치가 겹칩니다. 두 그림의 색 스케일은 서로 다릅니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/orifice-venturi-pressure-full.jpg" alt="t = 10 s에서 오리피스관(위)과 벤투리관(아래)의 압력" loading="lazy"><div class="leg two"><div><span>오리피스 (위)</span><img class="lg" src="../img/orifice-legend-pressure.png" alt="색 범례: 오리피스 압력 −4.8 ~ −0.5 kPa" width="640" height="180" loading="lazy"></div><div><span>벤투리 (아래)</span><img class="lg" src="../img/venturi-legend-pressure.png" alt="색 범례: 벤투리 압력 −1.2 ~ 0.4 kPa" width="640" height="173" loading="lazy"></div></div><figcaption class="capt">t = 10 s의 게이지 압력: 오리피스(위, −4.8 ~ −0.5 kPa), 벤투리(아래, −1.2 ~ 0.4 kPa). 고리 모양의 파란 점이 저압의 와류 중심이며, 속도 그림에서 빠르게 소용돌이치는 부분과 위치가 겹칩니다. 두 그림의 색 스케일은 서로 다릅니다.</figcaption></figure>
         <p>이 경험을 바탕으로 다음 연구실 프로젝트인 <a href="#clark-y">Clark-Y 익형 실속 과정 회전 격자 해석</a>을 진행했습니다.</p>
       </div>
       <aside class="facts"><dl>
@@ -931,6 +931,10 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 @media(max-width:600px){.lb .stage{grid-template-columns:minmax(0,1fr)}.lb .nav2{display:none}}
 .leg{background:#fff;border-bottom:1px solid var(--rule);padding:6px 12px;text-align:center}
 .pic .leg img{display:inline-block;width:min(320px,80%);height:auto;border:0;cursor:default}
+.leg.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.leg.two span{display:block;font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);margin-bottom:2px}
+.pic .leg.two img{width:min(300px,100%)}
+@media(max-width:600px){.leg.two{grid-template-columns:minmax(0,1fr)}}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1216;border-bottom:1px solid var(--rule)}
 .big .capt b{color:var(--ink);font-weight:600}
 .ab{padding:12px 16px 10px;border-bottom:1px solid var(--rule);background:var(--paper)}

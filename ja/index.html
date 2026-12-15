@@ -609,7 +609,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="../img/orifice-venturi-velocity-full.jpg" alt="t = 10 sにおけるオリフィス管（上）とベンチュリ管（下）全体の速度の大きさ"><figcaption class="capt">t = 10 sの速度の大きさ（同じ0〜50 m/sのカラースケール）：オリフィス（上）、ベンチュリ（下）、流れは左から右。オリフィスの後流は管全体に広がり、ベンチュリの乱れはスロート付近にとどまります。</figcaption></figure>
+        <figure class="big pic"><img src="../img/orifice-venturi-velocity-full.jpg" alt="t = 10 sにおけるオリフィス管（上）とベンチュリ管（下）全体の速度の大きさ"><div class="leg"><img class="lg" src="../img/orifice-venturi-legend-velocity.png" alt="カラースケール：速度 0〜50 m/s（両管共通）" width="640" height="180" loading="lazy"></div><figcaption class="capt">t = 10 sの速度の大きさ（同じ0〜50 m/sのカラースケール）：オリフィス（上）、ベンチュリ（下）、流れは左から右。オリフィスの後流は管全体に広がり、ベンチュリの乱れはスロート付近にとどまります。</figcaption></figure>
         <p>同じ寸法のオリフィス管とベンチュリ管を流れる空気について2次元非圧縮性の解析を行い、両者を比較しました。オリフィスの鋭いエッジから放出された渦は、下流の管全体に広がりました。一方、スロートに丸みのあるベンチュリでは渦はスロート付近にとどまり、圧力低下の深さも約4分の1でした。</p>
         <div class="kn">
           <div><b class="num">Re ≈ 1.85 × 10⁵</b><span>20 °Cの空気、U = 20 m/s、D = 140 mm</span></div>
@@ -631,7 +631,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>速度と圧力をあわせて読むこと：低圧の点は渦核の位置にあり、鋭いエッジでの剥離が、オリフィスの圧力損失がベンチュリより大きい理由を説明している</li>
           <li>再現できるレポートの作り方：図表は手で写した数値ではなく、Pythonから直接生成</li>
         </ul>
-        <figure class="big pic"><img src="../img/orifice-venturi-pressure-full.jpg" alt="t = 10 sにおけるオリフィス管（上）とベンチュリ管（下）の圧力" loading="lazy"><figcaption class="capt">t = 10 sのゲージ圧：オリフィス（上、−4.8〜−0.5 kPa）とベンチュリ（下、−1.2〜0.4 kPa）。リング状の青い斑点は低圧の渦核で、速度の図で速く渦巻いている部分と同じ位置にあります。2つの図はカラースケールが異なります。</figcaption></figure>
+        <figure class="big pic"><img src="../img/orifice-venturi-pressure-full.jpg" alt="t = 10 sにおけるオリフィス管（上）とベンチュリ管（下）の圧力" loading="lazy"><div class="leg two"><div><span>オリフィス（上）</span><img class="lg" src="../img/orifice-legend-pressure.png" alt="カラースケール：オリフィスの圧力 −4.8〜−0.5 kPa" width="640" height="180" loading="lazy"></div><div><span>ベンチュリ（下）</span><img class="lg" src="../img/venturi-legend-pressure.png" alt="カラースケール：ベンチュリの圧力 −1.2〜0.4 kPa" width="640" height="173" loading="lazy"></div></div><figcaption class="capt">t = 10 sのゲージ圧：オリフィス（上、−4.8〜−0.5 kPa）とベンチュリ（下、−1.2〜0.4 kPa）。リング状の青い斑点は低圧の渦核で、速度の図で速く渦巻いている部分と同じ位置にあります。2つの図はカラースケールが異なります。</figcaption></figure>
         <p>この経験が、次の研究室プロジェクトである<a href="#clark-y">Clark-Y翼型の失速過程を追う回転メッシュ解析</a>につながりました。</p>
       </div>
       <aside class="facts"><dl>
@@ -931,6 +931,10 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 @media(max-width:600px){.lb .stage{grid-template-columns:minmax(0,1fr)}.lb .nav2{display:none}}
 .leg{background:#fff;border-bottom:1px solid var(--rule);padding:6px 12px;text-align:center}
 .pic .leg img{display:inline-block;width:min(320px,80%);height:auto;border:0;cursor:default}
+.leg.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.leg.two span{display:block;font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);margin-bottom:2px}
+.pic .leg.two img{width:min(300px,100%)}
+@media(max-width:600px){.leg.two{grid-template-columns:minmax(0,1fr)}}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1216;border-bottom:1px solid var(--rule)}
 .big .capt b{color:var(--ink);font-weight:600}
 .ab{padding:12px 16px 10px;border-bottom:1px solid var(--rule);background:var(--paper)}
