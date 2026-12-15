@@ -74,6 +74,10 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 .s2 .top ul.ql{color:var(--mute);font-size:17px;padding:0}
 .s2 .top ul.ql li{margin-bottom:3px}
 </style>
+<style>
+/* caption titles on their own line */
+.cert figcaption>b:first-child,.big .capt>b:first-child{display:block;margin-bottom:4px}
+</style>
 </head>
 <body>
 
@@ -543,7 +547,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li><b>Rotation.</b> α increases by 0.012° per time step over 5,000 steps, about 161°/s.</li>
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="img/clark-y-mesh-rotating-region.jpg" alt="Structured mesh with a circular rotating region around the airfoil" loading="lazy"><span>Rotating region and slip interface</span></div><div><img src="img/clark-y-mesh-near-wall.jpg" alt="Close-up of the structured mesh around the Clark-Y airfoil" loading="lazy"><span>Near the airfoil</span></div></div><figcaption class="capt">My Pointwise mesh. Left: the circular rotating region that turns with the airfoil, joined to the fixed outer mesh. Right: cells clustered at the wall and along the wake.</figcaption></figure>
-        <figure class="big pic vid"><video data-rate="6" data-max="60" src="img/clark-y-mesh-rotation.mp4" poster="img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="The rotating mesh pitching the airfoil up"></video><figcaption class="capt"><b>The rotating mesh in motion.</b> The circular inner region turns with the airfoil while the outer mesh stays fixed; the two meet at the sliding interface, so the cells around the wall never distort.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="6" data-max="60" src="img/clark-y-mesh-rotation.mp4" poster="img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="The rotating mesh pitching the airfoil up"></video><figcaption class="capt"><b>Rotating mesh in motion</b> The circular inner region turns with the airfoil while the outer mesh stays fixed; the two meet at the sliding interface, so the cells around the wall never distort.</figcaption></figure>
         <h2>My contribution</h2>
         <ul>
           <li>Built the 24-zone Pointwise mesh from the Clark-Y coordinates, following a senior's sketch for the sliding-interface topology</li>
@@ -561,8 +565,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>α ≈ 21°: separation reaches the leading edge and the airfoil stalls</li>
           <li>α ≥ 26°: deep stall with large leading-edge vortices</li>
         </ul>
-        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="img/clark-y-velocity.mp4" poster="img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="Velocity field over the full 0 to 60 degree pitch-up"></video><figcaption class="capt"><b>Velocity, the full 0° → 60° run.</b> The label under the video names the regime at each angle.</figcaption></figure>
-        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="img/clark-y-pressure.mp4" poster="img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="Pressure field over the full 0 to 60 degree pitch-up"></video><figcaption class="capt"><b>Pressure, same run.</b> The vortex cores show up as ringed spots that roll off the airfoil and travel downstream as the angle of attack grows.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="img/clark-y-velocity.mp4" poster="img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="Velocity field over the full 0 to 60 degree pitch-up"></video><figcaption class="capt"><b>Velocity field, 0° → 60°</b> The label under the video names the regime at each angle.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="img/clark-y-pressure.mp4" poster="img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="Pressure field over the full 0 to 60 degree pitch-up"></video><figcaption class="capt"><b>Pressure field, same run</b> The vortex cores show up as ringed spots that roll off the airfoil and travel downstream as the angle of attack grows.</figcaption></figure>
         <p>The airfoil pitches up at k ≈ 0.021, so stall can appear later than in a static wind-tunnel test. The run also used a viscosity 1/200 of air at this condition, so it corresponds to Re ≈ 7.8 × 10⁸ rather than the flight value of about 3.9 × 10⁶.</p>
         <h2>What didn't work → what changed</h2>
         <ul>
@@ -676,7 +680,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>The method needs far less power than reported EMP/HPEM systems, but commercial flight controllers need 10–100 W at 0.1–0.5 m in the lab, so a drone at 100 m would take a transmitter in the hundreds of kW. The realistic first use is close-range protection.</li>
           <li>No hardware was built or tested; every quantitative claim traces to the peer-reviewed source.</li>
         </ul>
-        <figure class="big pic cert"><img src="img/counter-drone-award-certificate.jpg" alt="Award certificate from the Commanding General of the ROK Army 5th Infantry Division, dated 1 August 2024" loading="lazy"><figcaption><b>The certificate I received.</b> An award from the Commanding General of the 5th Infantry Division, dated 1 August 2024, for the proposal "Development of a Mobile Multi-Function Anti-Drone System" in the division preliminary round. <span>The commander's name and official seal are redacted for security reasons.</span></figcaption></figure>
+        <figure class="big pic cert"><img src="img/counter-drone-award-certificate.jpg" alt="Award certificate from the Commanding General of the ROK Army 5th Infantry Division, dated 1 August 2024" loading="lazy"><figcaption><b>Award</b> An award from the Commanding General of the 5th Infantry Division, dated 1 August 2024, for the proposal "Development of a Mobile Multi-Function Anti-Drone System" in the division preliminary round. <span>The commander's name and official seal are redacted for security reasons.</span></figcaption></figure>
         <h2>Takeaway and next</h2>
         <p>A clever attack is only half a system; detection, identification and power at range decide whether it can be fielded. Next steps toward a real system: a per-model database of board susceptibility, power–distance measurements in a shielded chamber, then licensed outdoor tests.</p>
         <p class="ref">J. Jang, M. Cho, J. Kim, D. Kim, Y. Kim, "Paralyzing Drones via EMI Signal Injection on Sensory Communication Channels," NDSS 2023. <a href="https://doi.org/10.14722/ndss.2023.24616">doi:10.14722/ndss.2023.24616</a></p>
@@ -703,14 +707,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big cert hero"><img src="img/lf-robot-finished.jpg" alt="The finished line-following robot"><figcaption><b>The finished robot.</b> Battery box on the front plate, IR sensors on the front legs, drive wheels at the rear. <span>The heart on top is a velcro strap I shaped as decoration.</span></figcaption></figure>
+        <figure class="big cert hero"><img src="img/lf-robot-finished.jpg" alt="The finished line-following robot"><figcaption><b>Finished robot</b> Battery box on the front plate, IR sensors on the front legs, drive wheels at the rear. <span>The heart on top is a velcro strap I shaped as decoration.</span></figcaption></figure>
         <p>I built a robot that follows a black line using two IR sensors, four NAND gates and MOSFET motor switches, with no microcontroller. Adding a one-bit memory (an S-R latch) turned a robot that stopped whenever it lost the line into one that finished the course, and a faster gearbox with PWM speed limiting brought it to 29 s for 3 laps, 3rd of 8.</p>
         <div class="kn">
           <div><b class="num">29 s</b><span>3 laps, 3rd of 8</span></div>
           <div><b class="num">114.7 → 38.2</b><span>gear ratio: ~3× wheel speed at ⅓ the torque</span></div>
           <div><b class="num">4 versions</b><span>of the circuit, LF1 to LF4</span></div>
         </div>
-        <figure class="big pic vid"><video src="img/lf-robot-3-laps.mp4" poster="img/lf-robot-3-laps-poster.jpg" controls muted playsinline preload="metadata" aria-label="The robot running three laps of the track"></video><figcaption class="capt"><b>Three laps in 29 s, uncut.</b> The robot running three clockwise laps of the black-line track on a 3 V supply.</figcaption></figure>
+        <figure class="big pic vid"><video src="img/lf-robot-3-laps.mp4" poster="img/lf-robot-3-laps-poster.jpg" controls muted playsinline preload="metadata" aria-label="The robot running three laps of the track"></video><figcaption class="capt"><b>3 laps in 29 s, uncut</b> The robot running three clockwise laps of the black-line track on a 3 V supply.</figcaption></figure>
         <h2>Why</h2>
         <p>The goal was to finish 3 laps of a black-line track on a 3 V supply, then race the clock. With no microcontroller, every steering decision comes straight from how the logic is wired, so each circuit change shows up directly in how the robot drives.</p>
         <h2>How it steers</h2>
@@ -733,7 +737,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="img/lf-robot-logic-stage.jpg" alt="Breadboard on the robot chassis with the logic chip, two MOSFETs and two LEDs" loading="lazy"><span>Logic stage</span></div><div><img src="img/lf-robot-underside.jpg" alt="Underside of the robot showing the double gearbox, two motors and two IR sensors" loading="lazy"><span>Underside</span></div></div><figcaption class="capt">Build in progress. Left: the breadboard with the 74HC00 in the middle and a MOSFET driver and status LED for each motor. Right: the underside, with the double gearbox and motors at the rear, the IR sensors at the front and the sliding skid between them.</figcaption></figure>
         <figure class="big pic pair"><div class="pp"><div><img src="img/lf-pwm-board-front.jpg" alt="Assembled PWM board with a 555 timer IC, two blue trimmer potentiometers and a slide switch" loading="lazy"><span>Component side</span></div><div><img src="img/lf-pwm-board-back.jpg" alt="Solder side of the PWM board" loading="lazy"><span>Solder side</span></div></div><figcaption class="capt">The PWM board I designed in KiCad and soldered by hand. Left: the 555 timer, two trimmers for frequency and duty, and a selector switch. Right: the solder side; every joint is my own work.</figcaption></figure>
-        <figure class="big pic"><img src="img/lf-pwm-bench-test.jpg" alt="PWM board plugged into a breadboard during a bench test, with an oscilloscope probe" loading="lazy"><figcaption class="capt"><b>Bench test before mounting.</b> The finished PWM board plugged into a breadboard with an oscilloscope probe attached, checked on the bench before it went on the robot.</figcaption></figure>
+        <figure class="big pic"><img src="img/lf-pwm-bench-test.jpg" alt="PWM board plugged into a breadboard during a bench test, with an oscilloscope probe" loading="lazy"><figcaption class="capt"><b>Bench test before mounting</b> The finished PWM board plugged into a breadboard with an oscilloscope probe attached, checked on the bench before it went on the robot.</figcaption></figure>
         <h2>My contribution</h2>
         <ul>
           <li>Assembled the chassis and gearbox, mounted the sensors, and calibrated their height and threshold</li>
@@ -775,7 +779,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="img/cad-steel-plate-drawing.jpg" alt="Fusion 360 drawing sheet of a 500 by 500 by 10 mm steel plate with a 24 by 24 grid of 10 mm through-holes, front, side and isometric views"><figcaption class="capt"><b>Assignment 2, my drawing.</b> 500 × 500 × 10 mm steel plate with 576 Ø10 through-holes on an 18 mm pitch. Click to read the dimensions.</figcaption></figure>
+        <figure class="big pic"><img src="img/cad-steel-plate-drawing.jpg" alt="Fusion 360 drawing sheet of a 500 by 500 by 10 mm steel plate with a 24 by 24 grid of 10 mm through-holes, front, side and isometric views"><figcaption class="capt"><b>Assignment 2: drawing</b> 500 × 500 × 10 mm steel plate with 576 Ø10 through-holes on an 18 mm pitch. Click to read the dimensions.</figcaption></figure>
         <p>The brief was to keep a square steel plate's outer dimensions (0.5 m × 0.5 m × 10 mm) while making it lighter and better at getting rid of heat, without giving up structural rigidity. I answered with a regular grid of small through-holes that stops 43 mm from every edge, so the plate keeps a solid frame around the perforated field.</p>
         <div class="kn">
           <div><b class="num">−18%</b><span>mass: 16.07 kg vs 19.6 kg solid</span></div>
@@ -790,7 +794,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li><b>More exposed area:</b> each hole adds its inner wall, which is why the surface area goes up 17% even though material is removed.</li>
         </ul>
         <h2>Assignment 1: learning the tool</h2>
-        <figure class="big pic"><img src="img/cad-snowman-fusion360.jpg" alt="Fusion 360 screenshot of a snowman model built from revolved and extruded bodies" loading="lazy"><figcaption class="capt"><b>My first Fusion 360 model.</b> A snowman built from revolved bodies with extruded details (hat, buttons, arms), following the course's tutorial video.</figcaption></figure>
+        <figure class="big pic"><img src="img/cad-snowman-fusion360.jpg" alt="Fusion 360 screenshot of a snowman model built from revolved and extruded bodies" loading="lazy"><figcaption class="capt"><b>Assignment 1: first Fusion 360 model</b> A snowman built from revolved bodies with extruded details (hat, buttons, arms), following the course's tutorial video.</figcaption></figure>
       </div>
       <aside class="facts"><dl>
         <div><dt>Date</dt><dd>Oct – Nov 2026</dd></div>
@@ -831,9 +835,9 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ul>
         <p>The brief did not allow third-party libraries, so the kinematics, the blend coefficients and the plots are my own MATLAB functions.</p>
         <h2>Results</h2>
-        <figure class="big pic"><img src="img/scara-joint-space.jpg" alt="MATLAB plots of position, velocity and acceleration over 6 seconds for joints theta1, theta2, d3 and theta4" loading="lazy"><figcaption class="capt"><b>Joint space.</b> Position, velocity and acceleration of θ₁, θ₂, d₃ and θ₄. Velocity has flat cruise sections, and acceleration rises and falls smoothly in each blend with no jumps.</figcaption></figure>
-        <figure class="big pic"><img src="img/scara-cartesian.jpg" alt="MATLAB plots of Cartesian x, y, z position, velocity and acceleration over 6 seconds" loading="lazy"><figcaption class="capt"><b>Cartesian space.</b> x, y and z of the end effector. z peaks at 40 mm at B (t = 3 s). Because the plan is in joint space, x drifts up to about 90 mm between the waypoints instead of staying at 80 mm.</figcaption></figure>
-        <figure class="big pic"><img src="img/scara-euler.jpg" alt="MATLAB plots of Z-Y-X Euler angles alpha, beta and gamma over 6 seconds" loading="lazy"><figcaption class="capt"><b>Z-Y-X Euler angles.</b> α goes from −90° to +90°. β stays at 0° (the plotted values are on the order of 10⁻¹⁵, rounding error) and γ stays at 180°.</figcaption></figure>
+        <figure class="big pic"><img src="img/scara-joint-space.jpg" alt="MATLAB plots of position, velocity and acceleration over 6 seconds for joints theta1, theta2, d3 and theta4" loading="lazy"><figcaption class="capt"><b>Joint space</b> Position, velocity and acceleration of θ₁, θ₂, d₃ and θ₄. Velocity has flat cruise sections, and acceleration rises and falls smoothly in each blend with no jumps.</figcaption></figure>
+        <figure class="big pic"><img src="img/scara-cartesian.jpg" alt="MATLAB plots of Cartesian x, y, z position, velocity and acceleration over 6 seconds" loading="lazy"><figcaption class="capt"><b>Cartesian space</b> x, y and z of the end effector. z peaks at 40 mm at B (t = 3 s). Because the plan is in joint space, x drifts up to about 90 mm between the waypoints instead of staying at 80 mm.</figcaption></figure>
+        <figure class="big pic"><img src="img/scara-euler.jpg" alt="MATLAB plots of Z-Y-X Euler angles alpha, beta and gamma over 6 seconds" loading="lazy"><figcaption class="capt"><b>Z-Y-X Euler angles</b> α goes from −90° to +90°. β stays at 0° (the plotted values are on the order of 10⁻¹⁵, rounding error) and γ stays at 180°.</figcaption></figure>
       </div>
       <aside class="facts"><dl>
         <div><dt>Date</dt><dd>Nov 2025 – Jan 2026</dd></div>

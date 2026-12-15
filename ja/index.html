@@ -77,6 +77,10 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 .s2 .top ul.ql{color:var(--mute);font-size:17px;padding:0}
 .s2 .top ul.ql li{margin-bottom:3px}
 </style>
+<style>
+/* caption titles on their own line */
+.cert figcaption>b:first-child,.big .capt>b:first-child{display:block;margin-bottom:4px}
+</style>
 </head>
 <body>
 
@@ -546,7 +550,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li><b>回転。</b>5,000ステップにわたり、1ステップごとにαを0.012°ずつ増加（約161°/s）。</li>
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="../img/clark-y-mesh-rotating-region.jpg" alt="翼まわりに円形の回転領域をもつ構造格子" loading="lazy"><span>回転領域とスリップ界面</span></div><div><img src="../img/clark-y-mesh-near-wall.jpg" alt="Clark-Y翼型まわりの構造格子の拡大" loading="lazy"><span>翼の近傍</span></div></div><figcaption class="capt">Pointwiseで作成したメッシュ。左：翼とともに回転する円形領域と、それにつながる固定の外側メッシュ。右：壁面と後流に沿って集中させたセル。</figcaption></figure>
-        <figure class="big pic vid"><video data-rate="6" data-max="60" src="../img/clark-y-mesh-rotation.mp4" poster="../img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="翼をピッチアップさせる回転メッシュ"></video><figcaption class="capt"><b>回転メッシュの動き。</b>円形の内側領域は翼とともに回転し、外側メッシュは固定されたままです。両者はスライディング界面で接しているので、壁面まわりのセルが歪むことはありません。</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="6" data-max="60" src="../img/clark-y-mesh-rotation.mp4" poster="../img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="翼をピッチアップさせる回転メッシュ"></video><figcaption class="capt"><b>回転メッシュの動き</b>円形の内側領域は翼とともに回転し、外側メッシュは固定されたままです。両者はスライディング界面で接しているので、壁面まわりのセルが歪むことはありません。</figcaption></figure>
         <h2>自分の担当</h2>
         <ul>
           <li>スライディング界面のトポロジーは先輩のスケッチに従い、Clark-Yの座標から24ゾーンのメッシュをPointwiseで作成</li>
@@ -564,8 +568,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>α ≈ 21°：剥離が前縁まで達し、翼が失速</li>
           <li>α ≥ 26°：前縁から大きな渦が生じる深い失速（ディープストール）</li>
         </ul>
-        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の速度場"></video><figcaption class="capt"><b>速度場、0° → 60°の全区間。</b>動画の下のラベルに、各迎角での流れの領域を表示しています。</figcaption></figure>
-        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の圧力場"></video><figcaption class="capt"><b>圧力場、同じ計算。</b>渦核はリング状の斑点として現れ、迎角が大きくなるにつれて翼から巻き離れ、下流へ移動していきます。</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の速度場"></video><figcaption class="capt"><b>速度場、0° → 60°</b>動画の下のラベルに、各迎角での流れの領域を表示しています。</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の圧力場"></video><figcaption class="capt"><b>圧力場（同じ計算）</b>渦核はリング状の斑点として現れ、迎角が大きくなるにつれて翼から巻き離れ、下流へ移動していきます。</figcaption></figure>
         <p>翼はk ≈ 0.021でピッチアップしているため、静的な風洞試験よりも失速が遅れて現れることがあります。また、この計算ではこの条件の空気の1/200の粘性係数を使っているので、飛行条件の約3.9 × 10⁶ではなく、Re ≈ 7.8 × 10⁸に相当します。</p>
         <h2>うまくいかなかったこと → 変えたこと</h2>
         <ul>
@@ -679,7 +683,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>この方式は、報告されているEMP/HPEMシステムよりはるかに小さい出力で済みますが、市販のフライトコントローラでは実験室で0.1〜0.5 mの距離に10〜100 Wが必要でした。そのため100 m先のドローンには数百kW級の送信機が必要になります。現実的な最初の用途は近距離の防護です。</li>
           <li>ハードウェアの製作・試験は行っておらず、定量的な数値はすべて査読付きの原論文に基づいています。</li>
         </ul>
-        <figure class="big pic cert"><img src="../img/counter-drone-award-certificate.jpg" alt="2024年8月1日付、韓国陸軍第5歩兵師団長名義の賞状" loading="lazy"><figcaption><b>受け取った賞状。</b>師団予選で「移動式多機能アンチドローンシステムの開発」をテーマに受賞した、2024年8月1日付の第5歩兵師団長賞（努力賞）です。<span>師団長の氏名と公印は、セキュリティ上の理由で黒塗りにしています。</span></figcaption></figure>
+        <figure class="big pic cert"><img src="../img/counter-drone-award-certificate.jpg" alt="2024年8月1日付、韓国陸軍第5歩兵師団長名義の賞状" loading="lazy"><figcaption><b>賞状</b>師団予選で「移動式多機能アンチドローンシステムの開発」をテーマに受賞した、2024年8月1日付の第5歩兵師団長賞（努力賞）です。<span>師団長の氏名と公印は、セキュリティ上の理由で黒塗りにしています。</span></figcaption></figure>
         <h2>まとめと次のステップ</h2>
         <p>巧妙な攻撃手法だけではシステムの半分にすぎず、実際に配備できるかどうかは探知、識別、そして遠距離での出力で決まります。実システムに向けた次のステップは、機種ごとのフライトコントローラ基板のEMI脆弱性データベース、シールドルームでの出力と距離の測定、そして許可を得たうえでの屋外試験です。</p>
         <p class="ref">J. Jang, M. Cho, J. Kim, D. Kim, Y. Kim, "Paralyzing Drones via EMI Signal Injection on Sensory Communication Channels," NDSS 2023. <a href="https://doi.org/10.14722/ndss.2023.24616">doi:10.14722/ndss.2023.24616</a></p>
@@ -706,14 +710,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big cert hero"><img src="../img/lf-robot-finished.jpg" alt="完成したライントレーサー"><figcaption><b>完成したロボット。</b>前面プレートに電池ボックス、前脚にIRセンサ、後方に駆動輪。<span>上のハートは、面ファスナーを飾りとして形づくったものです。</span></figcaption></figure>
+        <figure class="big cert hero"><img src="../img/lf-robot-finished.jpg" alt="完成したライントレーサー"><figcaption><b>完成したロボット</b>前面プレートに電池ボックス、前脚にIRセンサ、後方に駆動輪。<span>上のハートは、面ファスナーを飾りとして形づくったものです。</span></figcaption></figure>
         <p>マイコンを使わず、IRセンサ2個、NANDゲート4個、MOSFETのモータスイッチで黒いラインをたどるロボットを作りました。1ビットのメモリ（S-Rラッチ）を加えたことで、ラインを見失うたびに止まっていたロボットがコースを完走できるようになり、さらに高速なギアボックスとPWMによる速度制限で、3周29秒・8人中3位を記録しました。</p>
         <div class="kn">
           <div><b class="num">29 s</b><span>3周、8人中3位</span></div>
           <div><b class="num">114.7 → 38.2</b><span>ギア比：トルク⅓で車輪速度は約3倍</span></div>
           <div><b class="num">4バージョン</b><span>回路の改良（LF1 → LF4）</span></div>
         </div>
-        <figure class="big pic vid"><video src="../img/lf-robot-3-laps.mp4" poster="../img/lf-robot-3-laps-poster.jpg" controls muted playsinline preload="metadata" aria-label="コースを3周するロボット"></video><figcaption class="capt"><b>3周29秒、ノーカット。</b>3 V電源で、黒いラインのコースを時計回りに3周する様子。</figcaption></figure>
+        <figure class="big pic vid"><video src="../img/lf-robot-3-laps.mp4" poster="../img/lf-robot-3-laps-poster.jpg" controls muted playsinline preload="metadata" aria-label="コースを3周するロボット"></video><figcaption class="capt"><b>3周29秒、ノーカット</b>3 V電源で、黒いラインのコースを時計回りに3周する様子。</figcaption></figure>
         <h2>背景</h2>
         <p>課題は、3 V電源で黒いラインのコースを3周完走し、そのうえでタイムを競うことでした。マイコンがないため、操舵の判断はすべて論理回路の配線そのものから決まり、回路を変えるたびにその変化がロボットの走りに直接表れます。</p>
         <h2>操舵のしくみ</h2>
@@ -736,7 +740,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-robot-logic-stage.jpg" alt="ロボットのシャーシ上のブレッドボード。論理IC、MOSFET 2個、LED 2個" loading="lazy"><span>論理回路部</span></div><div><img src="../img/lf-robot-underside.jpg" alt="ダブルギアボックス、モータ2個、IRセンサ2個が見えるロボットの裏面" loading="lazy"><span>裏面</span></div></div><figcaption class="capt">製作途中の様子。左：中央に74HC00、各モータ用のMOSFETドライバと状態表示LEDを載せたブレッドボード。右：裏面。後方にダブルギアボックスとモータ、前方にIRセンサ、その間にスライド式のスキッド。</figcaption></figure>
         <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-pwm-board-front.jpg" alt="555タイマーIC、青い半固定抵抗2個、スライドスイッチを実装したPWM基板" loading="lazy"><span>部品面</span></div><div><img src="../img/lf-pwm-board-back.jpg" alt="PWM基板のはんだ面" loading="lazy"><span>はんだ面</span></div></div><figcaption class="capt">KiCadで設計し、手作業ではんだ付けしたPWM基板。左：555タイマー、周波数とデューティ比を調整する半固定抵抗2個、切替スイッチ。右：はんだ面。はんだ付けはすべて自分で行いました。</figcaption></figure>
-        <figure class="big pic"><img src="../img/lf-pwm-bench-test.jpg" alt="ベンチテスト中、ブレッドボードに挿したPWM基板とオシロスコープのプローブ" loading="lazy"><figcaption class="capt"><b>搭載前のベンチテスト。</b>完成したPWM基板をブレッドボードに挿してオシロスコープのプローブをつなぎ、ロボットに載せる前に机上で確認しました。</figcaption></figure>
+        <figure class="big pic"><img src="../img/lf-pwm-bench-test.jpg" alt="ベンチテスト中、ブレッドボードに挿したPWM基板とオシロスコープのプローブ" loading="lazy"><figcaption class="capt"><b>搭載前のベンチテスト</b>完成したPWM基板をブレッドボードに挿してオシロスコープのプローブをつなぎ、ロボットに載せる前に机上で確認しました。</figcaption></figure>
         <h2>自分の担当</h2>
         <ul>
           <li>シャーシとギアボックスを組み立て、センサを取り付けて高さとしきい値を調整</li>
@@ -778,7 +782,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="../img/cad-steel-plate-drawing.jpg" alt="10 mmの貫通穴を24 × 24の格子状に配置した500 × 500 × 10 mmの鋼板のFusion 360図面（正面図、側面図、等角図）"><figcaption class="capt"><b>課題2、自分で作成した図面。</b>Ø10の貫通穴576個を18 mmピッチで配置した500 × 500 × 10 mmの鋼板。クリックすると寸法を確認できます。</figcaption></figure>
+        <figure class="big pic"><img src="../img/cad-steel-plate-drawing.jpg" alt="10 mmの貫通穴を24 × 24の格子状に配置した500 × 500 × 10 mmの鋼板のFusion 360図面（正面図、側面図、等角図）"><figcaption class="capt"><b>課題2：図面</b>Ø10の貫通穴576個を18 mmピッチで配置した500 × 500 × 10 mmの鋼板。クリックすると寸法を確認できます。</figcaption></figure>
         <p>課題は、正方形の鋼板の外形寸法（0.5 m × 0.5 m × 10 mm）を保ったまま、構造的な剛性を損なわずに軽く、放熱しやすくすることでした。そこで小さな貫通穴を規則的な格子状に配置し、すべての縁から43 mm内側で止めることで、穴あき部分のまわりに中実の枠が残るようにしました。</p>
         <div class="kn">
           <div><b class="num">−18%</b><span>質量：16.07 kg（穴なしでは19.6 kg）</span></div>
@@ -793,7 +797,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li><b>露出面積の増加：</b>穴ごとに内壁面が加わるため、材料を減らしているのに表面積は17%増えます。</li>
         </ul>
         <h2>課題1：ツールに慣れる</h2>
-        <figure class="big pic"><img src="../img/cad-snowman-fusion360.jpg" alt="回転体と押し出し形状で作った雪だるまモデルのFusion 360画面" loading="lazy"><figcaption class="capt"><b>初めてのFusion 360モデル。</b>授業のチュートリアル動画に沿って、回転体で胴体を作り、帽子・ボタン・腕などの細部を押し出しで作った雪だるま。</figcaption></figure>
+        <figure class="big pic"><img src="../img/cad-snowman-fusion360.jpg" alt="回転体と押し出し形状で作った雪だるまモデルのFusion 360画面" loading="lazy"><figcaption class="capt"><b>課題1：初めてのFusion 360モデル</b>授業のチュートリアル動画に沿って、回転体で胴体を作り、帽子・ボタン・腕などの細部を押し出しで作った雪だるま。</figcaption></figure>
       </div>
       <aside class="facts"><dl>
         <div><dt>期間</dt><dd>2026年10月 – 11月</dd></div>
@@ -834,9 +838,9 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ul>
         <p>課題では外部ライブラリの使用が認められていなかったため、運動学、ブレンドの係数、グラフはすべて自作のMATLAB関数です。</p>
         <h2>結果</h2>
-        <figure class="big pic"><img src="../img/scara-joint-space.jpg" alt="関節θ1、θ2、d3、θ4の6秒間の位置・速度・加速度のMATLABグラフ" loading="lazy"><figcaption class="capt"><b>関節空間。</b>θ₁、θ₂、d₃、θ₄の位置・速度・加速度。速度には平らな等速区間があり、加速度は各ブレンド区間で跳びなく滑らかに上下しています。</figcaption></figure>
-        <figure class="big pic"><img src="../img/scara-cartesian.jpg" alt="直交座標x、y、zの6秒間の位置・速度・加速度のMATLABグラフ" loading="lazy"><figcaption class="capt"><b>直交座標空間。</b>エンドエフェクタのx、y、z。zはB（t = 3 s）で最大40 mm。関節空間で計画しているため、xは80 mmにとどまらず、経由点の間で約90 mmまでずれます。</figcaption></figure>
-        <figure class="big pic"><img src="../img/scara-euler.jpg" alt="Z-Y-Xオイラー角α、β、γの6秒間のMATLABグラフ" loading="lazy"><figcaption class="capt"><b>Z-Y-Xオイラー角。</b>αは−90°から+90°へ変化します。βは0°のまま（グラフ上の値は10⁻¹⁵程度の丸め誤差）、γは180°のままです。</figcaption></figure>
+        <figure class="big pic"><img src="../img/scara-joint-space.jpg" alt="関節θ1、θ2、d3、θ4の6秒間の位置・速度・加速度のMATLABグラフ" loading="lazy"><figcaption class="capt"><b>関節空間</b>θ₁、θ₂、d₃、θ₄の位置・速度・加速度。速度には平らな等速区間があり、加速度は各ブレンド区間で跳びなく滑らかに上下しています。</figcaption></figure>
+        <figure class="big pic"><img src="../img/scara-cartesian.jpg" alt="直交座標x、y、zの6秒間の位置・速度・加速度のMATLABグラフ" loading="lazy"><figcaption class="capt"><b>直交座標空間</b>エンドエフェクタのx、y、z。zはB（t = 3 s）で最大40 mm。関節空間で計画しているため、xは80 mmにとどまらず、経由点の間で約90 mmまでずれます。</figcaption></figure>
+        <figure class="big pic"><img src="../img/scara-euler.jpg" alt="Z-Y-Xオイラー角α、β、γの6秒間のMATLABグラフ" loading="lazy"><figcaption class="capt"><b>Z-Y-Xオイラー角</b>αは−90°から+90°へ変化します。βは0°のまま（グラフ上の値は10⁻¹⁵程度の丸め誤差）、γは180°のままです。</figcaption></figure>
       </div>
       <aside class="facts"><dl>
         <div><dt>期間</dt><dd>2025年11月 – 2026年1月</dd></div>

@@ -77,6 +77,10 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 .s2 .top ul.ql{color:var(--mute);font-size:17px;padding:0}
 .s2 .top ul.ql li{margin-bottom:3px}
 </style>
+<style>
+/* caption titles on their own line */
+.cert figcaption>b:first-child,.big .capt>b:first-child{display:block;margin-bottom:4px}
+</style>
 </head>
 <body>
 
@@ -546,7 +550,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li><b>회전.</b> 5,000스텝 동안 타임스텝마다 α를 0.012°씩 증가시켰습니다 (약 161°/s).</li>
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="../img/clark-y-mesh-rotating-region.jpg" alt="익형 주위에 원형 회전 영역이 있는 정렬 격자" loading="lazy"><span>회전 영역과 슬립 인터페이스</span></div><div><img src="../img/clark-y-mesh-near-wall.jpg" alt="Clark-Y 익형 주위 정렬 격자 확대" loading="lazy"><span>익형 근처</span></div></div><figcaption class="capt">Pointwise로 직접 생성한 격자. 왼쪽: 익형과 함께 회전하는 원형 영역과 이를 둘러싼 고정 외부 격자. 오른쪽: 벽면과 후류를 따라 조밀하게 배치한 셀.</figcaption></figure>
-        <figure class="big pic vid"><video data-rate="6" data-max="60" src="../img/clark-y-mesh-rotation.mp4" poster="../img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="익형을 피치업시키는 회전 격자"></video><figcaption class="capt"><b>움직이는 회전 격자.</b> 원형 내부 영역은 익형과 함께 회전하고 외부 격자는 고정되어 있습니다. 두 영역이 슬라이딩 인터페이스에서 맞닿기 때문에 벽면 주위 셀이 변형되지 않습니다.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="6" data-max="60" src="../img/clark-y-mesh-rotation.mp4" poster="../img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="익형을 피치업시키는 회전 격자"></video><figcaption class="capt"><b>회전 격자의 움직임</b> 원형 내부 영역은 익형과 함께 회전하고 외부 격자는 고정되어 있습니다. 두 영역이 슬라이딩 인터페이스에서 맞닿기 때문에 벽면 주위 셀이 변형되지 않습니다.</figcaption></figure>
         <h2>담당 업무</h2>
         <ul>
           <li>선배의 스케치를 바탕으로 슬라이딩 인터페이스 토폴로지를 잡고, Clark-Y 좌표로부터 24-zone Pointwise 격자를 직접 구축</li>
@@ -564,8 +568,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>α ≈ 21°: 박리가 앞전까지 도달하며 실속</li>
           <li>α ≥ 26°: 앞전에서 큰 와류가 생기는 깊은 실속(deep stall)</li>
         </ul>
-        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 속도장"></video><figcaption class="capt"><b>속도장, 0° → 60° 전체 구간.</b> 영상 아래 라벨에 각도별 유동 영역이 표시됩니다.</figcaption></figure>
-        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 압력장"></video><figcaption class="capt"><b>압력장(같은 해석).</b> 와류 중심은 고리 모양의 저압 점으로 나타나며, 받음각이 커질수록 익형에서 떨어져 하류로 이동합니다.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 속도장"></video><figcaption class="capt"><b>속도장, 0° → 60°</b> 영상 아래 라벨에 각도별 유동 영역이 표시됩니다.</figcaption></figure>
+        <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 압력장"></video><figcaption class="capt"><b>압력장 (같은 해석)</b> 와류 중심은 고리 모양의 저압 점으로 나타나며, 받음각이 커질수록 익형에서 떨어져 하류로 이동합니다.</figcaption></figure>
         <p>익형이 k ≈ 0.021로 피치업하므로, 정적 풍동 시험보다 실속이 늦게 나타날 수 있습니다. 또한 이 해석은 해당 조건 공기 점성계수의 1/200을 사용해, 비행 조건 값(약 3.9 × 10⁶)이 아닌 Re ≈ 7.8 × 10⁸에 해당합니다.</p>
         <h2>문제와 개선</h2>
         <ul>
@@ -679,7 +683,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>이 방식은 기존에 보고된 EMP/HPEM 체계보다 훨씬 적은 출력으로 충분하지만, 실험실에서도 상용 비행 제어기를 0.1–0.5 m 거리에서 교란하는 데 10–100 W가 필요했습니다. 100 m 거리라면 수백 kW급 송신기가 필요하므로, 현실적인 첫 적용 분야는 근거리 방호입니다.</li>
           <li>하드웨어는 제작·시험하지 않았으며, 모든 정량 수치는 학회 심사를 거친 원 논문에 근거합니다.</li>
         </ul>
-        <figure class="big pic cert"><img src="../img/counter-drone-award-certificate.jpg" alt="2024년 8월 1일자 육군 제5보병사단장 명의의 상장" loading="lazy"><figcaption><b>제가 받은 상장.</b> 「승진 과학기술강군」 공모전 사단 예선대회에서 「이동형 다기능 안티드론 시스템 개발」을 주제로 받은, 2024년 8월 1일자 제5보병사단장 상장(노력상)입니다. <span>보안상의 이유로 사단장 성명과 관인은 가렸습니다.</span></figcaption></figure>
+        <figure class="big pic cert"><img src="../img/counter-drone-award-certificate.jpg" alt="2024년 8월 1일자 육군 제5보병사단장 명의의 상장" loading="lazy"><figcaption><b>상장</b> 「승진 과학기술강군」 공모전 사단 예선대회에서 「이동형 다기능 안티드론 시스템 개발」을 주제로 받은, 2024년 8월 1일자 제5보병사단장 상장(노력상)입니다. <span>보안상의 이유로 사단장 성명과 관인은 가렸습니다.</span></figcaption></figure>
         <h2>정리와 다음 단계</h2>
         <p>공격 기법이 아무리 기발해도 시스템의 절반일 뿐이며, 실전 배치 여부는 탐지, 식별, 원거리 출력이 결정합니다. 실제 시스템을 위한 다음 단계는 기종별 비행 제어 보드의 EMI 취약성 데이터베이스 구축, 차폐실에서의 출력–거리 측정, 허가를 받은 야외 시험입니다.</p>
         <p class="ref">J. Jang, M. Cho, J. Kim, D. Kim, Y. Kim, "Paralyzing Drones via EMI Signal Injection on Sensory Communication Channels," NDSS 2023. <a href="https://doi.org/10.14722/ndss.2023.24616">doi:10.14722/ndss.2023.24616</a></p>
@@ -706,14 +710,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big cert hero"><img src="../img/lf-robot-finished.jpg" alt="완성된 라인트레이서 로봇"><figcaption><b>완성된 로봇.</b> 앞판에 배터리 박스, 앞다리에 IR 센서, 뒤쪽에 구동 바퀴. <span>위의 하트는 벨크로 끈을 장식용으로 모양 낸 것입니다.</span></figcaption></figure>
+        <figure class="big cert hero"><img src="../img/lf-robot-finished.jpg" alt="완성된 라인트레이서 로봇"><figcaption><b>완성된 로봇</b> 앞판에 배터리 박스, 앞다리에 IR 센서, 뒤쪽에 구동 바퀴. <span>위의 하트는 벨크로 끈을 장식용으로 모양 낸 것입니다.</span></figcaption></figure>
         <p>마이크로컨트롤러 없이 IR 센서 2개, NAND 게이트 4개, MOSFET 모터 스위치로 검은 선을 따라가는 로봇을 만들었습니다. 1비트 메모리(S-R 래치)를 추가하자 선을 놓칠 때마다 멈추던 로봇이 코스를 완주하게 됐고, 더 빠른 기어박스와 PWM 속도 제한을 더해 3바퀴 29초, 8명 중 3위를 기록했습니다.</p>
         <div class="kn">
           <div><b class="num">29 s</b><span>3바퀴, 8명 중 3위</span></div>
           <div><b class="num">114.7 → 38.2</b><span>기어비: 토크는 ⅓, 바퀴 속도는 약 3배</span></div>
           <div><b class="num">4개 버전</b><span>회로 버전 (LF1 → LF4)</span></div>
         </div>
-        <figure class="big pic vid"><video src="../img/lf-robot-3-laps.mp4" poster="../img/lf-robot-3-laps-poster.jpg" controls muted playsinline preload="metadata" aria-label="트랙 3바퀴를 도는 로봇"></video><figcaption class="capt"><b>3바퀴 29초, 편집 없음.</b> 3 V 전원으로 검은 선 트랙을 시계 방향으로 3바퀴 도는 모습.</figcaption></figure>
+        <figure class="big pic vid"><video src="../img/lf-robot-3-laps.mp4" poster="../img/lf-robot-3-laps-poster.jpg" controls muted playsinline preload="metadata" aria-label="트랙 3바퀴를 도는 로봇"></video><figcaption class="capt"><b>3바퀴 29초, 무편집</b> 3 V 전원으로 검은 선 트랙을 시계 방향으로 3바퀴 도는 모습.</figcaption></figure>
         <h2>배경</h2>
         <p>목표는 3 V 전원으로 검은 선 트랙 3바퀴를 완주한 뒤 기록을 단축하는 것이었습니다. 마이크로컨트롤러가 없어 모든 조향 판단이 논리 회로 배선에서 그대로 결정되므로, 회로를 바꿀 때마다 그 효과가 주행에 바로 드러납니다.</p>
         <h2>조향 방식</h2>
@@ -736,7 +740,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-robot-logic-stage.jpg" alt="로봇 섀시 위의 브레드보드: 논리 칩, MOSFET 2개, LED 2개" loading="lazy"><span>논리 회로부</span></div><div><img src="../img/lf-robot-underside.jpg" alt="더블 기어박스, 모터 2개, IR 센서 2개가 보이는 로봇 아랫면" loading="lazy"><span>아랫면</span></div></div><figcaption class="capt">제작 중인 모습. 왼쪽: 가운데에 74HC00이 있고 모터마다 MOSFET 드라이버와 상태 LED가 달린 브레드보드. 오른쪽: 아랫면. 뒤쪽에 더블 기어박스와 모터, 앞쪽에 IR 센서, 그 사이에 슬라이딩 스키드.</figcaption></figure>
         <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-pwm-board-front.jpg" alt="555 타이머 IC, 파란색 트리머 저항 2개, 슬라이드 스위치를 단 PWM 보드" loading="lazy"><span>부품면</span></div><div><img src="../img/lf-pwm-board-back.jpg" alt="PWM 보드의 납땜면" loading="lazy"><span>납땜면</span></div></div><figcaption class="capt">KiCad로 설계하고 손으로 직접 납땜한 PWM 보드. 왼쪽: 555 타이머, 주파수와 듀티를 조절하는 트리머 2개, 선택 스위치. 오른쪽: 납땜면. 납땜은 전부 제가 했습니다.</figcaption></figure>
-        <figure class="big pic"><img src="../img/lf-pwm-bench-test.jpg" alt="벤치 테스트 중 브레드보드에 꽂은 PWM 보드와 오실로스코프 프로브" loading="lazy"><figcaption class="capt"><b>장착 전 벤치 테스트.</b> 완성한 PWM 보드를 브레드보드에 꽂고 오실로스코프 프로브를 연결해, 로봇에 올리기 전에 작업대에서 점검했습니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/lf-pwm-bench-test.jpg" alt="벤치 테스트 중 브레드보드에 꽂은 PWM 보드와 오실로스코프 프로브" loading="lazy"><figcaption class="capt"><b>장착 전 벤치 테스트</b> 완성한 PWM 보드를 브레드보드에 꽂고 오실로스코프 프로브를 연결해, 로봇에 올리기 전에 작업대에서 점검했습니다.</figcaption></figure>
         <h2>담당 업무</h2>
         <ul>
           <li>섀시와 기어박스를 조립하고 센서를 장착한 뒤, 높이와 임계값을 보정</li>
@@ -778,7 +782,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="../img/cad-steel-plate-drawing.jpg" alt="10 mm 관통 구멍을 24 × 24 격자로 배치한 500 × 500 × 10 mm 강판의 Fusion 360 도면 (정면도, 측면도, 등각 투상도)"><figcaption class="capt"><b>과제 2, 제가 그린 도면.</b> 18 mm 피치로 Ø10 관통 구멍 576개를 낸 500 × 500 × 10 mm 강판. 클릭하면 치수를 볼 수 있습니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/cad-steel-plate-drawing.jpg" alt="10 mm 관통 구멍을 24 × 24 격자로 배치한 500 × 500 × 10 mm 강판의 Fusion 360 도면 (정면도, 측면도, 등각 투상도)"><figcaption class="capt"><b>과제 2: 도면</b> 18 mm 피치로 Ø10 관통 구멍 576개를 낸 500 × 500 × 10 mm 강판. 클릭하면 치수를 볼 수 있습니다.</figcaption></figure>
         <p>과제는 정사각형 강판의 외형 치수(0.5 m × 0.5 m × 10 mm)를 유지하면서, 구조 강성을 희생하지 않고 더 가볍고 방열이 잘 되게 만드는 것이었습니다. 작은 관통 구멍을 규칙적인 격자로 배치하고, 모든 가장자리에서 43 mm 안쪽까지만 구멍을 내 바깥 테두리를 온전히 남겼습니다.</p>
         <div class="kn">
           <div><b class="num">−18%</b><span>질량: 16.07 kg (구멍 없는 판 19.6 kg)</span></div>
@@ -793,7 +797,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li><b>노출 면적 증가:</b> 구멍마다 안쪽 벽면이 생기기 때문에, 재료를 덜어 냈는데도 표면적은 17% 늘어납니다.</li>
         </ul>
         <h2>과제 1: 툴 익히기</h2>
-        <figure class="big pic"><img src="../img/cad-snowman-fusion360.jpg" alt="회전체와 돌출 형상으로 만든 눈사람 모델의 Fusion 360 화면" loading="lazy"><figcaption class="capt"><b>첫 Fusion 360 모델.</b> 수업 튜토리얼 영상을 따라 회전체로 몸통을 만들고, 모자·단추·팔 같은 디테일은 돌출로 만든 눈사람.</figcaption></figure>
+        <figure class="big pic"><img src="../img/cad-snowman-fusion360.jpg" alt="회전체와 돌출 형상으로 만든 눈사람 모델의 Fusion 360 화면" loading="lazy"><figcaption class="capt"><b>과제 1: 첫 Fusion 360 모델</b> 수업 튜토리얼 영상을 따라 회전체로 몸통을 만들고, 모자·단추·팔 같은 디테일은 돌출로 만든 눈사람.</figcaption></figure>
       </div>
       <aside class="facts"><dl>
         <div><dt>기간</dt><dd>2026.10 – 2026.11</dd></div>
@@ -834,9 +838,9 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ul>
         <p>과제에서 외부 라이브러리 사용이 허용되지 않아서, 기구학 계산, 블렌드 계수, 그래프는 모두 제가 직접 작성한 MATLAB 함수입니다.</p>
         <h2>결과</h2>
-        <figure class="big pic"><img src="../img/scara-joint-space.jpg" alt="관절 θ1, θ2, d3, θ4의 6초간 위치·속도·가속도 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>관절 공간.</b> θ₁, θ₂, d₃, θ₄의 위치, 속도, 가속도. 속도에는 평평한 등속 구간이 있고, 가속도는 각 블렌드 구간에서 튀는 곳 없이 매끄럽게 올라갔다 내려옵니다.</figcaption></figure>
-        <figure class="big pic"><img src="../img/scara-cartesian.jpg" alt="직교 좌표 x, y, z의 6초간 위치·속도·가속도 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>직교 좌표 공간.</b> 엔드 이펙터의 x, y, z. z는 B(t = 3 s)에서 최댓값 40 mm. 관절 공간에서 계획했기 때문에, x는 80 mm에 머물지 않고 경유점 사이에서 약 90 mm까지 벗어납니다.</figcaption></figure>
-        <figure class="big pic"><img src="../img/scara-euler.jpg" alt="Z-Y-X 오일러 각 α, β, γ의 6초간 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>Z-Y-X 오일러 각.</b> α는 −90°에서 +90°로 변합니다. β는 0°로 유지되고 (그래프의 값은 10⁻¹⁵ 수준의 반올림 오차), γ는 180°로 유지됩니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/scara-joint-space.jpg" alt="관절 θ1, θ2, d3, θ4의 6초간 위치·속도·가속도 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>관절 공간</b> θ₁, θ₂, d₃, θ₄의 위치, 속도, 가속도. 속도에는 평평한 등속 구간이 있고, 가속도는 각 블렌드 구간에서 튀는 곳 없이 매끄럽게 올라갔다 내려옵니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/scara-cartesian.jpg" alt="직교 좌표 x, y, z의 6초간 위치·속도·가속도 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>직교 좌표 공간</b> 엔드 이펙터의 x, y, z. z는 B(t = 3 s)에서 최댓값 40 mm. 관절 공간에서 계획했기 때문에, x는 80 mm에 머물지 않고 경유점 사이에서 약 90 mm까지 벗어납니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/scara-euler.jpg" alt="Z-Y-X 오일러 각 α, β, γ의 6초간 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>Z-Y-X 오일러 각</b> α는 −90°에서 +90°로 변합니다. β는 0°로 유지되고 (그래프의 값은 10⁻¹⁵ 수준의 반올림 오차), γ는 180°로 유지됩니다.</figcaption></figure>
       </div>
       <aside class="facts"><dl>
         <div><dt>기간</dt><dd>2025.11 – 2026.01</dd></div>
