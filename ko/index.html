@@ -240,7 +240,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="work">
-  <div class="shead"><h2>주요 프로젝트</h2><ul class="ql"><li><b>프로젝트 4건:</b> 연구실 CFD 연구 2건, 공모전 제안서 1건, 하드웨어 제작 1건</li><li><b>각 페이지 구성:</b> 결과 → 방법 → 담당 업무 → 개선 사항</li></ul></div>
+  <div class="shead"><h2>주요 프로젝트</h2><ul class="ql"><li><b>프로젝트 5건:</b> 연구실 CFD 연구 2건, 공모전 제안서 1건, 하드웨어 제작 2건 (1건 진행 중)</li><li><b>각 페이지 구성:</b> 결과 → 방법 → 담당 업무 → 개선 사항</li></ul></div>
 
   <article class="sheet">
     <a class="sfig" href="#clark-y"><img class="ph" src="../img/clark-y-deep-stall.jpg" alt="깊은 실속 상태의 Clark-Y 익형 주위 속도장과 하류로 방출되는 와류" loading="lazy"><span class="cap">그림 1 · 깊은 실속 상태의 Clark-Y 속도장, ParaView</span></a>
@@ -301,6 +301,21 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       </div>
       <p class="tags"><span>기술</span> 디지털 논리, MOSFET 구동, PWM, PCB 설계, 메카트로닉스 튜닝</p>
       <a class="open" href="#lf-robot">자세히 보기 →</a>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <a class="sfig" href="#pill-dispenser"><img class="ph fit" src="../img/pill-cad-parts.jpg" alt="Fusion 360으로 설계한 약 디스펜서의 출력 부품 5개" loading="lazy"><span class="cap">그림 5 · 출력 부품 5개, Fusion 360</span></a>
+    <div>
+      <div class="kind">수업 프로젝트 · 메카트로닉스 실험 심화 · 2026.11 – 진행 중</div>
+      <h3><a class="tl" href="#pill-dispenser">장전 확인 기능을 갖춘 스마트 약 디스펜서</a></h3>
+      <p>처음부터 직접 설계한 Arduino 디스펜서입니다. stepper로 도는 15칸 회전판이 정해진 시간에 약을 내보내고, LED와 포토레지스터가 다음 칸에 약이 있는지 확인합니다. 시뮬레이션에서 처음 센서 배치가 실패할 것으로 나와, 출력 전에 재설계했습니다.</p>
+      <div class="spec">
+        <div><b>0 / 1,000</b><span>시뮬레이션 주 중 빈 칸 배출</span></div>
+        <div><b>7장</b><span>A3 도면, Fusion 360</span></div>
+      </div>
+      <p class="tags"><span>기술</span> Arduino C++, 광학 센싱, Fusion 360, 기계 도면, 3D 프린팅</p>
+      <a class="open" href="#pill-dispenser">자세히 보기 →</a>
     </div>
   </article>
   <p class="more">그 밖의 수업 과제: <a href="#scara">MATLAB SCARA 로봇 궤적 계획</a> · <a href="#fusion360">Fusion 360 경량 강판 설계</a></p>
@@ -437,10 +452,13 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <tr><td>기술 문서 작성</td><td>실현 가능성·한계 평가를 포함한 제안서 공동 집필</td><td><a href="#counter-drone">대드론 제안</a></td></tr>
       <tr class="grp"><td colspan="3">CAD</td></tr>
       <tr><td>Fusion 360</td><td>회전·돌출 피처로 부품 모델링, Ø10 구멍 576개를 배치한 경량 강판 도면 작성 (질량 −18%)</td><td><a href="#fusion360">강판 도면</a></td></tr>
+      <tr><td>Fusion 360, 도면</td><td>약 디스펜서의 출력 부품 5개를 설계하고, 단면과 부품표가 들어간 A3 도면 7장 작성</td><td><a href="#pill-dispenser">약 디스펜서</a></td></tr>
       <tr class="grp"><td colspan="3">전자회로·제작</td></tr>
       <tr><td>디지털 논리</td><td>NAND 인버터와 S-R 래치(조향 방향을 기억하는 1비트 메모리) 구성</td><td><a href="#lf-robot">라인트레이서</a></td></tr>
       <tr><td>KiCad, 납땜</td><td>555 타이머 PWM 보드 설계·납땜</td><td><a href="#lf-robot">라인트레이서</a></td></tr>
       <tr><td>MOSFET 모터 구동</td><td>플라이백 다이오드를 포함한 로우사이드 스위칭 회로 구성</td><td><a href="#lf-robot">라인트레이서</a></td></tr>
+      <tr><td>Arduino C++</td><td>stepper, LCD, LED, 포토레지스터를 제어하는 논블로킹 state machine 펌웨어 작성, 보정값은 EEPROM에 저장</td><td><a href="#pill-dispenser">약 디스펜서</a></td></tr>
+      <tr><td>3D 프린팅 (FDM)</td><td>175 mm 베드 안에서 서포트 없이 출력되는 부품을 설계하고 Bambu Lab A1 mini로 출력</td><td><a href="#pill-dispenser">약 디스펜서</a></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -776,10 +794,74 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <div><dt>기술</dt><dd>디지털 논리, MOSFET 구동, PWM, PCB 설계, 메카트로닉스 튜닝</dd></div>
       </dl></aside>
     </div>
-    <div class="nextp"><a href="#counter-drone">← 대드론 개념</a><a href="#work">전체 프로젝트 →</a></div>
+    <div class="nextp"><a href="#counter-drone">← 대드론 개념</a><a href="#pill-dispenser">다음: 스마트 약 디스펜서 →</a></div>
   </div>
 </article>
 
+
+<article class="pv" data-view="pill-dispenser" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#work">← 전체 프로젝트</a>
+    <h1>2단계 장전 확인 기능을 갖춘 스마트 약 디스펜서</h1>
+    <p class="tl">정해진 시간마다 약을 한 번 분량씩 내보내고, 칸마다 약이 들어 있는지 확인하며, 복용할 때까지 알림을 계속하는 Arduino 디스펜서입니다. 설계와 도면은 끝났고, 지금 제작 중입니다.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big pic"><img src="../img/pill-cad-parts.jpg" alt="Fusion 360으로 설계한 출력 부품 5개: 배출판, 15칸 회전판, 서랍 트레이, 센서 암, 먼지 덮개"><figcaption class="capt"><b>출력 부품 5개, Fusion 360</b> 23° 배출구와 stepper 마운트가 있는 L1 배출판, 15칸에 가운데를 막은 L2 회전판, L3 서랍 트레이, L4 센서 암 (LED + 포토레지스터), L5 먼지 덮개. 모든 부품이 175 mm 베드에 들어가고 서포트 없이 출력됩니다.</figcaption></figure>
+        <p>정해진 시간마다 약 한 번 분량을 서랍 트레이로 떨어뜨리고, 트레이를 꺼낼 때까지 알림을 계속하는 15칸 회전식 약 디스펜서를 설계했습니다. 교수님이 약이 빠진 칸을 직접 감지하라고 요구하셔서, 다음 칸 위에 광학식 장전 확인 기능을 추가했습니다. 시뮬레이션 결과 처음 센서 배치로는 빈 칸과 약이 든 칸을 구분할 수 없었기 때문에, 부품을 하나도 출력하기 전에 설계를 바꿨습니다.</p>
+        <div class="kn">
+          <div><b class="num">1.77 vs 1.17</b><span>반사광 비율, 약 있음 vs. 빈 칸 (기준 1.50), 시뮬레이션</span></div>
+          <div><b class="num">1,000주 중 0회</b><span>빈 칸 배출, 실제 펌웨어로 돌린 무작위 시뮬레이션</span></div>
+          <div><b class="num">71 / 72</b><span>치수·조립·전기·출력 검사 통과 (1개 조건부)</span></div>
+          <div><b class="num">15칸</b><span>START + 하루 2회 × 7일, 1회당 24°</span></div>
+        </div>
+        <h2>배경</h2>
+        <p>C, PWM, 모터 드라이버, 센서, 인터럽트, PID를 배운 수업의 자유 주제 최종 과제이고, 주제는 직접 정했습니다. 하루에 여러 번 약을 먹는 사람은 이번 약을 먹었는지 헷갈리기 쉽고, 바쁜 학생은 영양제를 잊어버립니다. 제약 조건은 수업 키트의 전자 부품만 사용, USB 5 V 전원 (≤ 500 mA), 출력 부품 ≤ 175 mm, 하루 2회 × 7일이었습니다. 여기에 교수님 피드백으로 요구 사항이 하나 더 생겼습니다. 약을 직접 감지하고, 두 번 확인하고, 무엇을 넣어야 하는지 사용자에게 알려 줄 것 ("Please load MON PM pill").</p>
+        <h2>방법</h2>
+        <ol>
+          <li><b>기구부.</b> 15칸 회전판이 stepper로 1회당 24°씩 돕니다. 배출구는 23° 부채꼴이라 가장자리가 칸 벽 아래에 숨습니다. 그래서 배출하는 칸은 완전히 열리고 옆 칸은 닫힌 상태를 유지합니다. 약은 30 mm 스커트를 지나 서랍 트레이로 바로 떨어지고, 걸릴 만한 경사로가 없습니다.</li>
+          <li><b>장전 확인.</b> 암에 달린 흰색 LED와 포토레지스터가 검은 회전판의 다음 칸을 위에서 내려다봅니다. LED를 켰을 때 값에서 껐을 때 값을 빼서 실내 조명의 영향을 없앱니다. 보정 단계에서 펌웨어가 이분법(bisection)으로 포토레지스터의 비선형 지수를 찾아 EEPROM에 저장하고, 판정은 매번 3회 측정의 중앙값(median)으로 합니다.</li>
+          <li><b>복용 확인.</b> 두 번째 LED가 바닥의 포토레지스터를 비춥니다. 트레이가 이 빛을 가리고 있어서, 트레이를 꺼내면 "복용함"으로 기록됩니다. 어두운 방에서도 동작합니다.</li>
+          <li><b>펌웨어.</b> millis() 기반의 상태 8개짜리 state machine으로, 블로킹 대기가 없습니다. 칸 위치를 절대 스텝 수로 지정해서 반올림 오차가 쌓이지 않고, 회전판이 한 방향으로만 돌아서 기어 백래시 때문에 칸이 밀리지 않습니다.</li>
+          <li><b>만들기 전 검증.</b> AI의 도움을 받은 시뮬레이션으로 설계를 검증했습니다. 검사 항목 72개짜리 치수 모델, 센서 배치 7가지의 광학 모델, 그리고 실제 Arduino 코드를 가상의 모터·LCD·센서·사용자와 함께 돌리는 시뮬레이션입니다. 그 다음 최종 치수로 A3 도면 7장을 그렸습니다.</li>
+        </ol>
+        <figure class="big pic"><img src="../img/pill-drawing-assembly.jpg" alt="도면 1/7: 평면도, 정면도, 단면 A-A, 부품표가 있는 조립도" loading="lazy"><figcaption class="capt"><b>도면 1/7: 조립도</b> 평면도, 정면도, 단면 A–A, 부품표. 제3각법. 클릭하면 치수를 확대해서 볼 수 있습니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/pill-drawing-l1.jpg" alt="도면 2/7: L1 배출판과 스커트, 형상 표" loading="lazy"><figcaption class="capt"><b>도면 2/7: L1 배출판 + 스커트</b> 23° 배출구, 볼트 구멍, 단면으로 본 30 mm 스커트와 형상 표. <a href="../docs/pill-dispenser-drawings-revC.pdf" target="_blank" rel="noopener">전체 도면 Rev C (PDF, 7장)</a></figcaption></figure>
+        <h2>담당 업무</h2>
+        <ul>
+          <li>컨셉과 요구 사항을 정하고, 교수님 피드백을 받아 장전 확인 기능을 추가</li>
+          <li>Fusion 360으로 기구부와 출력 부품 5개를 모두 설계하고 도면 작성</li>
+          <li>Arduino 펌웨어 작성: state machine, 센싱, 보정, 알림</li>
+          <li>AI의 도움을 받은 시뮬레이션으로 치수, 센서 배치, 펌웨어를 검증하고 결과를 보고 재설계</li>
+          <li>부품 출력, 조립, 배선 (진행 중)</li>
+        </ul>
+        <h2>문제와 개선</h2>
+        <ul>
+          <li><b>아래에서 그림자를 보는 방식이 실패.</b> 빈 칸과 약이 든 칸의 값이 겹침 (여유 −0.48, 덮개를 달아도 −0.04) → 위에서 반사광을 보는 방식으로 변경. 흰 회전판은 칸 벽이 빛을 반사해서 여전히 실패했기 때문에, 회전판과 배출판을 검은색으로 함.</li>
+          <li><b>약이 칸 안 어디에나 놓일 수 있음.</b> 여유가 0.04까지 줄어듦 → 회전판 가운데(Ø64)를 막아서 약이 센서 아래 한 띠 안에 머물게 함. 가장 약한 판정값이 1.48에서 1.77로 올라감.</li>
+          <li><b>시뮬레이션에서 잡은 펌웨어 버그.</b> 0.5초 디바운스 타이머가 가끔 바로 통과했고, 무작위 500주 중 65주에서 빈 칸을 약이 든 칸으로 잘못 판정함 → 타이머 로직을 고치고 중앙값 필터와 지수 보정을 추가. 빈 칸 배출 0회.</li>
+          <li><b>부품 간섭.</b> 고정 너트가 박스 벽에 닿고, 배선 구멍이 센서 암 아래에 있었음 → 박스를 240 × 190 mm로 키우고 구멍을 6° 옮김.</li>
+        </ul>
+        <h2>제작 현황</h2>
+        <figure class="big pic"><img src="../img/pill-build-l1-printed.jpg" alt="출력한 L1 배출판과, 원형 회전판을 출력 중인 Bambu Lab A1 mini 프린터" loading="lazy"><figcaption class="capt"><b>처음 출력한 부품, 2026년 12월</b> 앞쪽은 출력이 끝난 L1 배출판으로, 배출구와 스커트가 보입니다. 뒤쪽 연구실 Bambu Lab A1 mini에서는 L2 회전판을 출력하고 있습니다.</figcaption></figure>
+        <p>시뮬레이션으로 확인하지 못한 것은 실제 LED·포토레지스터 값, 약 걸림, 출력 공차, 모터 탈조입니다. 예정된 벤치 테스트는 장전 판정 140회 (14칸 × 빈 칸/약 × 5회, 조명 켜고 끄고), 배출 50회, 트레이 30회입니다. 측정 결과가 나오면 이 페이지를 업데이트하겠습니다.</p>
+        <h2>핵심 정리</h2>
+        <p>출력 전에 센서를 시뮬레이션한 덕분에, 벤치에서 실패했을 컨셉을 미리 걸러냈습니다. 그 결과 센싱 방식, 회전판의 막힌 가운데, 보정 방식 세 곳에서 설계가 바뀌었습니다.</p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>기간</dt><dd>2026.11 – 2027.01</dd></div>
+        <div><dt>유형</dt><dd>수업 프로젝트, 메카트로닉스 실험 심화, 와세다</dd></div>
+        <div><dt>팀</dt><dd>개인</dd></div>
+        <div><dt>담당</dt><dd>컨셉부터 CAD, 펌웨어, 출력, 조립까지 전부</dd></div>
+        <div><dt>진행 상황</dt><dd>설계, 펌웨어, 도면 완료. 제작과 벤치 테스트 진행 중</dd></div>
+        <div><dt>도구</dt><dd>Arduino UNO R3 (C++), 28BYJ-48 stepper + ULN2003, LCD1602, 포토레지스터, Fusion 360, FDM 3D 프린팅</dd></div>
+        <div><dt>기술</dt><dd>메카트로닉스 시스템 설계, 임베디드 C++, 광학 센싱과 보정, CAD와 기계 도면, 3D 프린팅용 설계</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#lf-robot">← 라인트레이서</a><a href="#work">전체 프로젝트 →</a></div>
+  </div>
+</article>
 
 <article class="pv" data-view="fusion360" hidden>
   <div class="pband"><div class="w">
@@ -878,7 +960,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div class="top"><img src="../img/portrait.jpg" alt="" width="120" height="120"><div><h1>한눈에 보는 프로필</h1><ul class="ql"><li><b>현재:</b> 와세다대학교 기계공학과 3학년 (부전공: 응용역학 및 항공우주공학)</li><li><b>졸업 예정:</b> 2028년 9월</li><li><b>희망 분야:</b> 기계·항공우주 R&amp;D 인턴십</li><li><b>관심 분야:</b> 하드웨어(설계·제작·시험)와 시뮬레이션(CFD·CAE)</li></ul></div></div>
     <div class="grid">
       <div><h2>강점</h2><ul><li><b>연구용 CFD 전 과정 수행:</b> 타키자와 켄지 교수 연구실(<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>)에서 Pointwise 격자 생성, IGA 전처리, 클러스터 계산, ParaView 후처리까지</li><li><b>결과 검증까지 직접:</b> 제 해석에서 벽면 근처 격자 해상도 부족, CFL 위반, 점성계수 200배 불일치를 발견</li><li><b>CFD 외 하드웨어 경험:</b> 직접 배선·납땜한 논리 게이트 로봇, MATLAB 궤적 계획, Fusion 360 도면</li><li><b>언어:</b> 한국어(모국어), 영어(원어민 수준, TOEFL 112), 일본어(업무상 기본적인 의사소통 가능). 독일어는 기초 단계로 학습 중</li></ul></div>
-      <div><h2>대표 성과</h2><ul><li><a href="#clark-y">Clark-Y 실속 해석</a>: 0°→60° 회전 격자 해석 1회, 약 21°에서 실속</li><li><a href="#orifice-venturi">오리피스 vs. 벤투리</a>: 연구실 첫 CFD 과제, LaTeX + Python으로 보고서 작성</li><li><a href="#counter-drone">대드론 제안서</a>: 사단장상(노력상), 23개 출품작 중 4위</li><li><a href="#lf-robot">논리 게이트 로봇</a>: 3바퀴 29초, 8명 중 3위</li><li><a href="#scara">SCARA 궤적 계획</a>: 가속도까지 연속인 MATLAB 관절 공간 궤적</li></ul></div>
+      <div><h2>대표 성과</h2><ul><li><a href="#clark-y">Clark-Y 실속 해석</a>: 0°→60° 회전 격자 해석 1회, 약 21°에서 실속</li><li><a href="#orifice-venturi">오리피스 vs. 벤투리</a>: 연구실 첫 CFD 과제, LaTeX + Python으로 보고서 작성</li><li><a href="#counter-drone">대드론 제안서</a>: 사단장상(노력상), 23개 출품작 중 4위</li><li><a href="#lf-robot">논리 게이트 로봇</a>: 3바퀴 29초, 8명 중 3위</li><li><a href="#scara">SCARA 궤적 계획</a>: 가속도까지 연속인 MATLAB 관절 공간 궤적</li><li><a href="#pill-dispenser">스마트 약 디스펜서</a>: 광학식 장전 확인 기능을 갖춘 Arduino 제작, 출력 전에 재설계 (진행 중)</li></ul></div>
       <div><h2>공학 밖에서</h2><ul><li>축구: 와세다 한인 축구부 AKAONI에서 LW / LAM, 메시 팬</li><li>밴드 동아리 부회장 겸 드러머</li><li>2025년부터 3개 국어로 수학·과학 과외</li></ul></div>
       <div><h2>기타</h2><ul><li>TU Delft 항공공학 수료증, 87%</li><li>IB 디플로마 40/45</li><li>소형 태양광 UAV 제작을 준비 중</li></ul></div>
     </div>

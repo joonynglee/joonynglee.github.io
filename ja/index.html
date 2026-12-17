@@ -242,7 +242,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="work">
-  <div class="shead"><h2>主なプロジェクト</h2><ul class="ql"><li><b>4件：</b>研究室のCFD研究2件、コンペの提案書1件、ハードウェア製作1件</li><li><b>各ページの構成：</b>結果 → 手法 → 自分の担当 → 改善した点</li></ul></div>
+  <div class="shead"><h2>主なプロジェクト</h2><ul class="ql"><li><b>5件：</b>研究室のCFD研究2件、コンペの提案書1件、ハードウェア製作2件（1件は進行中）</li><li><b>各ページの構成：</b>結果 → 手法 → 自分の担当 → 改善した点</li></ul></div>
 
   <article class="sheet">
     <a class="sfig" href="#clark-y"><img class="ph" src="../img/clark-y-deep-stall.jpg" alt="深い失速状態のClark-Y翼型まわりの速度場。下流へ渦が放出されている" loading="lazy"><span class="cap">図1 · 深い失速状態のClark-Yの速度場（ParaView）</span></a>
@@ -303,6 +303,21 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       </div>
       <p class="tags"><span>スキル</span> デジタル論理、MOSFET駆動、PWM、基板設計、メカトロニクスの調整</p>
       <a class="open" href="#lf-robot">詳しく見る →</a>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <a class="sfig" href="#pill-dispenser"><img class="ph fit" src="../img/pill-cad-parts.jpg" alt="Fusion 360で設計した薬ディスペンサーの5つの印刷部品" loading="lazy"><span class="cap">図5 · 5つの印刷部品（Fusion 360）</span></a>
+    <div>
+      <div class="kind">授業課題 · メカトロニクス実験（Advanced） · 2026年11月 – 進行中</div>
+      <h3><a class="tl" href="#pill-dispenser">装填確認機能付きスマート薬ディスペンサー</a></h3>
+      <p>ゼロから自分で設計したArduino製ディスペンサーです。ステッピングモータで回る15スロットの回転盤が決まった時刻に薬を出し、LEDとフォトレジスタが次のスロットに薬があるかを確認します。シミュレーションで最初のセンサー配置が失敗すると分かり、印刷前に再設計しました。</p>
+      <div class="spec">
+        <div><b>0 / 1,000</b><span>シミュレーション週のうち空スロット排出</span></div>
+        <div><b>7枚</b><span>A3図面、Fusion 360</span></div>
+      </div>
+      <p class="tags"><span>スキル</span> Arduino C++、光学センシング、Fusion 360、機械図面、3Dプリント</p>
+      <a class="open" href="#pill-dispenser">詳しく見る →</a>
     </div>
   </article>
   <p class="more">その他の授業課題：<a href="#scara">MATLABによるSCARAの動作計画</a> · <a href="#fusion360">Fusion 360で設計した軽量化鋼板</a></p>
@@ -439,10 +454,13 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <tr><td>技術文書の作成</td><td>実現可能性と限界の評価まで含めた提案書一式を共同執筆</td><td><a href="#counter-drone">対ドローン提案</a></td></tr>
       <tr class="grp"><td colspan="3">CAD</td></tr>
       <tr><td>Fusion 360</td><td>回転・押し出しフィーチャで部品をモデリング。576個の穴をパターン配置した軽量化鋼板の図面を作成（質量−18%）</td><td><a href="#fusion360">鋼板の図面</a></td></tr>
+      <tr><td>Fusion 360・図面</td><td>薬ディスペンサーの5つの印刷部品を設計し、断面図と部品表を含むA3図面7枚を作成</td><td><a href="#pill-dispenser">薬ディスペンサー</a></td></tr>
       <tr class="grp"><td colspan="3">電子回路・製作</td></tr>
       <tr><td>デジタル論理</td><td>NANDで組んだインバータと、操舵の向きを記憶する1ビットメモリとしてのS-Rラッチ</td><td><a href="#lf-robot">ライントレーサー</a></td></tr>
       <tr><td>KiCad・はんだ付け</td><td>555タイマーのPWM基板を設計・はんだ付け</td><td><a href="#lf-robot">ライントレーサー</a></td></tr>
       <tr><td>MOSFETによるモータ駆動</td><td>フライバックダイオード付きのローサイドスイッチング</td><td><a href="#lf-robot">ライントレーサー</a></td></tr>
+      <tr><td>Arduino C++</td><td>ステッピングモータ、LCD、LED、フォトレジスタを制御するノンブロッキングのステートマシンを作成。キャリブレーション値はEEPROMに保存</td><td><a href="#pill-dispenser">薬ディスペンサー</a></td></tr>
+      <tr><td>3Dプリント（FDM）</td><td>175 mmのベッドにサポートなしで印刷できる部品を設計し、Bambu Lab A1 miniで印刷</td><td><a href="#pill-dispenser">薬ディスペンサー</a></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -778,10 +796,74 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <div><dt>スキル</dt><dd>デジタル論理、MOSFET駆動、PWM、基板設計、メカトロニクスの調整</dd></div>
       </dl></aside>
     </div>
-    <div class="nextp"><a href="#counter-drone">← 対ドローン構想</a><a href="#work">プロジェクト一覧 →</a></div>
+    <div class="nextp"><a href="#counter-drone">← 対ドローン構想</a><a href="#pill-dispenser">次へ：スマート薬ディスペンサー →</a></div>
   </div>
 </article>
 
+
+<article class="pv" data-view="pill-dispenser" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#work">← プロジェクト一覧</a>
+    <h1>2段階の装填確認機能付きスマート薬ディスペンサー</h1>
+    <p class="tl">決まった時刻に1回分ずつ薬を出し、各スロットに薬が入っているかを確認し、服用されるまで通知を続けるArduino製ディスペンサーです。設計と図面は完了し、現在製作中です。</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big pic"><img src="../img/pill-cad-parts.jpg" alt="Fusion 360で設計した5つの印刷部品：排出プレート、15スロットの回転盤、引き出しトレイ、センサーアーム、防塵カバー"><figcaption class="capt"><b>5つの印刷部品、Fusion 360</b> 23°の排出口とステッピングモータ取付部を持つL1排出プレート、15スロットで中央を塞いだL2回転盤、L3引き出しトレイ、L4センサーアーム（LED＋フォトレジスタ）、L5防塵カバー。全部品が175 mmのベッドに収まり、サポートなしで印刷できます。</figcaption></figure>
+        <p>決まった時刻に1回分の薬を引き出しトレイへ落とし、トレイが引き出されるまで通知を続ける、15スロットの回転式薬ディスペンサーを設計しました。教員から薬の入れ忘れを直接検知するよう求められ、次のスロットの上に光学式の装填確認を追加しました。シミュレーションで最初のセンサー配置では空スロットと薬入りスロットを区別できないと分かったため、部品を1つも印刷する前に設計を変更しました。</p>
+        <div class="kn">
+          <div><b class="num">1.77 vs 1.17</b><span>反射光の比、薬あり vs 空スロット（しきい値1.50）、シミュレーション</span></div>
+          <div><b class="num">1,000週で0回</b><span>空スロットからの排出。実際のファームウェアで実行したランダムシミュレーション</span></div>
+          <div><b class="num">71 / 72</b><span>寸法・組立・電気・印刷のチェックに合格（1件は条件付き）</span></div>
+          <div><b class="num">15スロット</b><span>START＋1日2回×7日、1回24°</span></div>
+        </div>
+        <h2>背景</h2>
+        <p>C言語、PWM、モータドライバ、センサー、割り込み、PIDを学ぶ授業の自由課題で、テーマは自分で決めました。1日に何度も薬を飲む人は今回の分を飲んだか分からなくなりやすく、忙しい学生はサプリメントを忘れがちです。制約条件は、授業キットの電子部品のみ、USB 5 V電源（≤ 500 mA）、印刷部品 ≤ 175 mm、1日2回×7日分。さらに教員のフィードバックで、薬を直接検知し、二重に確認し、何を入れるべきかをユーザーに伝える（"Please load MON PM pill"）という要件が加わりました。</p>
+        <h2>手法</h2>
+        <ol>
+          <li><b>機構.</b> 15スロットの回転盤がステッピングモータで1回24°ずつ回ります。排出口は23°の扇形なので縁がスロットの壁の下に隠れ、排出するスロットだけが完全に開いて隣のスロットは閉じたままです。薬は30 mmのスカートを通って引き出しトレイへまっすぐ落ち、引っかかる斜面はありません。</li>
+          <li><b>装填確認.</b> アームに付けた白色LEDとフォトレジスタが、黒い回転盤の次のスロットを上から見ます。LED点灯時の値から消灯時の値を引いて室内光の影響を除きます。キャリブレーションではファームウェアが二分法でフォトレジスタの非線形指数を求めてEEPROMに保存し、毎回の判定は3回測定の中央値で行います。</li>
+          <li><b>服用確認.</b> 2つ目のLEDが床面のフォトレジスタを照らします。トレイがこの光を遮っているので、トレイを引き出すと「服用済み」と記録されます。暗い部屋でも動作します。</li>
+          <li><b>ファームウェア.</b> millis()ベースの8状態のステートマシンで、ブロッキング待ちはありません。スロット位置を絶対ステップ数で指定するので丸め誤差が累積せず、回転盤は一方向にしか回らないのでギアのバックラッシでスロットがずれません。</li>
+          <li><b>製作前の検証.</b> AIの支援を受けたシミュレーションで設計を検証しました。72項目をチェックする寸法モデル、7通りのセンサー配置の光学モデル、そして実際のArduinoコードを仮想のモータ・LCD・センサー・ユーザーと組み合わせて動かすシミュレーションです。その後、最終寸法からA3図面7枚を作成しました。</li>
+        </ol>
+        <figure class="big pic"><img src="../img/pill-drawing-assembly.jpg" alt="図面1/7：平面図、正面図、断面A-A、部品表を含む組立図" loading="lazy"><figcaption class="capt"><b>図面1/7：組立図</b> 平面図、正面図、断面A–A、部品表。第三角法。クリックすると寸法を拡大して見られます。</figcaption></figure>
+        <figure class="big pic"><img src="../img/pill-drawing-l1.jpg" alt="図面2/7：L1排出プレートとスカート、形状表" loading="lazy"><figcaption class="capt"><b>図面2/7：L1排出プレート＋スカート</b> 23°の排出口、ボルト穴、断面で示した30 mmのスカートと形状表。<a href="../docs/pill-dispenser-drawings-revC.pdf" target="_blank" rel="noopener">図面一式 Rev C（PDF、7枚）</a></figcaption></figure>
+        <h2>自分の担当</h2>
+        <ul>
+          <li>コンセプトと要求仕様を決め、教員のフィードバックを受けて装填確認機能を追加</li>
+          <li>Fusion 360で機構と5つの印刷部品をすべて設計し、図面を作成</li>
+          <li>Arduinoのファームウェアを作成：ステートマシン、センシング、キャリブレーション、通知</li>
+          <li>AIの支援を受けたシミュレーションで寸法・センサー配置・ファームウェアを検証し、結果をもとに再設計</li>
+          <li>部品の印刷、組立、配線（進行中）</li>
+        </ul>
+        <h2>うまくいかなかった点 → 改善</h2>
+        <ul>
+          <li><b>下から影を見る方式が失敗.</b> 空スロットと薬入りスロットの値が重なった（余裕 −0.48、カバー付きでも −0.04）→ 上から反射光を見る方式に変更。白い回転盤ではスロットの壁が光を反射して失敗したため、回転盤と排出プレートを黒にした。</li>
+          <li><b>薬がスロット内のどこにでも止まり得る.</b> 余裕が0.04まで減少 → 回転盤の中央（Ø64）を塞ぎ、薬がセンサー直下の帯に収まるようにした。最も弱い判定値が1.48から1.77に向上。</li>
+          <li><b>シミュレーションで見つけたファームウェアのバグ.</b> 0.5秒のデバウンスタイマーが時々すぐに通過し、ランダムな500週のうち65週で空スロットを薬入りと誤判定 → タイマーのロジックを修正し、中央値フィルタと指数キャリブレーションを追加。空スロットからの排出は0回に。</li>
+          <li><b>部品の干渉.</b> 固定ナットが箱の壁に当たり、配線穴がセンサーアームの下にあった → 箱を240 × 190 mmに拡大し、穴を6°移動。</li>
+        </ul>
+        <h2>製作の進捗</h2>
+        <figure class="big pic"><img src="../img/pill-build-l1-printed.jpg" alt="印刷したL1排出プレートと、円形の回転盤を印刷中のBambu Lab A1 miniプリンター" loading="lazy"><figcaption class="capt"><b>最初に印刷した部品、2026年12月</b> 手前は印刷が終わったL1排出プレートで、排出口とスカートが見えます。奥の研究室のBambu Lab A1 miniではL2回転盤を印刷中です。</figcaption></figure>
+        <p>シミュレーションで確認できていないのは、実際のLED・フォトレジスタの値、薬の詰まり、印刷公差、モータの脱調です。予定しているベンチテストは、装填判定140回（14スロット × 空/薬あり × 5回、照明のオン・オフ）、排出50回、トレイ30回です。測定結果が出たらこのページを更新します。</p>
+        <h2>まとめ</h2>
+        <p>印刷前にセンサーをシミュレーションしたことで、ベンチで失敗していたはずのコンセプトを事前に除外できました。その結果、センシング方式、回転盤の中央を塞ぐ形状、キャリブレーションの3点で設計が変わりました。</p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>時期</dt><dd>2026年11月 – 2027年1月</dd></div>
+        <div><dt>種別</dt><dd>授業課題、メカトロニクス実験（Advanced）、早稲田</dd></div>
+        <div><dt>体制</dt><dd>個人</dd></div>
+        <div><dt>担当</dt><dd>コンセプトからCAD、ファームウェア、印刷、組立まですべて</dd></div>
+        <div><dt>状況</dt><dd>設計・ファームウェア・図面は完了。製作とベンチテストは進行中</dd></div>
+        <div><dt>ツール</dt><dd>Arduino UNO R3（C++）、28BYJ-48ステッピングモータ＋ULN2003、LCD1602、フォトレジスタ、Fusion 360、FDM 3Dプリンター</dd></div>
+        <div><dt>スキル</dt><dd>メカトロニクスのシステム設計、組込みC++、光学センシングとキャリブレーション、CADと機械図面、3Dプリント向け設計</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#lf-robot">← ライントレーサー</a><a href="#work">プロジェクト一覧 →</a></div>
+  </div>
+</article>
 
 <article class="pv" data-view="fusion360" hidden>
   <div class="pband"><div class="w">
@@ -880,7 +962,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div class="top"><img src="../img/portrait.jpg" alt="" width="120" height="120"><div><h1>プロフィール概要</h1><ul class="ql"><li><b>現在：</b>早稲田大学 機械工学 3年（副専攻：応用力学・航空宇宙工学）</li><li><b>卒業予定：</b>2028年9月</li><li><b>希望：</b>機械・航空宇宙分野のR&amp;Dインターンシップ</li><li><b>関心：</b>ハードウェア（設計・製作・試験）とシミュレーション（CFD・CAE）</li></ul></div></div>
     <div class="grid">
       <div><h2>強み</h2><ul><li><b>研究CFDを一貫して：</b>滝沢研二教授の研究室（<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>）で、Pointwiseでのメッシュ作成、IGA前処理、クラスタでの計算、ParaViewでの後処理まで</li><li><b>回すだけでなく、結果を検証する：</b>自分の計算で、壁面近傍メッシュの解像度不足、CFL条件違反、粘性係数の200倍のずれを発見</li><li><b>CFD以外でも手を動かす：</b>自分で配線・はんだ付けした論理ゲートのロボット、MATLABの軌道計画、Fusion 360の図面</li><li><b>言語：</b>韓国語（ネイティブ）、英語（バイリンガル、TOEFL 112）、日本語（業務上の基本的なやり取りが可能）。ドイツ語は初級レベルで学習中</li></ul></div>
-      <div><h2>代表的な成果</h2><ul><li><a href="#clark-y">Clark-Yの失速過程</a>：0°→60°の回転メッシュ計算1回、約21°で失速</li><li><a href="#orifice-venturi">オリフィスとベンチュリ</a>：研究室で初めてのCFD、LaTeX＋Pythonでレポート</li><li><a href="#counter-drone">対ドローン提案</a>：師団長賞（努力賞）、23件中4位</li><li><a href="#lf-robot">論理ゲートのロボット</a>：3周29秒、8人中3位</li><li><a href="#scara">SCARAの軌道計画</a>：加速度まで連続な、MATLABでの関節空間軌道</li></ul></div>
+      <div><h2>代表的な成果</h2><ul><li><a href="#clark-y">Clark-Yの失速過程</a>：0°→60°の回転メッシュ計算1回、約21°で失速</li><li><a href="#orifice-venturi">オリフィスとベンチュリ</a>：研究室で初めてのCFD、LaTeX＋Pythonでレポート</li><li><a href="#counter-drone">対ドローン提案</a>：師団長賞（努力賞）、23件中4位</li><li><a href="#lf-robot">論理ゲートのロボット</a>：3周29秒、8人中3位</li><li><a href="#scara">SCARAの軌道計画</a>：加速度まで連続な、MATLABでの関節空間軌道</li><li><a href="#pill-dispenser">スマート薬ディスペンサー</a>：光学式の装填確認を備えたArduino製作、印刷前に再設計（進行中）</li></ul></div>
       <div><h2>エンジニアリング以外</h2><ul><li>サッカー：早稲田の韓国人サッカーサークルAKAONIでLW / LAM、大のメッシファン</li><li>バンドサークルの副代表・ドラム担当</li><li>2025年から3言語で数学・理科の家庭教師</li></ul></div>
       <div><h2>その他</h2><ul><li>TU Delftの航空工学修了証、87%</li><li>IBディプロマ 40/45</li><li>小型ソーラーUAVの製作に向けて準備中</li></ul></div>
     </div>

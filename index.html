@@ -236,7 +236,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="work">
-  <div class="shead"><h2>Selected work</h2><ul class="ql"><li><b>4 projects:</b> 2 lab CFD studies, 1 competition proposal, 1 hardware build</li><li><b>Each write-up:</b> result → method → my part → what I changed</li></ul></div>
+  <div class="shead"><h2>Selected work</h2><ul class="ql"><li><b>5 projects:</b> 2 lab CFD studies, 1 competition proposal, 2 hardware builds (1 in progress)</li><li><b>Each write-up:</b> result → method → my part → what I changed</li></ul></div>
 
   <article class="sheet">
     <a class="sfig" href="#clark-y"><img class="ph" src="img/clark-y-deep-stall.jpg" alt="Velocity field around the Clark-Y airfoil in deep stall, with vortices shed downstream" loading="lazy"><span class="cap">Fig. 1 · Clark-Y in deep stall, velocity, ParaView</span></a>
@@ -297,6 +297,21 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       </div>
       <p class="tags"><span>Skills</span> Digital logic, MOSFET drive, PWM, PCB design, mechatronic tuning</p>
       <a class="open" href="#lf-robot">Open project →</a>
+    </div>
+  </article>
+
+  <article class="sheet">
+    <a class="sfig" href="#pill-dispenser"><img class="ph fit" src="img/pill-cad-parts.jpg" alt="Fusion 360 model of the pill dispenser's five printed parts" loading="lazy"><span class="cap">Fig. 5 · The five printed parts, Fusion 360</span></a>
+    <div>
+      <div class="kind">Course project · Mechatronics Laboratory Advanced · Nov 2026 – ongoing</div>
+      <h3><a class="tl" href="#pill-dispenser">Smart pill dispenser with a load check</a></h3>
+      <p>An Arduino dispenser I designed from scratch: a 15-slot stepper disc drops each dose on schedule, and an LED and photoresistor check the next slot for a missing pill. I redesigned the sensor before printing after simulation showed the first layout would fail.</p>
+      <div class="spec">
+        <div><b>0 / 1,000</b><span>simulated weeks with an empty dispense</span></div>
+        <div><b>7 sheets</b><span>A3 drawing set, Fusion 360</span></div>
+      </div>
+      <p class="tags"><span>Skills</span> Arduino C++, optical sensing, Fusion 360, engineering drawings, 3D printing</p>
+      <a class="open" href="#pill-dispenser">Open project →</a>
     </div>
   </article>
   <p class="more">Also from coursework: <a href="#scara">SCARA motion planning in MATLAB</a> · <a href="#fusion360">lightened steel plate in Fusion 360</a></p>
@@ -433,10 +448,13 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <tr><td>Technical writing</td><td>Co-wrote a full proposal with a feasibility and limits assessment</td><td><a href="#counter-drone">Counter-drone</a></td></tr>
       <tr class="grp"><td colspan="3">CAD</td></tr>
       <tr><td>Fusion 360</td><td>Modelled parts with revolve and extrude features; drew a lightened steel plate with 576 patterned holes (−18% mass)</td><td><a href="#fusion360">Steel plate drawing</a></td></tr>
+      <tr><td>Fusion 360, drawings</td><td>Designed 5 printed parts for a pill dispenser and drew a 7-sheet A3 drawing set with sections and a parts list</td><td><a href="#pill-dispenser">Pill dispenser</a></td></tr>
       <tr class="grp"><td colspan="3">Electronics and build</td></tr>
       <tr><td>Digital logic</td><td>NAND inverters and an S-R latch as one bit of steering memory</td><td><a href="#lf-robot">LF robot</a></td></tr>
       <tr><td>KiCad, soldering</td><td>Designed and soldered a 555-timer PWM board</td><td><a href="#lf-robot">LF robot</a></td></tr>
       <tr><td>MOSFET motor drive</td><td>Low-side switching with flyback diodes</td><td><a href="#lf-robot">LF robot</a></td></tr>
+      <tr><td>Arduino C++</td><td>Wrote non-blocking state-machine firmware for a stepper, LCD, LEDs and photoresistors, with calibration stored in EEPROM</td><td><a href="#pill-dispenser">Pill dispenser</a></td></tr>
+      <tr><td>3D printing (FDM)</td><td>Designed support-free parts within a 175 mm bed and printed them on Bambu Lab A1 mini printers</td><td><a href="#pill-dispenser">Pill dispenser</a></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -772,10 +790,74 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <div><dt>Skills</dt><dd>Digital logic, MOSFET drive, PWM, PCB design, mechatronic tuning</dd></div>
       </dl></aside>
     </div>
-    <div class="nextp"><a href="#counter-drone">← Counter-drone concept</a><a href="#work">All projects →</a></div>
+    <div class="nextp"><a href="#counter-drone">← Counter-drone concept</a><a href="#pill-dispenser">Next: Smart pill dispenser →</a></div>
   </div>
 </article>
 
+
+<article class="pv" data-view="pill-dispenser" hidden>
+  <div class="pband"><div class="w">
+    <a class="back" href="#work">← All projects</a>
+    <h1>Smart Pill Dispenser with a Two-Stage Load Check</h1>
+    <p class="tl">An Arduino dispenser that drops each dose on schedule, checks every slot for a missing pill, and keeps alerting until the dose is taken. Design and drawings done; build in progress.</p>
+  </div></div>
+  <div class="w">
+    <div class="pg">
+      <div class="body">
+        <figure class="big pic"><img src="img/pill-cad-parts.jpg" alt="Fusion 360 model of the five printed parts: outlet plate, 15-slot disc, drawer tray, sensor arm and dust cover"><figcaption class="capt"><b>The five printed parts, Fusion 360</b> L1 outlet plate with a 23° outlet and stepper mount, L2 disc with 15 slots and a closed centre, L3 drawer tray, L4 sensor arm (LED + photoresistor) and L5 dust cover. All parts fit a 175 mm print bed and print without supports.</figcaption></figure>
+        <p>I designed a 15-slot rotary pill dispenser that drops one dose into a pull-out tray at each scheduled time and keeps alerting until the tray is pulled. When my professor asked for direct detection of a missing pill, I added an optical load check over the next slot. Simulation showed that my first sensor layout could not tell an empty slot from a full one, so I redesigned it before printing a single part.</p>
+        <div class="kn">
+          <div><b class="num">1.77 vs 1.17</b><span>reflected-light ratio, pill vs. empty slot (threshold 1.50), simulated</span></div>
+          <div><b class="num">0 of 1,000</b><span>simulated weeks with an empty-slot dispense, running my real firmware</span></div>
+          <div><b class="num">71 / 72</b><span>geometry, assembly, electrical and print checks passed (1 conditional)</span></div>
+          <div><b class="num">15 slots</b><span>START + 2 doses × 7 days, 24° per dose</span></div>
+        </div>
+        <h2>Why</h2>
+        <p>This is the open-ended final project of a course that covered C, PWM, motor drivers, sensors, interrupts and PID, and I chose the topic myself. People on several doses a day lose track of whether they took this one, and busy students forget supplements. Constraints: electronics from the course kit only, USB 5 V power (≤ 500 mA), printed parts ≤ 175 mm, 2 doses × 7 days. My professor's feedback added one more: detect the pill directly, double-check it, and tell the user what to load ("Please load MON PM pill").</p>
+        <h2>How</h2>
+        <ol>
+          <li><b>Mechanism.</b> A 15-slot disc turns 24° per dose on a stepper. The outlet is a 23° sector, so its edges hide under the slot walls: the dispensing slot opens fully while its neighbours stay closed. Pills fall straight through a 30 mm skirt into a drawer tray, with no ramp to jam on.</li>
+          <li><b>Load check.</b> A white LED and a photoresistor on an arm look down at the next slot on a black disc. Reading with the LED on minus LED off cancels room light. At calibration the firmware finds the photoresistor's nonlinear exponent by bisection and stores it in EEPROM; each judgement is the median of 3 readings.</li>
+          <li><b>Dose taken.</b> A second LED shines on a floor photoresistor. The tray blocks it, so pulling the tray out registers as "taken", even in a dark room.</li>
+          <li><b>Firmware.</b> An 8-state machine on millis() with no blocking waits. Slot positions are absolute step counts, so rounding error never accumulates, and the disc only turns forward, so gear backlash never shifts a slot.</li>
+          <li><b>Verification before building.</b> I checked the design with AI-assisted simulations: a dimension model with 72 checks, an optical model of 7 sensor layouts, and a simulation that runs my actual Arduino code against a simulated motor, LCD, sensors and user. Then I drew a 7-sheet A3 drawing set from the final dimensions.</li>
+        </ol>
+        <figure class="big pic"><img src="img/pill-drawing-assembly.jpg" alt="Drawing sheet 1 of 7: general assembly with top view, front view, section A-A and parts list" loading="lazy"><figcaption class="capt"><b>Sheet 1 of 7: general assembly</b> Top and front views, section A–A and the parts list, third-angle projection. Click to read the dimensions.</figcaption></figure>
+        <figure class="big pic"><img src="img/pill-drawing-l1.jpg" alt="Drawing sheet 2 of 7: L1 outlet plate and skirt with feature table" loading="lazy"><figcaption class="capt"><b>Sheet 2 of 7: L1 outlet plate + skirt</b> The 23° outlet sector, bolt holes and the 30 mm skirt in section, with a feature table. <a href="docs/pill-dispenser-drawings-revC.pdf" target="_blank" rel="noopener">Full drawing set, Rev C (PDF, 7 sheets)</a></figcaption></figure>
+        <h2>My contribution</h2>
+        <ul>
+          <li>Defined the concept and requirements, and added the load check after my professor's feedback</li>
+          <li>Designed the mechanism and all 5 printed parts in Fusion 360, and drew the drawing set</li>
+          <li>Wrote the Arduino firmware: state machine, sensing, calibration and alerts</li>
+          <li>Used AI-assisted simulations to test geometry, sensor layout and firmware, and redesigned from the results</li>
+          <li>Printing, assembling and wiring the build (in progress)</li>
+        </ul>
+        <h2>What didn't work → what changed</h2>
+        <ul>
+          <li><b>Shadow sensing from below failed.</b> Empty and full slots overlapped (margin −0.48, still −0.04 with a cover) → switched to reflected light from above. A white disc still failed because the slot walls reflect, so the disc and plate are black.</li>
+          <li><b>Pills could sit anywhere in a slot.</b> The margin shrank to 0.04 → closed the disc centre (Ø64) so pills stay in one band under the sensor: the weakest pill reading rose from 1.48 to 1.77.</li>
+          <li><b>Firmware bugs caught in simulation.</b> A 0.5 s debounce timer sometimes passed instantly, and 65 of 500 random weeks misread an empty slot as full → fixed the timer logic and added the exponent calibration with median filtering: 0 empty-slot dispenses.</li>
+          <li><b>Geometry clashes.</b> A mounting nut hit the box wall and a wiring hole sat under the sensor arm → enlarged the box to 240 × 190 mm and moved the hole 6°.</li>
+        </ul>
+        <h2>Build progress</h2>
+        <figure class="big pic"><img src="img/pill-build-l1-printed.jpg" alt="The printed L1 outlet plate next to a Bambu Lab A1 mini printer that is printing the round disc" loading="lazy"><figcaption class="capt"><b>First parts off the printer, Dec 2026</b> The printed L1 outlet plate (front), with the outlet and skirt visible, while the L2 disc prints behind it on the lab's Bambu Lab A1 mini.</figcaption></figure>
+        <p>Not covered by simulation: real LED and photoresistor values, pill jamming, print tolerances and motor slip. Planned bench tests: 140 load judgements (14 slots × empty/full × 5, lights on and off), 50 dispenses and 30 tray cycles. This page will be updated with the measured results.</p>
+        <h2>Takeaway</h2>
+        <p>Simulating the sensor before printing caught a concept that would have failed on the bench, and changed the design in three places: the sensing method, the disc's closed centre and the calibration.</p>
+      </div>
+      <aside class="facts"><dl>
+        <div><dt>Date</dt><dd>Nov 2026 – Jan 2027</dd></div>
+        <div><dt>Type</dt><dd>Course project, Mechatronics Laboratory Advanced, Waseda</dd></div>
+        <div><dt>Team</dt><dd>Individual</dd></div>
+        <div><dt>My role</dt><dd>Everything from concept to CAD, firmware, printing and assembly</dd></div>
+        <div><dt>Status</dt><dd>Design, firmware and drawings done; build and bench tests in progress</dd></div>
+        <div><dt>Tools</dt><dd>Arduino UNO R3 (C++), 28BYJ-48 stepper + ULN2003, LCD1602, photoresistors, Fusion 360, FDM 3D printing</dd></div>
+        <div><dt>Skills</dt><dd>Mechatronic system design, embedded C++, optical sensing and calibration, CAD and engineering drawings, design for 3D printing</dd></div>
+      </dl></aside>
+    </div>
+    <div class="nextp"><a href="#lf-robot">← Line-following robot</a><a href="#work">All projects →</a></div>
+  </div>
+</article>
 
 <article class="pv" data-view="fusion360" hidden>
   <div class="pband"><div class="w">
@@ -874,7 +956,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div class="top"><img src="img/portrait.jpg" alt="" width="120" height="120"><div><h1>Profile at a glance</h1><ul class="ql"><li><b>Now:</b> 3rd-year Mechanical Engineering, Waseda University (minor in Applied Mechanics and Aerospace Engineering)</li><li><b>Graduating:</b> Sep 2028</li><li><b>Looking for:</b> mechanical / aerospace R&amp;D internships</li><li><b>Interests:</b> hardware (design, build, test) and simulation (CFD, CAE)</li></ul></div></div>
     <div class="grid">
       <div><h2>Strengths</h2><ul><li><b>Research CFD, end to end:</b> mesh in Pointwise, IGA preprocessing, cluster runs and ParaView post-processing in Prof. Kenji Takizawa's lab (<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>)</li><li><b>Checking results, not just running them:</b> found an under-resolved near-wall mesh, a CFL violation and a 200× viscosity mismatch in my own runs</li><li><b>Hands-on beyond CFD:</b> a logic-gate robot I wired and soldered, a MATLAB trajectory planner, a Fusion 360 drawing</li><li><b>Languages:</b> Korean (native), English (bilingual, TOEFL 112), Japanese (limited working); learning German (beginner)</li></ul></div>
-      <div><h2>Best evidence</h2><ul><li><a href="#clark-y">Clark-Y through stall</a>: one 0°→60° rotating-mesh run; stall at ≈ 21°</li><li><a href="#orifice-venturi">Orifice vs. Venturi</a>: first lab CFD, report in LaTeX + Python</li><li><a href="#counter-drone">Counter-drone proposal</a>: Division Commander's Commendation, 4th of 23 entries</li><li><a href="#lf-robot">Logic-gate robot</a>: 29 s for 3 laps, 3rd of 8</li><li><a href="#scara">SCARA planner</a>: MATLAB joint-space trajectory with continuous acceleration</li></ul></div>
+      <div><h2>Best evidence</h2><ul><li><a href="#clark-y">Clark-Y through stall</a>: one 0°→60° rotating-mesh run; stall at ≈ 21°</li><li><a href="#orifice-venturi">Orifice vs. Venturi</a>: first lab CFD, report in LaTeX + Python</li><li><a href="#counter-drone">Counter-drone proposal</a>: Division Commander's Commendation, 4th of 23 entries</li><li><a href="#lf-robot">Logic-gate robot</a>: 29 s for 3 laps, 3rd of 8</li><li><a href="#scara">SCARA planner</a>: MATLAB joint-space trajectory with continuous acceleration</li><li><a href="#pill-dispenser">Smart pill dispenser</a>: Arduino build with an optical load check, redesigned before printing (in progress)</li></ul></div>
       <div><h2>Beyond engineering</h2><ul><li>Football: LW / LAM for AKAONI, Waseda's Korean football club; big Messi fan</li><li>Band club VP and drummer</li><li>Maths and science tutor in three languages since 2025</li></ul></div>
       <div><h2>Also</h2><ul><li>TU Delft Aeronautical Engineering certificate, 87%</li><li>IB Diploma 40/45</li><li>Building toward a small solar UAV</li></ul></div>
     </div>
