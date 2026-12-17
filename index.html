@@ -288,7 +288,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div>
       <div class="kind">Military competition · ROK Army 5th Corps · 2024</div>
       <h3><a class="tl" href="#counter-drone">Non-kinetic counter-drone concept</a></h3>
-      <p>With a fellow assistant drill instructor from my intake, I wrote a proposal to bring down small drones by injecting EMI into the bus between the IMU and the flight controller, built on NDSS 2023 research, and assessed how far it could work.</p>
+      <p>With a fellow assistant drill instructor from my intake, I wrote a proposal to bring down small drones by injecting EMI into the bus between the IMU and the flight controller. It builds on NDSS 2023 research and works out how far the idea can reach.</p>
       <div class="spec">
         <div><b>4th place</b><span>Effort Award, after the 1st–3rd prizes</span></div>
         <div><b>Commendation</b><span>Division Commander</span></div>
@@ -665,48 +665,37 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="pband"><div class="w">
     <a class="back" href="#work">← All projects</a>
     <h1>Non-Kinetic Counter-Drone Concept: EMI on the Sensor-to-Flight-Controller Link</h1>
-    <p class="tl">A counter-UAS proposal I wrote with a fellow assistant drill instructor during military service, which attacks a drone's internal sensor bus instead of its radio link.</p>
+    <p class="tl">A counter-UAS proposal I co-wrote during military service. It brings small drones down by disrupting their internal sensor bus instead of their radio link.</p>
   </div></div>
   <div class="w">
     <div class="pg">
       <div class="body">
         <div class="big"><span class="art" data-art="chain"></span><p class="capt">System concept: detect, confirm identity, neutralize through the sensor bus, then assess.</p></div>
-        <p>With a fellow assistant drill instructor from my intake, I researched and wrote a technical proposal for a mobile system that brings down small drones by injecting electromagnetic interference (EMI) into the wired link between the IMU and the flight controller. That collapses attitude control without jamming GNSS or shooting the drone down. We built the concept on peer-reviewed KAIST research (NDSS 2023) and added a detection and visual-identification chain around it. The proposal received a Division Commander's Commendation for 4th place (the Effort Award, next after the 1st–3rd prizes) among 23 entries. We were the only enlisted team (two assistant drill instructors) in a field of officers and NCOs.</p>
+        <p>With a fellow assistant drill instructor from my intake, I proposed a mobile system that injects electromagnetic interference (EMI) into the wired link between a drone's IMU and its flight controller. That breaks attitude control without jamming GNSS or shooting the drone down. The idea builds on peer-reviewed KAIST research (NDSS 2023). The proposal placed 4th of 23 entries and earned a Division Commander's Commendation, and we were the only enlisted team in a field of officers and NCOs.</p>
         <div class="kn">
           <div><b class="num">4th of 23</b><span>entries in the division round (Effort Award, after the 1st–3rd prizes)</span></div>
           <div><b class="num">~150–310 kW</b><span>estimated power at 100 m, the main limit we flagged</span></div>
         </div>
         <h2>Why</h2>
-        <p>Small drones fly low and slow and are hard for radar to tell apart from birds and other small objects. A drone flying a preloaded GPS route ignores link jamming, and hard-kill options (missiles, guns, lasers) miss often and risk debris near friendly or civilian sites. We wanted a soft-kill option that still works on autonomous drones and leaves no permanent damage if identification turns out to be wrong.</p>
+        <p>Small drones fly low and slow, so radar struggles to tell them from birds. A drone on a preloaded GPS route ignores link jamming, and missiles, guns and lasers miss often and drop debris near friendly or civilian sites. We wanted a soft kill that works on autonomous drones and does no permanent damage if the target was misidentified.</p>
         <h2>How</h2>
         <ol>
-          <li><b>Survey of fielded systems.</b> Reviewed counter-drone systems in service (air-defense vehicles, jammers, radar and laser rangefinder detection, hard-kill weapons, drone-on-drone interception) and where each falls short.</li>
-          <li><b>Scientific basis.</b> Every inertial sensor reports to the flight controller over one shared digital bus (I²C/SPI). Disturbing that bus corrupts gyro, accelerometer and magnetometer data at once, so sensor fusion has no clean sensor to fall back on and the PID loop fails within one cycle.</li>
-          <li><b>System concept.</b> Radar, EO/IR and a laser rangefinder detect; a PTZ camera confirms identity before engagement under the rules of engagement; a directional EMI emitter neutralizes; a drone-on-drone interceptor serves as fallback.</li>
-          <li><b>Feasibility and limits.</b> Separated measured, simulated and extrapolated figures, and traced how required power grows with standoff distance.</li>
+          <li>Every inertial sensor reports to the flight controller over one shared bus (I²C/SPI). Disturbing that bus corrupts gyro, accelerometer and magnetometer data at once, so sensor fusion has nothing clean to fall back on and the PID loop fails within one cycle.</li>
+          <li>Radar, EO/IR and a laser rangefinder detect the drone, and a PTZ camera confirms what it is before engagement. A directional EMI emitter brings it down, and an interceptor drone covers unknown boards and areas where emitting isn't allowed.</li>
+          <li>For feasibility, we kept measured, simulated and extrapolated figures apart and traced how the required power grows with distance.</li>
         </ol>
         <h2>My contribution</h2>
-        <p>We researched and wrote the proposal together, so each item below was shared work.</p>
+        <p>We researched and wrote the proposal together, so all of this was shared work.</p>
         <ul>
-          <li>Co-surveyed fielded counter-UAS systems and identified the gap: autonomous drones, low collateral risk</li>
-          <li>Co-adapted the NDSS 2023 findings into an operational system concept</li>
-          <li>Co-designed the Detect–Identify–Neutralize–Assess architecture and the fallback interceptor role</li>
-          <li>Co-wrote the full proposal, including the feasibility and limitations assessment</li>
-        </ul>
-        <h2>Design decisions</h2>
-        <ul>
-          <li><b>Sensor bus over radio link:</b> drones on a preloaded GPS route ignore link jamming, and GNSS spoofing would also corrupt the timing signals that nearby base stations and substations depend on.</li>
-          <li><b>Visual identification before engagement:</b> a PTZ camera confirms the target, and a mistaken engagement leaves no permanent damage.</li>
-          <li><b>Fallback interceptor:</b> covers unknown flight-control boards and areas where emission is not allowed.</li>
+          <li>Surveyed fielded counter-UAS systems and found the gap: autonomous drones and low collateral risk</li>
+          <li>Turned the NDSS 2023 findings into a system concept with detection, identification and a fallback</li>
+          <li>Co-wrote the full proposal, including the feasibility and limits assessment</li>
         </ul>
         <h2>Results</h2>
-        <ul>
-          <li>The method needs far less power than reported EMP/HPEM systems, but commercial flight controllers need 10–100 W at 0.1–0.5 m in the lab, so a drone at 100 m would take a transmitter in the hundreds of kW. The realistic first use is close-range protection.</li>
-          <li>No hardware was built or tested; every quantitative claim traces to the peer-reviewed source.</li>
-        </ul>
-        <figure class="big pic cert"><img src="img/counter-drone-award-certificate.jpg" alt="Award certificate from the Commanding General of the ROK Army 5th Infantry Division, dated 1 August 2024" loading="lazy"><figcaption><b>Award</b> An award from the Commanding General of the 5th Infantry Division, dated 1 August 2024, for the proposal "Development of a Mobile Multi-Function Anti-Drone System" in the division preliminary round. <span>The commander's name and official seal are redacted for security reasons.</span></figcaption></figure>
+        <p>The method needs far less power than reported EMP/HPEM systems, but in the lab, commercial flight controllers needed 10–100 W at 0.1–0.5 m. A drone at 100 m would take a transmitter in the hundreds of kW, so the realistic first use is close-range protection. We built no hardware, and every number traces back to the source paper.</p>
+        <figure class="big pic cert"><img src="img/counter-drone-award-certificate.jpg" alt="Award certificate from the Commanding General of the ROK Army 5th Infantry Division, dated 1 August 2024" loading="lazy"><figcaption><b>Award</b> From the Commanding General of the 5th Infantry Division, 1 August 2024, for "Development of a Mobile Multi-Function Anti-Drone System" in the division preliminary round. <span>The commander's name and seal are redacted for security reasons.</span></figcaption></figure>
         <h2>Takeaway and next</h2>
-        <p>A clever attack is only half a system; detection, identification and power at range decide whether it can be fielded. Next steps toward a real system: a per-model database of board susceptibility, power–distance measurements in a shielded chamber, then licensed outdoor tests.</p>
+        <p>The attack itself was the easy part. Whether it could ever be fielded depends on detection, identification and power at range. Next would be a per-board susceptibility database, power-versus-distance tests in a shielded chamber, and then licensed outdoor trials.</p>
         <p class="ref">J. Jang, M. Cho, J. Kim, D. Kim, Y. Kim, "Paralyzing Drones via EMI Signal Injection on Sensory Communication Channels," NDSS 2023. <a href="https://doi.org/10.14722/ndss.2023.24616">doi:10.14722/ndss.2023.24616</a></p>
       </div>
       <aside class="facts"><dl>
@@ -714,7 +703,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <div><dt>Type</dt><dd>Military competition, ROK Army 5th Corps 2024 Defense Science &amp; Technology Competition</dd></div>
         <div><dt>Team</dt><dd>2 (with a fellow assistant drill instructor from my intake)</dd></div>
         <div><dt>My role</dt><dd>Co-researched and co-wrote the full proposal</dd></div>
-        <div><dt>Status</dt><dd>Concept proposal, literature-based; no hardware built</dd></div>
+        <div><dt>Status</dt><dd>Concept proposal based on published research; no hardware built</dd></div>
         <div><dt>Skills</dt><dd>Systems engineering, counter-UAS concepts, flight control (PID, state estimation), technical writing</dd></div>
       </dl></aside>
     </div>
@@ -798,59 +787,56 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="pband"><div class="w">
     <a class="back" href="#work">← All projects</a>
     <h1>Smart Pill Dispenser with a Two-Stage Load Check</h1>
-    <p class="tl">An Arduino dispenser that drops each dose on schedule, checks that every slot actually holds a pill, and keeps alerting until the dose is taken. The design and drawings are done, and I'm building it now.</p>
+    <p class="tl">An Arduino dispenser that drops each dose on schedule, checks every slot for a missing pill, and keeps alerting until the dose is taken. Design and drawings done; build in progress.</p>
   </div></div>
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="img/pill-render.jpg" alt="Render of the finished pill dispenser: box with LCD, status LED, button and pull-out tray at the front, black outlet plate, disc cover and white sensor arm on top"><figcaption class="capt"><b>Expected finished look</b> A render built from the drawing dimensions, showing how the assembled dispenser should look. It is not a photo of the build: the real one will differ in surface finish and small details.</figcaption></figure>
-        <p>I designed a rotary dispenser with 15 slots. At each scheduled time it drops one dose into a pull-out tray, and it keeps alerting until someone pulls the tray out. My professor asked me to detect a missing pill directly, so I added an optical check that looks into the next slot before the disc turns. When I simulated my first sensor layout, it couldn't tell an empty slot from a full one, so I changed the design before printing any parts.</p>
+        <figure class="big pic"><img src="img/pill-render.jpg" alt="Render of the finished pill dispenser: box with LCD, status LED, button and pull-out tray at the front, black outlet plate, disc cover and white sensor arm on top"><figcaption class="capt"><b>Expected finished look</b> A render built from the drawing dimensions, not a photo of the build.</figcaption></figure>
+        <p>I designed a 15-slot rotary dispenser that drops each dose into a pull-out tray on schedule and keeps alerting until the tray is pulled. An LED and a photoresistor check the next slot for a missing pill. Simulation showed my first sensor layout couldn't tell an empty slot from a full one, so I redesigned it before printing any parts.</p>
         <div class="kn">
-          <div><b class="num">1.77 vs 1.17</b><span>reflected-light ratio with a pill vs. an empty slot (threshold 1.50), in simulation</span></div>
-          <div><b class="num">0 of 1,000</b><span>simulated weeks with an empty-slot dispense, running my actual firmware</span></div>
-          <div><b class="num">71 / 72</b><span>design checks passed (geometry, assembly, electrical, print); 1 conditional</span></div>
-          <div><b class="num">15 slots</b><span>START plus 2 doses a day for 7 days, 24° apart</span></div>
+          <div><b class="num">1.77 vs 1.17</b><span>reflected-light ratio, pill vs. empty slot (threshold 1.50), simulated</span></div>
+          <div><b class="num">0 of 1,000</b><span>simulated weeks with an empty-slot dispense, on my actual firmware</span></div>
+          <div><b class="num">71 / 72</b><span>design checks passed (1 conditional)</span></div>
         </div>
         <h2>Why</h2>
-        <p>This is the final project for a course on C, PWM, motor drivers, sensors, interrupts and PID. The topic was open, and I picked this one. People who take several doses a day lose track of whether they've taken the current one, and busy students forget their supplements. I had to use only the electronics in the course kit, run off USB 5 V (500 mA max), keep every printed part under 175 mm, and hold 2 doses a day for 7 days. After reviewing my plan, my professor added a requirement: detect the pill itself, check it twice, and tell the user what to load, for example "Please load MON PM pill".</p>
+        <p>This is the final project for a course on C, PWM, motor drivers, sensors, interrupts and PID, and I picked the topic. People on several doses a day lose track of whether they've taken this one. Constraints: course-kit electronics only, USB 5 V power, printed parts under 175 mm, 2 doses a day for 7 days. My professor added one more: detect the pill itself and tell the user what to load.</p>
         <h2>How</h2>
-        <figure class="big pic"><img src="img/pill-cad-parts.jpg" alt="Fusion 360 model of the five printed parts: outlet plate, 15-slot disc, drawer tray, sensor arm and dust cover" loading="lazy"><figcaption class="capt"><b>The five printed parts in Fusion 360</b> L1 is the outlet plate, with a 23° outlet and the stepper mount. L2 is the 15-slot disc with a closed centre, L3 the drawer tray, L4 the sensor arm that holds an LED and a photoresistor, and L5 the dust cover. Every part fits on a 175 mm print bed and prints without supports.</figcaption></figure>
+        <figure class="big pic"><img src="img/pill-cad-parts.jpg" alt="Fusion 360 model of the five printed parts: outlet plate, 15-slot disc, drawer tray, sensor arm and dust cover" loading="lazy"><figcaption class="capt"><b>The five printed parts, Fusion 360</b> Outlet plate (L1), 15-slot disc (L2), drawer tray (L3), sensor arm (L4) and dust cover (L5). All fit a 175 mm bed and print without supports.</figcaption></figure>
         <ol>
-          <li>The disc turns 24° per dose on a stepper motor. The outlet is a 23° sector, slightly narrower than a slot, so its edges sit under the slot walls: the slot over the outlet opens fully while its neighbours stay closed. Pills drop straight through a 30 mm skirt into the drawer tray, and there's no ramp for them to jam on.</li>
-          <li>For the load check, a white LED and a photoresistor on an arm look down into the next slot on the black disc. The firmware reads once with the LED on and once with it off and subtracts the two, which removes room light. During calibration it finds the photoresistor's nonlinear exponent by bisection and saves it to EEPROM. Every decision uses the median of 3 readings.</li>
-          <li>To know the dose was taken, a second LED shines on a photoresistor in the floor. The tray blocks that light, so pulling the tray out counts as "taken". This works in a dark room too.</li>
-          <li>The firmware is an 8-state machine timed with millis(), with no blocking waits. Each slot position is an absolute step count, so rounding error doesn't build up, and the disc only turns forward, so gear backlash can't shift a slot.</li>
-          <li>Before building anything, I checked the design with AI-assisted simulations: a dimension model with 72 checks, an optical model comparing 7 sensor layouts, and a simulation that runs my actual Arduino code against a virtual motor, LCD, sensors and user. Then I drew a 7-sheet A3 drawing set from the final dimensions.</li>
+          <li>A stepper turns the disc 24° per dose. The 23° outlet is slightly narrower than a slot, so only the slot above it opens, and pills drop straight into the tray.</li>
+          <li>A white LED and a photoresistor look down into the next slot on the black disc. Subtracting an LED-off reading from an LED-on reading removes room light, and a calibrated exponent plus the median of 3 readings makes each call.</li>
+          <li>Pulling the tray out uncovers a floor photoresistor, which logs the dose as taken.</li>
+          <li>The firmware is a non-blocking 8-state machine on millis(). Absolute step targets and forward-only rotation keep the slots aligned.</li>
+          <li>Before printing, I checked the geometry, sensor layout and firmware with AI-assisted simulations, then drew a 7-sheet A3 drawing set.</li>
         </ol>
-        <figure class="big pic"><img src="img/pill-drawing-assembly.jpg" alt="Drawing sheet 1 of 7: general assembly with top view, front view, section A-A and parts list" loading="lazy"><figcaption class="capt"><b>Sheet 1 of 7: general assembly</b> Top and front views, section A-A and the parts list, in third-angle projection. Click to read the dimensions.</figcaption></figure>
-        <figure class="big pic"><img src="img/pill-drawing-l1.jpg" alt="Drawing sheet 2 of 7: L1 outlet plate and skirt with feature table" loading="lazy"><figcaption class="capt"><b>Sheet 2 of 7: L1 outlet plate and skirt</b> The 23° outlet, the bolt holes, the 30 mm skirt in section, and a feature table. <a href="docs/pill-dispenser-drawings-revC.pdf" target="_blank" rel="noopener">Full drawing set, Rev C (PDF, 7 sheets)</a></figcaption></figure>
+        <figure class="big pic"><img src="img/pill-drawing-assembly.jpg" alt="Drawing sheet 1 of 7: general assembly with top view, front view, section A-A and parts list" loading="lazy"><figcaption class="capt"><b>Sheet 1 of 7: general assembly</b> Third-angle projection. Click to zoom. <a href="docs/pill-dispenser-drawings-revC.pdf" target="_blank" rel="noopener">Full drawing set, Rev C (PDF)</a></figcaption></figure>
         <h2>My contribution</h2>
         <ul>
-          <li>Came up with the concept and requirements, and added the load check after my professor's feedback</li>
-          <li>Designed the mechanism and all 5 printed parts in Fusion 360, and drew the drawing set</li>
-          <li>Wrote the Arduino firmware (state machine, sensing, calibration, alerts)</li>
-          <li>Ran AI-assisted simulations of the geometry, sensor layout and firmware, and redesigned based on what they showed</li>
-          <li>Printing, assembly and wiring, in progress</li>
+          <li>Defined the concept and requirements, including the load check my professor asked for</li>
+          <li>Designed all 5 printed parts in Fusion 360 and drew the drawing set</li>
+          <li>Wrote the Arduino firmware: state machine, sensing, calibration and alerts</li>
+          <li>Tested the design with AI-assisted simulations and redesigned from the results</li>
+          <li>Printing and assembling the build (in progress)</li>
         </ul>
         <h2>What didn't work → what changed</h2>
         <ul>
-          <li><b>Reading the shadow from below didn't work.</b> Empty and full slots gave overlapping readings (margin −0.48, and still −0.04 with a cover). I moved to reflected light from above. A white disc failed too, because light bounced off the slot walls, so the disc and plate are black.</li>
-          <li><b>Pills could land anywhere in a slot.</b> That cut the margin to 0.04. Closing the disc centre (Ø64) keeps pills in one band under the sensor, and the weakest pill reading went from 1.48 to 1.77.</li>
-          <li><b>The simulation found firmware bugs.</b> A 0.5 s debounce timer sometimes expired immediately, and in 65 of 500 random weeks an empty slot was read as full. I fixed the timer logic and added the exponent calibration and the median filter. After that there were no empty-slot dispenses.</li>
-          <li><b>Parts collided.</b> A mounting nut hit the box wall, and a wiring hole ended up under the sensor arm. I made the box 240 × 190 mm and moved the hole by 6°.</li>
+          <li><b>Shadow sensing from below failed.</b> Empty and full slots overlapped (margin −0.48). I switched to reflected light from above, with a black disc so the slot walls don't reflect.</li>
+          <li><b>Pills could sit anywhere in a slot.</b> Closing the disc centre (Ø64) keeps them under the sensor, and the weakest pill reading rose from 1.48 to 1.77.</li>
+          <li><b>Firmware bugs.</b> Simulation caught a debounce timer that sometimes expired instantly, and empty slots read as full in 65 of 500 weeks. After fixing the timer and adding calibration, that dropped to 0.</li>
         </ul>
         <h2>Build progress</h2>
-        <figure class="big pic"><img src="img/pill-build-l1-printed.jpg" alt="The printed L1 outlet plate next to a Bambu Lab A1 mini printer that is printing the round disc" loading="lazy"><figcaption class="capt"><b>First printed part, Dec 2026</b> The L1 outlet plate in front, with the outlet and skirt visible. Behind it, the L2 disc is printing on one of the lab's Bambu Lab A1 mini printers.</figcaption></figure>
-        <p>The simulations can't tell me the real LED and photoresistor values, whether pills jam, how close the print tolerances come out, or whether the motor slips. The bench tests are for that: 140 load checks (14 slots, empty and full, 5 times each, with the lights on and off), 50 dispenses and 30 tray cycles. I'll add the results here.</p>
+        <figure class="big pic"><img src="img/pill-build-l1-printed.jpg" alt="The printed L1 outlet plate next to a Bambu Lab A1 mini printer that is printing the round disc" loading="lazy"><figcaption class="capt"><b>First printed part, Dec 2026</b> The L1 outlet plate in front, with the L2 disc printing behind it.</figcaption></figure>
+        <p>Next come bench tests on the real build: 140 load checks with the lights on and off, 50 dispenses and 30 tray cycles. The results will go here.</p>
         <h2>Takeaway</h2>
-        <p>Simulating the sensor before printing caught a layout that would have failed on the bench. It ended up changing the sensing method, the disc's centre and the calibration.</p>
+        <p>Simulating the sensor before printing caught a layout that would have failed on the bench.</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>Date</dt><dd>Nov 2026 – Jan 2027</dd></div>
         <div><dt>Type</dt><dd>Course project, Mechatronics Laboratory Advanced, Waseda</dd></div>
         <div><dt>Team</dt><dd>Individual</dd></div>
         <div><dt>My role</dt><dd>All of it: concept, CAD, firmware, printing and assembly</dd></div>
-        <div><dt>Status</dt><dd>Design, firmware and drawings done; building and bench testing now</dd></div>
+        <div><dt>Status</dt><dd>Design, firmware and drawings done; build in progress</dd></div>
         <div><dt>Tools</dt><dd>Arduino UNO R3 (C++), 28BYJ-48 stepper + ULN2003, LCD1602, photoresistors, Fusion 360, FDM 3D printing</dd></div>
         <div><dt>Skills</dt><dd>Mechatronic system design, embedded C++, optical sensing and calibration, CAD and engineering drawings, design for 3D printing</dd></div>
       </dl></aside>
