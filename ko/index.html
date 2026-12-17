@@ -259,7 +259,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   </article>
 
   <article class="sheet">
-    <a class="sfig" href="#pill-dispenser"><img class="ph fit" src="../img/pill-cad-parts.jpg" alt="Fusion 360으로 설계한 약 디스펜서의 출력 부품 5개" loading="lazy"><span class="cap">그림 2 · 출력 부품 5개, Fusion 360</span></a>
+    <a class="sfig" href="#pill-dispenser"><img class="ph" src="../img/pill-render.jpg" alt="완성된 약 디스펜서 렌더: 앞면에 LCD, 상태 LED, 버튼, 서랍 트레이가 있는 박스와 위쪽의 검은 배출판, 덮개, 흰색 센서 암" loading="lazy"><span class="cap">그림 2 · 완성 예상 모습, CAD 치수로 만든 렌더</span></a>
     <div>
       <div class="kind">수업 프로젝트 · 메카트로닉스 실험 심화 · 2026.11 – 진행 중</div>
       <h3><a class="tl" href="#pill-dispenser">장전 확인 기능을 갖춘 스마트 약 디스펜서</a></h3>
@@ -807,7 +807,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="../img/pill-cad-parts.jpg" alt="Fusion 360으로 설계한 출력 부품 5개: 배출판, 15칸 회전판, 서랍 트레이, 센서 암, 먼지 덮개"><figcaption class="capt"><b>Fusion 360으로 설계한 출력 부품 5개</b> L1은 23° 배출구와 stepper 마운트가 있는 배출판, L2는 가운데를 막은 15칸 회전판입니다. L3은 서랍 트레이, L4는 LED와 포토레지스터를 다는 센서 암, L5는 먼지 덮개입니다. 모두 175 mm 베드에 들어가고 서포트 없이 출력됩니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/pill-render.jpg" alt="완성된 약 디스펜서 렌더: 앞면에 LCD, 상태 LED, 버튼, 서랍 트레이가 있는 박스와 위쪽의 검은 배출판, 덮개, 흰색 센서 암"><figcaption class="capt"><b>완성 예상 모습</b> 도면 치수로 만든 렌더로, 조립을 마친 디스펜서가 어떤 모습일지 보여 줍니다. 실제 제작품 사진은 아니어서, 표면 마감이나 세부 모양은 실물과 다를 수 있습니다.</figcaption></figure>
         <p>15칸짜리 회전식 약 디스펜서를 설계했습니다. 정해진 시간이 되면 약 한 번 분량을 서랍 트레이로 떨어뜨리고, 트레이를 꺼낼 때까지 알림을 계속합니다. 교수님이 약이 빠진 칸을 직접 감지하라고 하셔서, 회전판이 돌기 전에 다음 칸을 들여다보는 광학식 확인 기능을 넣었습니다. 그런데 처음 센서 배치를 시뮬레이션해 보니 빈 칸과 약이 든 칸을 구분하지 못했고, 그래서 부품을 출력하기 전에 설계를 바꿨습니다.</p>
         <div class="kn">
           <div><b class="num">1.77 vs 1.17</b><span>약이 있을 때와 빈 칸일 때의 반사광 비율 (기준 1.50), 시뮬레이션 값</span></div>
@@ -818,6 +818,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <h2>배경</h2>
         <p>C, PWM, 모터 드라이버, 센서, 인터럽트, PID를 배우는 수업의 최종 과제입니다. 주제는 자유였고, 이 주제는 제가 골랐습니다. 하루에 약을 여러 번 먹는 사람은 이번 약을 먹었는지 헷갈리기 쉽고, 바쁜 학생은 영양제를 자주 잊습니다. 조건은 수업 키트에 있는 전자 부품만 쓰기, USB 5 V 전원 (최대 500 mA), 출력 부품 175 mm 이하, 하루 2회 × 7일 분량이었습니다. 계획을 검토한 교수님이 요구 사항을 하나 더 주셨습니다. 약 자체를 감지하고, 두 번 확인하고, 무엇을 넣어야 하는지 사용자에게 알려 주라는 것입니다 (예: "Please load MON PM pill").</p>
         <h2>방법</h2>
+        <figure class="big pic"><img src="../img/pill-cad-parts.jpg" alt="Fusion 360으로 설계한 출력 부품 5개: 배출판, 15칸 회전판, 서랍 트레이, 센서 암, 먼지 덮개" loading="lazy"><figcaption class="capt"><b>Fusion 360으로 설계한 출력 부품 5개</b> L1은 23° 배출구와 stepper 마운트가 있는 배출판, L2는 가운데를 막은 15칸 회전판입니다. L3은 서랍 트레이, L4는 LED와 포토레지스터를 다는 센서 암, L5는 먼지 덮개입니다. 모두 175 mm 베드에 들어가고 서포트 없이 출력됩니다.</figcaption></figure>
         <ol>
           <li>회전판은 stepper 모터로 한 번에 24°씩 돕니다. 배출구는 칸보다 조금 좁은 23° 부채꼴이라 가장자리가 칸 벽 아래에 숨습니다. 그래서 배출구 위의 칸만 완전히 열리고 옆 칸은 닫혀 있습니다. 약은 30 mm 스커트를 지나 서랍 트레이로 곧장 떨어지고, 중간에 걸릴 경사로가 없습니다.</li>
           <li>장전 확인은 암에 단 흰색 LED와 포토레지스터가 검은 회전판의 다음 칸을 위에서 내려다보는 방식입니다. LED를 켜고 한 번, 끄고 한 번 읽어서 그 차이를 쓰기 때문에 실내 조명의 영향이 빠집니다. 보정 단계에서는 이분법(bisection)으로 포토레지스터의 비선형 지수를 찾아 EEPROM에 저장합니다. 판정은 매번 3회 측정의 중앙값(median)으로 합니다.</li>

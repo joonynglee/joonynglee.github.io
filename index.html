@@ -255,7 +255,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   </article>
 
   <article class="sheet">
-    <a class="sfig" href="#pill-dispenser"><img class="ph fit" src="img/pill-cad-parts.jpg" alt="Fusion 360 model of the pill dispenser's five printed parts" loading="lazy"><span class="cap">Fig. 2 · The five printed parts, Fusion 360</span></a>
+    <a class="sfig" href="#pill-dispenser"><img class="ph" src="img/pill-render.jpg" alt="Render of the finished pill dispenser: box with LCD, status LED, button and pull-out tray at the front, black outlet plate, disc cover and white sensor arm on top" loading="lazy"><span class="cap">Fig. 2 · Expected finished look, render from the CAD</span></a>
     <div>
       <div class="kind">Course project · Mechatronics Laboratory Advanced · Nov 2026 – ongoing</div>
       <h3><a class="tl" href="#pill-dispenser">Smart pill dispenser with a load check</a></h3>
@@ -803,7 +803,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="img/pill-cad-parts.jpg" alt="Fusion 360 model of the five printed parts: outlet plate, 15-slot disc, drawer tray, sensor arm and dust cover"><figcaption class="capt"><b>The five printed parts in Fusion 360</b> L1 is the outlet plate, with a 23° outlet and the stepper mount. L2 is the 15-slot disc with a closed centre, L3 the drawer tray, L4 the sensor arm that holds an LED and a photoresistor, and L5 the dust cover. Every part fits on a 175 mm print bed and prints without supports.</figcaption></figure>
+        <figure class="big pic"><img src="img/pill-render.jpg" alt="Render of the finished pill dispenser: box with LCD, status LED, button and pull-out tray at the front, black outlet plate, disc cover and white sensor arm on top"><figcaption class="capt"><b>Expected finished look</b> A render built from the drawing dimensions, showing how the assembled dispenser should look. It is not a photo of the build: the real one will differ in surface finish and small details.</figcaption></figure>
         <p>I designed a rotary dispenser with 15 slots. At each scheduled time it drops one dose into a pull-out tray, and it keeps alerting until someone pulls the tray out. My professor asked me to detect a missing pill directly, so I added an optical check that looks into the next slot before the disc turns. When I simulated my first sensor layout, it couldn't tell an empty slot from a full one, so I changed the design before printing any parts.</p>
         <div class="kn">
           <div><b class="num">1.77 vs 1.17</b><span>reflected-light ratio with a pill vs. an empty slot (threshold 1.50), in simulation</span></div>
@@ -814,6 +814,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <h2>Why</h2>
         <p>This is the final project for a course on C, PWM, motor drivers, sensors, interrupts and PID. The topic was open, and I picked this one. People who take several doses a day lose track of whether they've taken the current one, and busy students forget their supplements. I had to use only the electronics in the course kit, run off USB 5 V (500 mA max), keep every printed part under 175 mm, and hold 2 doses a day for 7 days. After reviewing my plan, my professor added a requirement: detect the pill itself, check it twice, and tell the user what to load, for example "Please load MON PM pill".</p>
         <h2>How</h2>
+        <figure class="big pic"><img src="img/pill-cad-parts.jpg" alt="Fusion 360 model of the five printed parts: outlet plate, 15-slot disc, drawer tray, sensor arm and dust cover" loading="lazy"><figcaption class="capt"><b>The five printed parts in Fusion 360</b> L1 is the outlet plate, with a 23° outlet and the stepper mount. L2 is the 15-slot disc with a closed centre, L3 the drawer tray, L4 the sensor arm that holds an LED and a photoresistor, and L5 the dust cover. Every part fits on a 175 mm print bed and prints without supports.</figcaption></figure>
         <ol>
           <li>The disc turns 24° per dose on a stepper motor. The outlet is a 23° sector, slightly narrower than a slot, so its edges sit under the slot walls: the slot over the outlet opens fully while its neighbours stay closed. Pills drop straight through a 30 mm skirt into the drawer tray, and there's no ramp for them to jam on.</li>
           <li>For the load check, a white LED and a photoresistor on an arm look down into the next slot on the black disc. The firmware reads once with the LED on and once with it off and subtracts the two, which removes room light. During calibration it finds the photoresistor's nonlinear exponent by bisection and saves it to EEPROM. Every decision uses the median of 3 readings.</li>

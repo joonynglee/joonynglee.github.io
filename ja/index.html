@@ -261,7 +261,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   </article>
 
   <article class="sheet">
-    <a class="sfig" href="#pill-dispenser"><img class="ph fit" src="../img/pill-cad-parts.jpg" alt="Fusion 360で設計した薬ディスペンサーの5つの印刷部品" loading="lazy"><span class="cap">図2 · 5つの印刷部品（Fusion 360）</span></a>
+    <a class="sfig" href="#pill-dispenser"><img class="ph" src="../img/pill-render.jpg" alt="完成した薬ディスペンサーのレンダー：前面にLCD、状態LED、ボタン、引き出しトレイがある箱と、上部の黒い排出プレート、カバー、白いセンサーアーム" loading="lazy"><span class="cap">図2 · 完成予想図（CAD寸法から作成したレンダー）</span></a>
     <div>
       <div class="kind">授業課題 · メカトロニクス実験（Advanced） · 2026年11月 – 進行中</div>
       <h3><a class="tl" href="#pill-dispenser">装填確認機能付きスマート薬ディスペンサー</a></h3>
@@ -809,7 +809,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big pic"><img src="../img/pill-cad-parts.jpg" alt="Fusion 360で設計した5つの印刷部品：排出プレート、15スロットの回転盤、引き出しトレイ、センサーアーム、防塵カバー"><figcaption class="capt"><b>Fusion 360で設計した5つの印刷部品</b> L1は23°の排出口とステッピングモータの取付部がある排出プレート、L2は中央を塞いだ15スロットの回転盤です。L3は引き出しトレイ、L4はLEDとフォトレジスタを付けるセンサーアーム、L5は防塵カバーです。どれも175 mmのベッドに収まり、サポートなしで印刷できます。</figcaption></figure>
+        <figure class="big pic"><img src="../img/pill-render.jpg" alt="完成した薬ディスペンサーのレンダー：前面にLCD、状態LED、ボタン、引き出しトレイがある箱と、上部の黒い排出プレート、カバー、白いセンサーアーム"><figcaption class="capt"><b>完成予想図</b> 図面の寸法から作ったレンダーで、組み立てたディスペンサーの見た目を示しています。実物の写真ではないため、表面の仕上げや細部は実物と異なる場合があります。</figcaption></figure>
         <p>15スロットの回転式薬ディスペンサーを設計しました。決まった時刻になると1回分の薬を引き出しトレイに落とし、トレイが引き出されるまで通知を続けます。教員から薬の入れ忘れを直接検知するよう言われ、回転盤が回る前に次のスロットをのぞく光学式の確認機能を加えました。ところが最初のセンサー配置をシミュレーションすると、空のスロットと薬の入ったスロットを区別できませんでした。そこで部品を印刷する前に設計を変えました。</p>
         <div class="kn">
           <div><b class="num">1.77 vs 1.17</b><span>薬ありと空スロットの反射光の比（しきい値1.50）、シミュレーション値</span></div>
@@ -820,6 +820,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <h2>背景</h2>
         <p>C言語、PWM、モータドライバ、センサー、割り込み、PIDを学ぶ授業の最終課題です。テーマは自由で、これは自分で選びました。1日に何度も薬を飲む人は今回の分を飲んだかどうか分からなくなりがちで、忙しい学生はサプリメントをよく忘れます。条件は、授業キットの電子部品だけを使うこと、USB 5 V電源（最大500 mA）、印刷部品は175 mm以下、1日2回×7日分でした。計画を見た教員からはもう一つ要件が加わりました。薬そのものを検知し、二重に確認し、何を入れるべきかをユーザーに伝えること（例："Please load MON PM pill"）です。</p>
         <h2>手法</h2>
+        <figure class="big pic"><img src="../img/pill-cad-parts.jpg" alt="Fusion 360で設計した5つの印刷部品：排出プレート、15スロットの回転盤、引き出しトレイ、センサーアーム、防塵カバー" loading="lazy"><figcaption class="capt"><b>Fusion 360で設計した5つの印刷部品</b> L1は23°の排出口とステッピングモータの取付部がある排出プレート、L2は中央を塞いだ15スロットの回転盤です。L3は引き出しトレイ、L4はLEDとフォトレジスタを付けるセンサーアーム、L5は防塵カバーです。どれも175 mmのベッドに収まり、サポートなしで印刷できます。</figcaption></figure>
         <ol>
           <li>回転盤はステッピングモータで1回24°ずつ回ります。排出口はスロットより少し狭い23°の扇形なので、縁がスロットの壁の下に隠れます。そのため排出口の上のスロットだけが完全に開き、隣のスロットは閉じたままです。薬は30 mmのスカートを通って引き出しトレイにまっすぐ落ち、途中で引っかかる斜面はありません。</li>
           <li>装填確認では、アームに付けた白色LEDとフォトレジスタが、黒い回転盤の次のスロットを上からのぞきます。LEDを点けて1回、消して1回読み、その差を使うので室内光の影響が消えます。キャリブレーションでは二分法でフォトレジスタの非線形指数を求め、EEPROMに保存します。判定は毎回、3回測定の中央値で行います。</li>
