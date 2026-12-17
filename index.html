@@ -365,7 +365,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   </div>
   <div class="roles">
     <div class="rl"><div class="hd"><h3>Undergraduate Student Researcher</h3><span class="d">Apr 2026 – now</span></div><div class="o"><a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">Team for Advanced Flow Simulation and Modeling (T★AFSM)</a>, Waseda</div><ul><li>Meshing (Pointwise), IGA preprocessing, solver setup, cluster runs and ParaView post-processing for 2D flow simulations</li><li>Projects: <a href="#orifice-venturi">orifice vs. Venturi</a>, <a href="#clark-y">Clark-Y through stall</a></li></ul></div>
-    <div class="rl"><div class="hd"><h3>Drummer, Band Manager, Vice President</h3><span class="d">Apr 2023 – Sep 2026</span></div><div class="o">JOEUM, Waseda University band club</div><ul><li>Vice president and drummer (Apr 2026 – Sep 2026): ran club operations and represented the club at university events</li><li>Band manager and drummer (Sep 2025 – Apr 2026), after returning from military service</li><li>Member from Apr 2023 until enlistment in Sep 2023; on a break from the club since Sep 2026</li></ul></div>
+    <div class="rl"><div class="hd"><h3>Drummer, Band Manager, Vice President</h3><span class="d">Apr 2023 – Sep 2026</span></div><div class="o">JOEUM, Waseda University band club</div><ul><li>Vice president and drummer (Apr 2026 – Sep 2026): ran club operations and represented the club at university events</li><li>Joined in Apr 2023, left for military service that September, and came back as band manager and drummer (Sep 2025 – Apr 2026). On a break since Sep 2026</li></ul></div>
     <div class="rl"><div class="hd"><h3>Private Tutor</h3><span class="d">Apr 2025 – now</span></div><div class="o">Freelance, Tokyo</div><ul><li>IGCSE and IB mathematics: conceptual clarity and exam strategy</li><li>Several students reached 95%+ on final mathematics exams</li></ul></div>
     <div class="rl"><div class="hd"><h3>Teaching Staff</h3><span class="d">May 2025 – Sep 2025</span></div><div class="o">Tokyo Global Academy, Shinjuku (part-time)</div><ul><li>Chemistry and English (TOEFL, SAT) for middle and high school students, in English, Japanese and Korean</li></ul></div>
     <div class="rl wide"><div class="hd"><h3>Assistant Drill Instructor</h3><span class="d">Sep 2023 – Mar 2025</span></div><div class="o">5th Infantry Division, Republic of Korea Army</div><ul><li>Basic training and discipline for 3,000+ new recruits</li><li>Best Drill Assistant at brigade and battalion level</li><li>Commendation for the <a href="#counter-drone">counter-drone proposal</a></li></ul><div class="gal">
@@ -443,7 +443,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <tr><td>Python</td><td>Ran mesh preprocessing scripts; generated report figures and tables</td><td><a href="#orifice-venturi">Orifice/Venturi</a></td></tr>
       <tr><td>LaTeX</td><td>Wrote the lab report with figures built in Python</td><td><a href="#orifice-venturi">Orifice/Venturi</a></td></tr>
       <tr><td>MATLAB</td><td>Wrote a SCARA robot trajectory planner: inverse kinematics, quintic blends, singularity check, joint and Cartesian plots</td><td><a href="#scara">SCARA planner</a></td></tr>
-      <tr><td>Microsoft Excel</td><td>Built a stock portfolio tracker linked to real-time share prices and the KRW/USD exchange rate, with a chart of each holding&#39;s share and a daily profit and loss log; kept the band club&#39;s accounting and member records as vice president</td><td>Personal project; JOEUM band club</td></tr>
+      <tr><td>Microsoft Excel</td><td>Built a stock tracker linked to live share prices and the KRW/USD rate, with a daily profit and loss log. Kept the band club&#39;s accounts and member records as vice president</td><td>Personal project; JOEUM band club</td></tr>
       <tr><td>Technical writing</td><td>Co-wrote a full proposal with a feasibility and limits assessment</td><td><a href="#counter-drone">Counter-drone</a></td></tr>
       <tr class="grp"><td colspan="3">CAD</td></tr>
       <tr><td>Fusion 360</td><td>Modelled parts with revolve and extrude features; drew a lightened steel plate with 576 patterned holes (−18% mass)</td><td><a href="#fusion360">Steel plate drawing</a></td></tr>
@@ -553,7 +553,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <div class="body">
         <figure class="big pic"><img src="img/clark-y-deep-stall.jpg" alt="Velocity field around the Clark-Y airfoil in deep stall"><div class="leg"><img class="lg" src="img/clark-y-legend-velocity.png" alt="Colour scale: velocity, 0 to 167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt">Velocity magnitude in deep stall: large vortices shed from the pitching airfoil and carried downstream. ParaView output from my midterm presentation.</figcaption></figure>
         <div class="big"><div class="fig" id="regime"><svg id="af"></svg></div><p class="capt">Flow regimes I identified, by angle of attack. These are dynamic-stall angles (reduced pitch rate k ≈ 0.021). Airfoil drawn from the standard Clark-Y coordinates.</p></div>
-        <p>I built the mesh and ran a 2D incompressible flow simulation of a Clark-Y airfoil pitching continuously from 0° to 60°. A rotating inner mesh, joined to a fixed outer mesh through a slip interface, let one run replace five planned fixed-angle runs and show the airfoil stalling at about 21°.</p>
+        <p>I built the mesh and ran a 2D incompressible flow simulation of a Clark-Y airfoil pitching continuously from 0° to 60°. A rotating inner mesh, joined to a fixed outer mesh through a slip interface, replaced five planned fixed-angle runs with one and showed the airfoil stalling at about 21°.</p>
         <div class="kn">
           <div><b class="num">≈ 21°</b><span>stall during pitch-up</span></div>
           <div><b class="num">≈ 15° / 26°</b><span>separation onset / deep stall</span></div>
@@ -561,45 +561,39 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <div><b class="num">12,638</b><span>IGA elements, 14,110 control points</span></div>
         </div>
         <h2>Why</h2>
-        <p>I first came across the Clark-Y while designing my personal solar UAV. Its flat lower surface makes it easy to build, and it flew on classic light aircraft such as the Lockheed Vega and the Spirit of St. Louis. I wanted to see how it behaves as the angle of attack rises from cruise to well past stall.</p>
-        <p>Objectives: visualize the flow from 0° to 60°, evaluate C<sub>L</sub>, C<sub>D</sub> and L/D against α, and find the angle of maximum L/D and the stall onset.</p>
+        <p>I came across the Clark-Y while designing my own solar UAV; its flat lower surface makes it easy to build. I wanted to see how it behaves from cruise to well past stall, and eventually to get C<sub>L</sub>, C<sub>D</sub> and L/D against α.</p>
         <h2>How</h2>
         <ol>
-          <li><b>Mesh.</b> A 24-zone structured mesh built in Pointwise, with a circular rotating region around the airfoil, a blunt trailing edge without a pole singularity, and two wake blocks.</li>
-          <li><b>IGA conversion.</b> CGNS to finite-element mesh, Bézier extraction, then merged NURBS/B-spline patches, so the solver works on smooth spline basis functions.</li>
-          <li><b>Setup.</b> Velocity inflow at 67 m/s (chord 1 m), pressure outflow, fixed vertical velocity on the top and bottom boundaries, fixed velocity on the airfoil, and a space-time slip interface (ST-SI) between the rotating and fixed regions.</li>
-          <li><b>Rotation.</b> α increases by 0.012° per time step over 5,000 steps, about 161°/s.</li>
+          <li>Built a 24-zone structured mesh in Pointwise with a circular rotating region, a blunt trailing edge and two wake blocks.</li>
+          <li>Converted it from CGNS to merged NURBS/B-spline patches for the lab's isogeometric (IGA) solver.</li>
+          <li>Ran it at 67 m/s (chord 1 m) with a space-time slip interface (ST-SI) between the rotating and fixed regions, raising α by 0.012° per step over 5,000 steps (about 161°/s).</li>
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="img/clark-y-mesh-rotating-region.jpg" alt="Structured mesh with a circular rotating region around the airfoil" loading="lazy"><span>Rotating region and slip interface</span></div><div><img src="img/clark-y-mesh-near-wall.jpg" alt="Close-up of the structured mesh around the Clark-Y airfoil" loading="lazy"><span>Near the airfoil</span></div></div><figcaption class="capt">My Pointwise mesh. Left: the circular rotating region that turns with the airfoil, joined to the fixed outer mesh. Right: cells clustered at the wall and along the wake.</figcaption></figure>
         <figure class="big pic vid"><video data-rate="6" data-max="60" src="img/clark-y-mesh-rotation.mp4" poster="img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="The rotating mesh pitching the airfoil up"></video><figcaption class="capt"><b>Rotating mesh in motion</b> The circular inner region turns with the airfoil while the outer mesh stays fixed; the two meet at the sliding interface, so the cells around the wall never distort.</figcaption></figure>
         <h2>My contribution</h2>
         <ul>
-          <li>Built the 24-zone Pointwise mesh from the Clark-Y coordinates, following a senior's sketch for the sliding-interface topology</li>
-          <li>Ran the full mesh conversion pipeline from CGNS to merged IGA patches</li>
-          <li>Configured the solver and ran a first non-rotating case; diagnosed under-resolved near-wall cells and rebuilt the near-wall mesh</li>
-          <li>Ran the final 5,000-step rotating-mesh simulation on the lab cluster</li>
-          <li>Post-processed the results in ParaView (client–server over SSH), identified the flow regimes, and presented them at the midterm review</li>
-          <li>Traced a 200× gap between the viscosity used in the run and that of air at the flight condition by checking the run value against the input file</li>
+          <li>Built the Pointwise mesh, following a senior's sketch for the sliding-interface topology</li>
+          <li>Ran the mesh conversion pipeline and set up the solver</li>
+          <li>Ran the 5,000-step case on the lab cluster and post-processed it in ParaView</li>
+          <li>Found that the run's viscosity was 200× off from air at the flight condition by checking it against the input file</li>
         </ul>
         <h2>Results</h2>
         <ul>
-          <li>α ≤ 11.5°: attached flow, thin wake</li>
+          <li>α ≤ 11.5°: attached flow</li>
           <li>α ≈ 15°: separation starts near the trailing edge</li>
-          <li>α ≈ 17–18°: vortex shedding from the trailing edge</li>
           <li>α ≈ 21°: separation reaches the leading edge and the airfoil stalls</li>
           <li>α ≥ 26°: deep stall with large leading-edge vortices</li>
         </ul>
         <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="img/clark-y-velocity.mp4" poster="img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="Velocity field over the full 0 to 60 degree pitch-up"></video><div class="leg"><img class="lg" src="img/clark-y-legend-velocity.png" alt="Colour scale: velocity, 0 to 167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt"><b>Velocity field, 0° → 60°</b> The label under the video names the regime at each angle.</figcaption></figure>
         <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="img/clark-y-pressure.mp4" poster="img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="Pressure field over the full 0 to 60 degree pitch-up"></video><div class="leg"><img class="lg" src="img/clark-y-legend-pressure.png" alt="Colour scale: pressure, −30.0 to 4.4 kPa" width="669" height="173" loading="lazy"></div><figcaption class="capt"><b>Pressure field, same run</b> The vortex cores show up as ringed spots that roll off the airfoil and travel downstream as the angle of attack grows.</figcaption></figure>
-        <p>The airfoil pitches up at k ≈ 0.021, so stall can appear later than in a static wind-tunnel test. The run also used a viscosity 1/200 of air at this condition, so it corresponds to Re ≈ 7.8 × 10⁸ rather than the flight value of about 3.9 × 10⁶.</p>
+        <p>Two caveats. The airfoil pitches up at k ≈ 0.021, so stall can come later than in a static wind-tunnel test. The viscosity mismatch also puts the run at Re ≈ 7.8 × 10⁸ instead of about 3.9 × 10⁶.</p>
         <h2>What didn't work → what changed</h2>
         <ul>
-          <li>The first run's near-wall cells were too coarse to resolve the boundary layer → rebuilt the near-wall mesh.</li>
-          <li>A time step of 0.01 violated the CFL limit → halved it to 0.005.</li>
-          <li>Five separate fixed-angle runs were planned → replaced them with one rotating-mesh sweep, which needs fewer cases and shows the stall process continuously.</li>
+          <li>The first run's near-wall cells were too coarse for the boundary layer → rebuilt the near-wall mesh.</li>
+          <li>A time step of 0.01 broke the CFL limit → halved it to 0.005.</li>
         </ul>
         <h2>Next</h2>
-        <p>Extract C<sub>L</sub>, C<sub>D</sub> and L/D against α from the force history, check near-wall resolution (y+), study the effect of rotation speed, and compare with published wind-tunnel data.</p>
+        <p>Extract C<sub>L</sub>, C<sub>D</sub> and L/D from the force history, check near-wall resolution (y+), and compare with published wind-tunnel data.</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>Date</dt><dd>Sep 2026 – ongoing</dd></div>
@@ -721,7 +715,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div class="pg">
       <div class="body">
         <figure class="big cert hero"><img src="img/lf-robot-finished.jpg" alt="The finished line-following robot"><figcaption><b>Finished robot</b> Battery box on the front plate, IR sensors on the front legs, drive wheels at the rear. <span>The heart on top is a velcro strap I shaped as decoration.</span></figcaption></figure>
-        <p>I built a robot that follows a black line using two IR sensors, four NAND gates and MOSFET motor switches, with no microcontroller. Adding a one-bit memory (an S-R latch) turned a robot that stopped whenever it lost the line into one that finished the course, and a faster gearbox with PWM speed limiting brought it to 29 s for 3 laps, 3rd of 8.</p>
+        <p>I built a line follower with two IR sensors, four NAND gates and MOSFET motor switches, and no microcontroller. Adding one bit of memory (an S-R latch) turned a robot that stopped whenever it lost the line into one that finished the course. A faster gearbox with PWM speed control then got it to 29 s for 3 laps, 3rd of 8.</p>
         <div class="kn">
           <div><b class="num">29 s</b><span>3 laps, 3rd of 8</span></div>
           <div><b class="num">114.7 → 38.2</b><span>gear ratio: ~3× wheel speed at ⅓ the torque</span></div>
@@ -729,7 +723,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <figure class="big pic vid"><video src="img/lf-robot-3-laps.mp4" poster="img/lf-robot-3-laps-poster.jpg" controls muted playsinline preload="metadata" aria-label="The robot running three laps of the track"></video><figcaption class="capt"><b>3 laps in 29 s, uncut</b> The robot running three clockwise laps of the black-line track on a 3 V supply.</figcaption></figure>
         <h2>Why</h2>
-        <p>The goal was to finish 3 laps of a black-line track on a 3 V supply, then race the clock. With no microcontroller, every steering decision comes straight from how the logic is wired, so each circuit change shows up directly in how the robot drives.</p>
+        <p>The task was to finish 3 laps of a black-line track on 3 V, then race the clock. With no microcontroller, every steering decision comes straight from the wiring, so each circuit change shows up directly in how the robot drives.</p>
         <h2>How it steers</h2>
         <div class="tw"><table>
           <thead><tr><th>Left sensor</th><th>Right sensor</th><th>Left motor</th><th>Right motor</th><th>Result</th></tr></thead>
@@ -742,32 +736,27 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </table></div>
         <h2>How</h2>
         <ol>
-          <li><b>Mechanical base.</b> Sensors and battery box at the front, breadboard in the middle, drive wheels on a double gearbox at the rear, and a sliding skid under the front.</li>
-          <li><b>Sensing.</b> Two IR reflective sensors (TCRT5000-based, digital output), each threshold set with a trimmer for clean black/white signals.</li>
-          <li><b>Logic.</b> A 74HC00 used as two inverters plus a cross-coupled S-R latch that decides which motor runs.</li>
-          <li><b>Drive.</b> Each motor switched by a low-side N-channel MOSFET, with a flyback diode and a status LED.</li>
-          <li><b>Speed.</b> A 555-timer PWM board designed in KiCad and soldered, switching a shared MOSFET to set both motors' average voltage.</li>
+          <li>Two IR reflective sensors (TCRT5000-based) sit at the front, each threshold set with a trimmer.</li>
+          <li>A 74HC00 is wired as two inverters and an S-R latch that decides which motor runs.</li>
+          <li>Each motor is switched by a low-side MOSFET with a flyback diode.</li>
+          <li>A 555-timer PWM board I designed in KiCad sets the average motor voltage.</li>
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="img/lf-robot-logic-stage.jpg" alt="Breadboard on the robot chassis with the logic chip, two MOSFETs and two LEDs" loading="lazy"><span>Logic stage</span></div><div><img src="img/lf-robot-underside.jpg" alt="Underside of the robot showing the double gearbox, two motors and two IR sensors" loading="lazy"><span>Underside</span></div></div><figcaption class="capt">Build in progress. Left: the breadboard with the 74HC00 in the middle and a MOSFET driver and status LED for each motor. Right: the underside, with the double gearbox and motors at the rear, the IR sensors at the front and the sliding skid between them.</figcaption></figure>
         <figure class="big pic pair"><div class="pp"><div><img src="img/lf-pwm-board-front.jpg" alt="Assembled PWM board with a 555 timer IC, two blue trimmer potentiometers and a slide switch" loading="lazy"><span>Component side</span></div><div><img src="img/lf-pwm-board-back.jpg" alt="Solder side of the PWM board" loading="lazy"><span>Solder side</span></div></div><figcaption class="capt">The PWM board I designed in KiCad and soldered by hand. Left: the 555 timer, two trimmers for frequency and duty, and a selector switch. Right: the solder side; every joint is my own work.</figcaption></figure>
-        <figure class="big pic"><img src="img/lf-pwm-bench-test.jpg" alt="PWM board plugged into a breadboard during a bench test, with an oscilloscope probe" loading="lazy"><figcaption class="capt"><b>Bench test before mounting</b> The finished PWM board plugged into a breadboard with an oscilloscope probe attached, checked on the bench before it went on the robot.</figcaption></figure>
         <h2>My contribution</h2>
         <ul>
-          <li>Assembled the chassis and gearbox, mounted the sensors, and calibrated their height and threshold</li>
-          <li>Wired and debugged the inverter, latch and MOSFET driver stages against the circuit diagrams</li>
-          <li>Designed the 555 PWM board in KiCad and soldered it</li>
-          <li>Swapped in the faster gearbox and tuned PWM duty and sensor placement over test runs</li>
+          <li>Assembled the chassis and gearbox, then mounted and calibrated the sensors</li>
+          <li>Wired and debugged the logic and MOSFET driver stages against the circuit diagrams</li>
+          <li>Designed and soldered the PWM board, then tuned gearing, duty cycle and sensor placement</li>
         </ul>
         <h2>What didn't work → what changed</h2>
         <ul>
-          <li><b>Lost line = dead stop (LF2).</b> With both sensors on white, the logic had no input saying which way to turn → added the S-R latch, which remembers the last side that saw the line.</li>
-          <li><b>Too fast for the curves.</b> At 3× wheel speed the corrections could not keep up → kept the fast gearbox and lowered the average motor voltage with PWM.</li>
-          <li><b>Running off on curves.</b> Sensor height sets the black/white margin, and position sets how early a curve is seen → re-adjusted both over repeated runs, then fixed them.</li>
-          <li><b>Circuit dead on first power-up.</b> Wiring errors in the NAND pins and latch cross-connections → checked every connection against the diagram.</li>
-          <li><b>Battery at the front (found in hindsight).</b> Weight at the front loads the sliding skid, adding drag and yaw inertia → next time, move it toward the drive axle. Not tested, so no lap-time gain is claimed.</li>
+          <li><b>Lost line meant a dead stop (LF2).</b> With both sensors on white, the logic couldn't tell which way to turn → added the S-R latch to remember the last side that saw the line.</li>
+          <li><b>Too fast for the curves.</b> At 3× wheel speed the corrections couldn't keep up → kept the fast gearbox and lowered the motor voltage with PWM.</li>
+          <li><b>Battery at the front (found in hindsight).</b> Its weight loads the sliding skid and adds drag → next time it goes toward the drive axle. I didn't test this, so I claim no lap-time gain.</li>
         </ul>
         <h2>Takeaway</h2>
-        <p>One bit of memory mattered more than any speed upgrade: without it the robot could not finish, and with it the rest became a tuning problem where electrical settings and mechanical layout had to be optimized together.</p>
+        <p>One bit of memory mattered more than any speed upgrade. Without it the robot couldn't finish; with it, the rest was tuning.</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>Date</dt><dd>May – Jul 2026</dd></div><div><dt>Type</dt><dd>Course project, Mechatronics Laboratory Fundamentals, Waseda</dd></div>
@@ -864,9 +853,9 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>Design choices</h2>
         <ul>
-          <li><b>Many small holes, not a few large cut-outs:</b> the material removed is spread evenly, so no single region of the plate is left weak.</li>
-          <li><b>Solid border:</b> the 43 mm frame around the hole field keeps the edges intact.</li>
-          <li><b>More exposed area:</b> each hole adds its inner wall, which is why the surface area goes up 17% even though material is removed.</li>
+          <li>Many small holes instead of a few big cut-outs spread the removed material evenly, so no part of the plate is left weak.</li>
+          <li>A solid 43 mm frame around the hole field keeps the edges intact.</li>
+          <li>Each hole adds its inner wall, so the surface area goes up 17% even though material comes out.</li>
         </ul>
         <h2>Assignment 1: learning the tool</h2>
         <figure class="big pic"><img src="img/cad-snowman-fusion360.jpg" alt="Fusion 360 screenshot of a snowman model built from revolved and extruded bodies" loading="lazy"><figcaption class="capt"><b>Assignment 1: first Fusion 360 model</b> A snowman built from revolved bodies with extruded details (hat, buttons, arms), following the course's tutorial video.</figcaption></figure>
@@ -894,7 +883,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div class="pg">
       <div class="body">
         <div class="big"><div class="pfig" style="align-items:flex-start"><svg viewBox="0 0 330 330" role="img" aria-label="Top view of the planned path from A via B to C over the obstacle"><text x="16" y="24" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">TOP VIEW  x–y [mm]</text><line x1="58.75" y1="170.0" x2="290.75" y2="170.0" style="stroke:var(--rule);stroke-width:1" stroke-dasharray="3 3"/><line x1="95.0" y1="315.0" x2="95.0" y2="25.0" style="stroke:var(--rule);stroke-width:1" stroke-dasharray="3 3"/><text x="87.0" y="290.0" text-anchor="end" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">-80</text><text x="87.0" y="232.0" text-anchor="end" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">-40</text><text x="87.0" y="116.0" text-anchor="end" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">40</text><text x="87.0" y="58.0" text-anchor="end" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">80</text><text x="153.0" y="186.0" text-anchor="middle" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">x 40</text><line x1="95.0" y1="170.0" x2="240.0" y2="170.0" style="stroke:var(--acc);stroke-width:5"/><text x="240.0" y="188.0" text-anchor="end" style="fill:var(--acc);font:11px IBM Plex Mono,monospace">obstacle</text><rect x="90.0" y="165.0" width="10" height="10" style="fill:var(--ink)"/><text x="85.0" y="162.0" text-anchor="end" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">base</text><polyline points="211.0,286.0 211.0,286.0 211.1,285.8 211.3,285.4 211.6,284.8 212.1,283.7 212.8,282.3 213.6,280.6 214.5,278.5 215.5,276.2 216.4,273.7 217.4,271.2 218.3,268.7 219.1,266.2 219.9,263.7 220.6,261.2 221.3,258.7 221.9,256.2 222.5,253.7 223.0,251.2 223.5,248.7 223.9,246.2 224.3,243.7 224.6,241.2 224.9,238.8 225.1,236.3 225.3,233.8 225.4,231.4 225.5,228.9 225.5,226.5 225.5,224.0 225.4,221.6 225.3,219.2 225.1,216.9 224.9,214.5 224.7,212.1 224.4,209.8 224.1,207.5 223.7,205.2 223.2,202.9 222.8,200.7 222.3,198.4 221.7,196.2 221.1,194.1 220.5,191.9 219.8,189.8 219.1,187.7 218.3,185.6 217.5,183.5 216.7,181.5 215.8,179.5 215.0,177.6 214.1,175.8 213.3,174.1 212.6,172.8 212.0,171.7 211.5,170.9 211.2,170.4 211.1,170.1 211.0,170.0 211.0,170.0 211.0,170.0 211.1,169.9 211.2,169.6 211.5,169.1 212.0,168.3 212.6,167.2 213.3,165.9 214.1,164.2 215.0,162.4 215.8,160.5 216.7,158.5 217.5,156.5 218.3,154.4 219.1,152.3 219.8,150.2 220.5,148.1 221.1,145.9 221.7,143.8 222.3,141.6 222.8,139.3 223.2,137.1 223.7,134.8 224.1,132.5 224.4,130.2 224.7,127.9 224.9,125.5 225.1,123.1 225.3,120.8 225.4,118.4 225.5,116.0 225.5,113.5 225.5,111.1 225.4,108.6 225.3,106.2 225.1,103.7 224.9,101.2 224.6,98.8 224.3,96.3 223.9,93.8 223.5,91.3 223.0,88.8 222.5,86.3 221.9,83.8 221.3,81.3 220.6,78.8 219.9,76.3 219.1,73.8 218.3,71.3 217.4,68.8 216.4,66.3 215.5,63.8 214.5,61.5 213.6,59.4 212.8,57.7 212.1,56.3 211.6,55.2 211.3,54.6 211.1,54.2 211.0,54.0 211.0,54.0" style="fill:none;stroke:var(--cool);stroke-width:2"/><circle cx="211.0" cy="286.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="221.0" y="290.0" text-anchor="start" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">A</text><circle cx="211.0" cy="170.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="223.0" y="162.0" text-anchor="start" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">B</text><circle cx="211.0" cy="54.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="221.0" y="58.0" text-anchor="start" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">C</text></svg><svg viewBox="0 0 330 290" role="img" aria-label="Side view: the path rises to z = 40 mm at B, above the 20 mm obstacle"><text x="16" y="24" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">SIDE VIEW  y–z [mm]</text><line x1="33.0" y1="250.0" x2="313.0" y2="250.0" style="stroke:var(--ink);stroke-width:1"/><text x="61.0" y="268.0" text-anchor="middle" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">y -80</text><text x="173.0" y="268.0" text-anchor="middle" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">y 0</text><text x="285.0" y="268.0" text-anchor="middle" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">y 80</text><line x1="33.0" y1="178.0" x2="313.0" y2="178.0" style="stroke:var(--rule);stroke-width:1" stroke-dasharray="3 3"/><text x="33.0" y="173.0" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">z 20</text><line x1="33.0" y1="106.0" x2="313.0" y2="106.0" style="stroke:var(--rule);stroke-width:1" stroke-dasharray="3 3"/><text x="33.0" y="101.0" style="fill:var(--mute);font:11px IBM Plex Mono,monospace">z 40</text><rect x="170.0" y="178.0" width="6" height="72.0" style="fill:var(--acc)"/><text x="182" y="192" style="fill:var(--acc);font:11px IBM Plex Mono,monospace">H 20</text><polyline points="61.0,250.0 61.0,250.0 61.2,249.8 61.5,249.3 62.2,248.5 63.2,247.3 64.6,245.6 66.3,243.6 68.3,241.2 70.5,238.5 72.9,235.6 75.3,232.7 77.7,229.8 80.1,227.0 82.5,224.1 84.9,221.2 87.3,218.3 89.7,215.4 92.2,212.6 94.6,209.7 97.0,206.8 99.4,203.9 101.8,201.0 104.2,198.2 106.6,195.3 109.0,192.4 111.4,189.5 113.8,186.6 116.1,183.8 118.5,180.9 120.8,178.0 123.1,175.1 125.5,172.2 127.8,169.4 130.0,166.5 132.3,163.6 134.6,160.7 136.8,157.8 139.0,155.0 141.2,152.1 143.4,149.2 145.5,146.3 147.7,143.4 149.8,140.6 151.9,137.7 153.9,134.8 155.9,131.9 158.0,129.0 159.9,126.2 161.9,123.3 163.8,120.4 165.7,117.5 167.4,114.8 169.0,112.4 170.3,110.4 171.3,108.7 172.1,107.5 172.6,106.7 172.9,106.2 173.0,106.0 173.0,106.0 173.0,106.0 173.1,106.2 173.4,106.7 173.9,107.5 174.7,108.7 175.7,110.4 177.0,112.4 178.6,114.8 180.3,117.5 182.2,120.4 184.1,123.3 186.1,126.2 188.0,129.0 190.1,131.9 192.1,134.8 194.1,137.7 196.2,140.6 198.3,143.4 200.5,146.3 202.6,149.2 204.8,152.1 207.0,155.0 209.2,157.8 211.4,160.7 213.7,163.6 216.0,166.5 218.2,169.4 220.5,172.2 222.9,175.1 225.2,178.0 227.5,180.9 229.9,183.8 232.2,186.6 234.6,189.5 237.0,192.4 239.4,195.3 241.8,198.2 244.2,201.0 246.6,203.9 249.0,206.8 251.4,209.7 253.8,212.6 256.3,215.4 258.7,218.3 261.1,221.2 263.5,224.1 265.9,227.0 268.3,229.8 270.7,232.7 273.1,235.6 275.5,238.5 277.7,241.2 279.7,243.6 281.4,245.6 282.8,247.3 283.8,248.5 284.5,249.3 284.8,249.8 285.0,250.0 285.0,250.0" style="fill:none;stroke:var(--cool);stroke-width:2"/><circle cx="61.0" cy="250.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="61.0" y="238.0" text-anchor="middle" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">A</text><circle cx="173.0" cy="106.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="173.0" y="94.0" text-anchor="middle" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">B</text><circle cx="285.0" cy="250.0" r="4.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.5"/><text x="285.0" y="238.0" text-anchor="middle" style="fill:var(--ink);font:500 12px IBM Plex Mono,monospace">C</text></svg></div><p class="capt" style="max-width:none"><b>The planned path.</b> A straight move from A to C at x = 80 mm would hit the obstacle on the x-axis, so the end effector lifts to a via point B at z = 40 mm and comes back down. Path recomputed from my joint-space plan.</p></div>
-        <p>The robot has four joints (θ₁, θ₂, d₃, θ₄) and two 80 mm arm links. Both legs, A to B and B to C, had to take 3.0 s with 0.5 s transitions, sampled every 0.01 s. The basic requirement was continuous position and velocity; the extra requirement was continuous acceleration too.</p>
+        <p>The robot has four joints (θ₁, θ₂, d₃, θ₄) and two 80 mm links. Each leg, A to B and B to C, takes 3.0 s with 0.5 s blends, sampled every 0.01 s. Position and velocity had to be continuous, and continuous acceleration was the extra goal.</p>
         <div class="kn">
           <div><b class="num">2 × 3.0 s</b><span>A → B → C, 0.01 s sampling</span></div>
           <div><b class="num">3 IK solves</b><span>only at A, B and C</span></div>
@@ -903,12 +892,11 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>How I planned it</h2>
         <ul>
-          <li><b>Joint space, not Cartesian:</b> Cartesian planning needs inverse kinematics at every time step and can run into a singular pose. In joint space I only solve IK at A, B and C (B works out to θ₁ = −60°, θ₂ = 120°, d₃ = −10 mm), and the whole path is fixed before the robot moves.</li>
-          <li><b>Quintic blends:</b> the lecture's linear segment with parabolic blends (LSPB) gives a jump in acceleration. I kept its shape, a constant-velocity middle at v = Δq / (T − t<sub>acc</sub>), but replaced each 0.5 s blend with a quintic polynomial whose six boundary conditions match position, velocity and zero acceleration at both ends.</li>
-          <li><b>Singularity and multiple solutions:</b> for the planar arm, det J = L₁L₂ sin θ₂, so the arm is singular only at θ₂ = 0° or 180°. The path stays between 90° and 120°. IK gives two elbow solutions, and I restricted θ₂ ≥ 0° so there is one answer along the whole path.</li>
-          <li><b>Orientation:</b> I read Z-Y-X Euler angles from the rotation matrix. β = 0° and γ = 180° stay constant while α turns from −90° to +90°.</li>
+          <li><b>Joint space, not Cartesian.</b> Solving IK only at A, B and C fixes the whole path before the robot moves and avoids solving IK at every step, where a singular pose could appear.</li>
+          <li><b>Quintic blends.</b> The lecture's LSPB profile has jumps in acceleration. I kept its constant-velocity middle and replaced each 0.5 s blend with a quintic that matches position and velocity and brings acceleration to zero at both ends.</li>
+          <li><b>Singularity.</b> det J = L₁L₂ sin θ₂, so the arm is singular only at θ₂ = 0° or 180°. The path stays between 90° and 120°, and limiting θ₂ ≥ 0° picks a single elbow solution.</li>
         </ul>
-        <p>The brief did not allow third-party libraries, so the kinematics, the blend coefficients and the plots are my own MATLAB functions.</p>
+        <p>Third-party libraries weren't allowed, so the kinematics, blends and plots are my own MATLAB functions.</p>
         <h2>Results</h2>
         <figure class="big pic"><img src="img/scara-joint-space.jpg" alt="MATLAB plots of position, velocity and acceleration over 6 seconds for joints theta1, theta2, d3 and theta4" loading="lazy"><figcaption class="capt"><b>Joint space</b> Position, velocity and acceleration of θ₁, θ₂, d₃ and θ₄. Velocity has flat cruise sections, and acceleration rises and falls smoothly in each blend with no jumps.</figcaption></figure>
         <figure class="big pic"><img src="img/scara-cartesian.jpg" alt="MATLAB plots of Cartesian x, y, z position, velocity and acceleration over 6 seconds" loading="lazy"><figcaption class="capt"><b>Cartesian space</b> x, y and z of the end effector. z peaks at 40 mm at B (t = 3 s). Because the plan is in joint space, x drifts up to about 90 mm between the waypoints instead of staying at 80 mm.</figcaption></figure>
@@ -941,7 +929,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <a class="back" href="#home">← Home</a>
     <div class="top"><img src="img/portrait.jpg" alt="" width="120" height="120"><div><h1>Profile at a glance</h1><ul class="ql"><li><b>Now:</b> 3rd-year Mechanical Engineering, Waseda University (minor in Applied Mechanics and Aerospace Engineering)</li><li><b>Graduating:</b> Sep 2028</li><li><b>Looking for:</b> mechanical / aerospace R&amp;D internships</li><li><b>Interests:</b> hardware (design, build, test) and simulation (CFD, CAE)</li></ul></div></div>
     <div class="grid">
-      <div><h2>Strengths</h2><ul><li><b>Research CFD, end to end:</b> mesh in Pointwise, IGA preprocessing, cluster runs and ParaView post-processing in Prof. Kenji Takizawa's lab (<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>)</li><li><b>Checking results, not just running them:</b> found an under-resolved near-wall mesh, a CFL violation and a 200× viscosity mismatch in my own runs</li><li><b>Hands-on beyond CFD:</b> a logic-gate robot I wired and soldered, a MATLAB trajectory planner, a Fusion 360 drawing</li><li><b>Languages:</b> Korean (native), English (bilingual, TOEFL 112), Japanese (limited working); learning German (beginner)</li></ul></div>
+      <div><h2>Strengths</h2><ul><li>Research CFD from mesh to plots in Prof. Kenji Takizawa's lab (<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>): Pointwise, IGA preprocessing, cluster runs, ParaView</li><li>I check my own runs. So far I've caught an under-resolved near-wall mesh, a CFL violation and a 200× viscosity mismatch</li><li>Hardware too: a logic-gate robot I wired and soldered, an Arduino pill dispenser, a MATLAB trajectory planner, Fusion 360 drawings</li><li>Korean (native), English (bilingual, TOEFL 112), Japanese (limited working); learning German (beginner)</li></ul></div>
       <div><h2>Best evidence</h2><ul><li><a href="#clark-y">Clark-Y through stall</a>: one 0°→60° rotating-mesh run; stall at ≈ 21°</li><li><a href="#pill-dispenser">Smart pill dispenser</a>: Arduino build with an optical pill check, redesigned before printing (in progress)</li><li><a href="#orifice-venturi">Orifice vs. Venturi</a>: first lab CFD, report in LaTeX + Python</li><li><a href="#counter-drone">Counter-drone proposal</a>: Division Commander's Commendation, 4th of 23 entries</li><li><a href="#lf-robot">Logic-gate robot</a>: 29 s for 3 laps, 3rd of 8</li><li><a href="#scara">SCARA planner</a>: MATLAB joint-space trajectory with continuous acceleration</li></ul></div>
       <div><h2>Beyond engineering</h2><ul><li>Football: LW / LAM for AKAONI, Waseda's Korean football club; big Messi fan</li><li>Band club VP and drummer</li><li>Maths and science tutor in three languages since 2025</li></ul></div>
       <div><h2>Also</h2><ul><li>TU Delft Aeronautical Engineering certificate, 87%</li><li>IB Diploma 40/45</li><li>Building toward a small solar UAV</li></ul></div>
