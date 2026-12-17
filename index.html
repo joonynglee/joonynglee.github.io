@@ -586,14 +586,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ul>
         <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="img/clark-y-velocity.mp4" poster="img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="Velocity field over the full 0 to 60 degree pitch-up"></video><div class="leg"><img class="lg" src="img/clark-y-legend-velocity.png" alt="Colour scale: velocity, 0 to 167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt"><b>Velocity field, 0° → 60°</b> The label under the video names the regime at each angle.</figcaption></figure>
         <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="img/clark-y-pressure.mp4" poster="img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="Pressure field over the full 0 to 60 degree pitch-up"></video><div class="leg"><img class="lg" src="img/clark-y-legend-pressure.png" alt="Colour scale: pressure, −30.0 to 4.4 kPa" width="669" height="173" loading="lazy"></div><figcaption class="capt"><b>Pressure field, same run</b> The vortex cores show up as ringed spots that roll off the airfoil and travel downstream as the angle of attack grows.</figcaption></figure>
-        <p>Two caveats. The airfoil pitches up at k ≈ 0.021, so stall can come later than in a static wind-tunnel test. The viscosity mismatch also puts the run at Re ≈ 7.8 × 10⁸ instead of about 3.9 × 10⁶.</p>
+        <p>Two caveats. The airfoil pitches up at k ≈ 0.021, so stall can come later than in a static wind-tunnel test. The viscosity mismatch also puts the run at Re ≈ 7.8 × 10⁸ instead of about 3.9 × 10⁶. I haven't checked these angles against wind-tunnel data yet.</p>
         <h2>What didn't work → what changed</h2>
         <ul>
           <li>The first run's near-wall cells were too coarse for the boundary layer → rebuilt the near-wall mesh.</li>
           <li>A time step of 0.01 broke the CFL limit → halved it to 0.005.</li>
         </ul>
-        <h2>Next</h2>
-        <p>Extract C<sub>L</sub>, C<sub>D</sub> and L/D from the force history, check near-wall resolution (y+), and compare with published wind-tunnel data.</p>
+        <h2>Takeaway and next</h2>
+        <p>Checking the input file against the real flight condition caught an error the flow plots alone would not have shown. Next, I want to extract C<sub>L</sub>, C<sub>D</sub> and L/D from the force history, check near-wall resolution (y+), and compare with published wind-tunnel data.</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>Date</dt><dd>Sep 2026 – ongoing</dd></div>
@@ -625,6 +625,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <div><b class="num">−4.8 kPa</b><span>lowest wake pressure, orifice</span></div>
           <div><b class="num">−1.2 kPa</b><span>lowest wake pressure, Venturi</span></div>
         </div>
+        <h2>Why</h2>
+        <p>This was the small project the lab gave me when I joined, as an introduction to CFD and to writing reports in LaTeX with Python.</p>
         <h2>What I did</h2>
         <ul>
           <li>Regenerated the isogeometric (IGA) meshes for both pipes with the lab's Python preprocessing scripts</li>
@@ -789,7 +791,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <div><b class="num">71 / 72</b><span>design checks passed (1 conditional)</span></div>
         </div>
         <h2>Why</h2>
-        <p>This is the final project for a course on C, PWM, motor drivers, sensors, interrupts and PID, and I picked the topic. People on several doses a day lose track of whether they've taken this one. Constraints: course-kit electronics only, USB 5 V power, printed parts under 175 mm, 2 doses a day for 7 days. My professor added one more: detect the pill itself and tell the user what to load.</p>
+        <p>This is my final project for Mechatronics Laboratory Advanced, on a topic I chose. People on several doses a day lose track of whether they've taken this one. Constraints: course-kit electronics only, USB 5 V power, printed parts under 175 mm, 2 doses a day for 7 days. My professor added one more: detect the pill itself and tell the user what to load.</p>
         <h2>How</h2>
         <figure class="big pic"><img src="img/pill-cad-parts.jpg" alt="Fusion 360 model of the five printed parts: outlet plate, 15-slot disc, drawer tray, sensor arm and dust cover" loading="lazy"><figcaption class="capt"><b>The five printed parts, Fusion 360</b> Outlet plate (L1), 15-slot disc (L2), drawer tray (L3), sensor arm (L4) and dust cover (L5). All fit a 175 mm bed and print without supports.</figcaption></figure>
         <ol>
@@ -892,9 +894,9 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>How I planned it</h2>
         <ul>
-          <li><b>Joint space, not Cartesian.</b> Solving IK only at A, B and C fixes the whole path before the robot moves and avoids solving IK at every step, where a singular pose could appear.</li>
-          <li><b>Quintic blends.</b> The lecture's LSPB profile has jumps in acceleration. I kept its constant-velocity middle and replaced each 0.5 s blend with a quintic that matches position and velocity and brings acceleration to zero at both ends.</li>
-          <li><b>Singularity.</b> det J = L₁L₂ sin θ₂, so the arm is singular only at θ₂ = 0° or 180°. The path stays between 90° and 120°, and limiting θ₂ ≥ 0° picks a single elbow solution.</li>
+          <li>I planned in joint space. Solving IK only at A, B and C fixes the whole path before the robot moves and avoids solving IK at every step, where a singular pose could appear.</li>
+          <li>The lecture's LSPB profile has jumps in acceleration, so I kept its constant-velocity middle and replaced each 0.5 s blend with a quintic that matches position and velocity and brings acceleration to zero at both ends.</li>
+          <li>det J = L₁L₂ sin θ₂, so the arm is singular only at θ₂ = 0° or 180°. The path stays between 90° and 120°, and limiting θ₂ ≥ 0° picks a single elbow solution.</li>
         </ul>
         <p>Third-party libraries weren't allowed, so the kinematics, blends and plots are my own MATLAB functions.</p>
         <h2>Results</h2>

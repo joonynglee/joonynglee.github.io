@@ -590,14 +590,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ul>
         <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 속도장"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="색 범례: 속도 0–167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt"><b>속도장, 0° → 60°</b> 영상 아래 라벨에 각도별 유동 영역이 표시됩니다.</figcaption></figure>
         <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 압력장"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-pressure.png" alt="색 범례: 압력 −30.0–4.4 kPa" width="669" height="173" loading="lazy"></div><figcaption class="capt"><b>압력장 (같은 해석)</b> 와류 중심은 고리 모양의 저압 점으로 나타나며, 받음각이 커질수록 익형에서 떨어져 하류로 이동합니다.</figcaption></figure>
-        <p>주의할 점이 두 가지 있습니다. 익형이 k ≈ 0.021로 피치업하므로 정적 풍동 시험보다 실속이 늦게 나타날 수 있습니다. 또 점성계수 차이 때문에 이 해석은 비행 조건(약 3.9 × 10⁶)이 아니라 Re ≈ 7.8 × 10⁸에 해당합니다.</p>
+        <p>주의할 점이 두 가지 있습니다. 익형이 k ≈ 0.021로 피치업하므로 정적 풍동 시험보다 실속이 늦게 나타날 수 있습니다. 또 점성계수 차이 때문에 이 해석은 비행 조건(약 3.9 × 10⁶)이 아니라 Re ≈ 7.8 × 10⁸에 해당합니다. 이 각도들은 아직 풍동 데이터와 비교하지 않았습니다.</p>
         <h2>문제와 개선</h2>
         <ul>
           <li>첫 해석의 벽면 근처 셀이 경계층을 해상하기에 너무 성김 → 벽면 근처 격자 재구축</li>
           <li>시간 간격 0.01에서 CFL 조건 위반 → 0.005로 절반 축소</li>
         </ul>
-        <h2>다음 단계</h2>
-        <p>공력 이력에서 C<sub>L</sub>, C<sub>D</sub>, L/D를 추출하고, 벽면 근처 해상도(y+)를 확인한 뒤 공개된 풍동 데이터와 비교할 계획입니다.</p>
+        <h2>교훈과 다음 단계</h2>
+        <p>입력 파일을 실제 비행 조건과 대조해 보니, 유동 그림만으로는 드러나지 않았을 오류가 잡혔습니다. 다음으로는 공력 이력에서 C<sub>L</sub>, C<sub>D</sub>, L/D를 추출하고, 벽면 근처 해상도(y+)를 확인한 뒤 공개된 풍동 데이터와 비교할 계획입니다.</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>기간</dt><dd>2026.09 – 진행 중</dd></div>
@@ -629,6 +629,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <div><b class="num">−4.8 kPa</b><span>후류 최저 압력, 오리피스</span></div>
           <div><b class="num">−1.2 kPa</b><span>후류 최저 압력, 벤투리</span></div>
         </div>
+        <h2>배경</h2>
+        <p>연구실에 들어가서 처음 받은 작은 과제로, CFD 입문과 Python을 곁들인 LaTeX 보고서 작성을 익히기 위한 것이었습니다.</p>
         <h2>담당 업무</h2>
         <ul>
           <li>연구실 Python 전처리 스크립트로 두 관의 아이소지오메트릭(IGA) 격자 재생성</li>
@@ -793,7 +795,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <div><b class="num">71 / 72</b><span>설계 검사 통과 (1개 조건부)</span></div>
         </div>
         <h2>배경</h2>
-        <p>C, PWM, 모터 드라이버, 센서, 인터럽트, PID를 배우는 수업의 최종 과제이고, 주제는 직접 골랐습니다. 하루에 약을 여러 번 먹는 사람은 이번 약을 먹었는지 헷갈리기 쉽습니다. 조건은 수업 키트 전자 부품만 사용, USB 5 V 전원, 출력 부품 175 mm 이하, 하루 2회 × 7일이었습니다. 교수님이 여기에 하나를 더하셨습니다. 약 자체를 감지하고, 무엇을 넣어야 하는지 사용자에게 알려 줄 것.</p>
+        <p>메카트로닉스 실험 심화 수업의 최종 과제이고, 주제는 직접 골랐습니다. 하루에 약을 여러 번 먹는 사람은 이번 약을 먹었는지 헷갈리기 쉽습니다. 조건은 수업 키트 전자 부품만 사용, USB 5 V 전원, 출력 부품 175 mm 이하, 하루 2회 × 7일이었습니다. 교수님이 여기에 하나를 더하셨습니다. 약 자체를 감지하고, 무엇을 넣어야 하는지 사용자에게 알려 줄 것.</p>
         <h2>방법</h2>
         <figure class="big pic"><img src="../img/pill-cad-parts.jpg" alt="Fusion 360으로 설계한 출력 부품 5개: 배출판, 15칸 회전판, 서랍 트레이, 센서 암, 먼지 덮개" loading="lazy"><figcaption class="capt"><b>출력 부품 5개, Fusion 360</b> 배출판(L1), 15칸 회전판(L2), 서랍 트레이(L3), 센서 암(L4), 먼지 덮개(L5). 모두 175 mm 베드에 들어가고 서포트 없이 출력됩니다.</figcaption></figure>
         <ol>
@@ -896,9 +898,9 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>계획 방법</h2>
         <ul>
-          <li><b>직교 좌표 공간이 아닌 관절 공간.</b> A, B, C에서만 IK를 풀면 로봇이 움직이기 전에 전체 경로가 정해지고, 매 스텝 IK를 풀다가 특이 자세에 빠질 일도 없습니다.</li>
-          <li><b>5차 다항식 블렌드.</b> 강의에서 배운 LSPB는 가속도가 불연속적으로 튑니다. 등속 중간 구간은 그대로 두고, 각 0.5 s 블렌드를 양 끝에서 위치·속도를 맞추고 가속도를 0으로 만드는 5차 다항식으로 바꿨습니다.</li>
-          <li><b>특이점.</b> det J = L₁L₂ sin θ₂이므로 특이점은 θ₂ = 0° 또는 180°뿐입니다. 경로는 90°–120° 사이에 머물고, θ₂ ≥ 0°로 제한해 팔꿈치 해를 하나로 정했습니다.</li>
+          <li>관절 공간에서 계획했습니다. A, B, C에서만 IK를 풀면 로봇이 움직이기 전에 전체 경로가 정해지고, 매 스텝 IK를 풀다가 특이 자세에 빠질 일도 없습니다.</li>
+          <li>강의에서 배운 LSPB는 가속도가 불연속적으로 튑니다. 등속 중간 구간은 그대로 두고, 각 0.5 s 블렌드를 양 끝에서 위치·속도를 맞추고 가속도를 0으로 만드는 5차 다항식으로 바꿨습니다.</li>
+          <li>det J = L₁L₂ sin θ₂이므로 특이점은 θ₂ = 0° 또는 180°뿐입니다. 경로는 90°–120° 사이에 머물고, θ₂ ≥ 0°로 제한해 팔꿈치 해를 하나로 정했습니다.</li>
         </ul>
         <p>외부 라이브러리 사용이 허용되지 않아, 기구학, 블렌드, 그래프는 모두 직접 작성한 MATLAB 함수입니다.</p>
         <h2>결과</h2>
