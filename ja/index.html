@@ -168,7 +168,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <section class="top">
     <div>
       <div class="id"><img src="../img/portrait.jpg" alt="イ・ジュンヨンのポートレート" width="96" height="96"><div><h1><span class="jn">イ・ジュンヨン</span><span class="ne" lang="en">Joonyoung Lee</span></h1></div></div>
-      <p class="role lead">早稲田大学で機械工学を学んでいます。</p><ul class="ql rq"><li><b>研究：</b>滝沢研二教授の流体構造連成（FSI）解析の研究室で、メッシュ作成から結果の評価まで流体シミュレーション（CFD）を一貫して担当</li><li><b>授業：</b>ロボットの製作とプログラミング</li><li><b>希望：</b>機械・航空宇宙分野のR&amp;Dインターンシップ（ハードウェア・シミュレーションの両面）</li></ul>
+      <p class="role lead">早稲田大学で機械工学を学んでいます。</p><ul class="ql rq"><li><b>研究：</b>滝沢研二教授の研究室（流体構造連成解析）で、メッシュ作成から結果の分析までCFDを一貫して担当</li><li><b>授業：</b>ロボットの設計・製作とプログラミング</li><li><b>希望：</b>機械・航空宇宙分野のR&amp;Dインターンシップ（ハードウェア・シミュレーションの両面）</li></ul>
       <div class="cta">
         <a class="btn fill" href="#work">プロジェクトを見る</a>
         <a class="btn" href="https://www.linkedin.com/in/joonyoung-lee-mechaero/" target="_blank" rel="noopener">LinkedIn</a>
@@ -183,7 +183,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <div><span>卒業予定</span><b class="num">2028年9月</b></div>
       <div><span>研究</span><b><a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>（<a href="https://scholar.google.com/citations?user=yP6hAUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">滝沢研二</a>教授）</b></div>
       <div><span>研究分野</span><b>CFD・移動メッシュ・IGA</b></div>
-      <div class="wide"><span>言語</span><ul class="ql"><li>韓国語：ネイティブ</li><li>英語：バイリンガル（TOEFL 112）</li><li>日本語：業務上の基本的なやり取りが可能</li><li>ドイツ語：初級、学習中</li></ul></div>
+      <div class="wide"><span>言語</span><ul class="ql"><li>韓国語：ネイティブ</li><li>英語：バイリンガル（TOEFL 112）</li><li>日本語：業務上の基本的なやり取りが可能</li><li>ドイツ語：初級</li></ul></div>
     </div>
   </section>
 </div>
@@ -205,7 +205,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <canvas id="field"></canvas><canvas id="parts"></canvas><svg id="ov" aria-hidden="true"></svg>
     <div class="lbl">ポテンシャル流れ · ジューコフスキー翼 · α = <span id="aval">6</span>° · クッタ条件</div>
   </div>
-  <div class="vnote"><span>解析解からブラウザ上でリアルタイムに計算しています。色 = 速度 |u|/U∞、線 = 流線。研究室のデータではなくイメージです。研究室でのCFDは下にあります。</span><span><button id="am" type="button">α −2°</button> <button id="ap" type="button">α +2°</button></span></div>
+  <div class="vnote"><span>解析解からブラウザ上でリアルタイムに計算しています。色 = 速度 |u|/U∞、線 = 流線。研究室のデータではなくイメージです。研究室での解析結果は、以下のプロジェクトでご覧いただけます。</span><span><button id="am" type="button">α −2°</button> <button id="ap" type="button">α +2°</button></span></div>
 </div>
 
 <style>
@@ -242,14 +242,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="work">
-  <div class="shead"><h2>主なプロジェクト</h2><ul class="ql"><li><b>5件：</b>研究室のCFD研究2件、コンペの提案書1件、ハードウェア製作2件（1件は進行中）</li><li><b>各ページの構成：</b>結果 → 手法 → 自分の担当 → 改善した点</li></ul></div>
+  <div class="shead"><h2>主なプロジェクト</h2><ul class="ql"><li><b>5件：</b>研究室のCFD研究2件、コンペの提案書1件、ハードウェア製作2件（1件は進行中）</li></ul></div>
 
   <article class="sheet">
     <a class="sfig" href="#clark-y"><img class="ph" src="../img/clark-y-deep-stall.jpg" alt="深い失速状態のClark-Y翼型まわりの速度場。下流へ渦が放出されている" loading="lazy"><span class="cap">図1 · 深い失速状態のClark-Yの速度場（ParaView）</span></a>
     <div>
       <div class="kind">研究 · 滝沢研究室 · 2026年9月 – 進行中</div>
       <h3><a class="tl" href="#clark-y">Clark-Y翼型の失速過程を追う</a></h3>
-      <p>メッシュを自作し、Clark-Yを0°から60°までピッチングさせる回転メッシュCFDを実行しました。付着流れから深い失速までを、1回の計算で追っています。</p>
+      <p>Pointwiseでメッシュを作成し、Clark-Yを0°から60°までピッチングさせる回転メッシュCFDを実行しました。付着流れから深い失速までを、1回の計算で追っています。</p>
       <div class="spec">
         <div><b>≈ 21°</b><span>失速角（ピッチアップ時）</span></div>
         <div><b>計算1回</b><span>固定迎角5ケースの代わりに</span></div>
@@ -264,8 +264,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <a class="sfig" href="#pill-dispenser"><img class="ph" src="../img/pill-render.jpg" alt="完成した薬ディスペンサーのレンダー：前面にLCD、状態LED、ボタン、引き出しトレイがある箱と、上部の黒い排出プレート、カバー、白いセンサーアーム" loading="lazy"><span class="cap">図2 · 完成予想図（CAD寸法から作成したレンダー）</span></a>
     <div>
       <div class="kind">授業課題 · メカトロニクス実験（Advanced） · 2026年11月 – 進行中</div>
-      <h3><a class="tl" href="#pill-dispenser">装填確認機能付きスマート薬ディスペンサー</a></h3>
-      <p>ゼロから自分で設計したArduino製ディスペンサーです。ステッピングモータで回る15スロットの回転盤が決まった時刻に薬を出し、LEDとフォトレジスタが次のスロットが空でないかを確かめます。最初のセンサー配置ではうまくいかないとシミュレーションで分かったので、印刷前に設計し直しました。</p>
+      <h3><a class="tl" href="#pill-dispenser">光学式の薬検知を備えたスマート薬ディスペンサー</a></h3>
+      <p>Arduinoを用いた15スロットの薬ディスペンサーを設計しました。ステッピングモータで回る回転盤が決まった時刻に薬を出し、LEDとフォトレジスタが次のスロットに薬があるかを確かめます。最初のセンサー配置では空のスロットと薬の入ったスロットを区別できないとシミュレーションで分かったため、印刷前に反射光方式へ切り替えました。</p>
       <div class="spec">
         <div><b>0 / 1,000</b><span>シミュレーション週のうち空スロット排出</span></div>
         <div><b>7枚</b><span>A3図面、Fusion 360</span></div>
@@ -282,7 +282,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <p>メッシュ作成からLaTeXレポートまで、研究室で初めて取り組んだシミュレーションです。オリフィスの鋭いエッジから出た渦は下流の管全体に広がり、ベンチュリではスロート付近にとどまりました。</p>
       <div class="spec">
         <div><b>1.85 × 10⁵</b><span>レイノルズ数</span></div>
-        <div><b>≈ 4×</b><span>浅い圧力低下（ベンチュリ）</span></div>
+        <div><b>−4.8 / −1.2</b><span>kPa、後流の最低ゲージ圧（オリフィス／ベンチュリ）</span></div>
       </div>
       <p class="tags"><span>スキル</span> CFDの基礎、IGA、ParaView、Python、LaTeX</p>
       <a class="open" href="#orifice-venturi">詳しく見る →</a>
@@ -293,8 +293,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <a class="sfig" href="#counter-drone"><span class="art" data-art="chain"></span><span class="cap">図4 · システム構想</span></a>
     <div>
       <div class="kind">軍の技術コンテスト · 韓国陸軍第5軍団 · 2024</div>
-      <h3><a class="tl" href="#counter-drone">非物理的な対ドローン構想</a></h3>
-      <p>新兵教育隊の同期の助教と2人で、IMUとフライトコントローラ間のバスにEMIを注入して小型ドローンを無力化する提案書を書きました。NDSS 2023の研究をもとに、どこまで通用するかも検討しています。</p>
+      <h3><a class="tl" href="#counter-drone">EMIを用いた対ドローン構想</a></h3>
+      <p>新兵教育隊の同期の助教と2人で、IMUとフライトコントローラ間のバスにEMIを注入して小型ドローンを無力化する提案書を書きました。NDSS 2023の研究をもとに、提案手法の適用範囲と限界も検討しました。</p>
       <div class="spec">
         <div><b>4位</b><span>努力賞（1〜3位に次ぐ賞）</span></div>
         <div><b>師団長賞</b><span>第5歩兵師団</span></div>
@@ -435,7 +435,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="skills">
-  <div class="shead"><h2>スキルとその根拠</h2><p>ツールごとに、実際に何をしたのか、どこで確認できるのかを添えています。</p></div>
+  <div class="shead"><h2>技術・ツールの活用例</h2><p>ツールごとに、何をしたのか、どこで確認できるのかを添えています。</p></div>
   <div class="tw2"><table class="ev">
     <thead><tr><th>ツール・スキル</th><th>実際にやったこと</th><th>根拠</th></tr></thead>
     <tbody>
@@ -480,7 +480,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="cv">
-  <div class="shead"><h2>CV</h2><p>インターンシップの応募時に実際に送っている、1ページのCVです。最終更新：2026年12月。</p></div>
+  <div class="shead"><h2>CV</h2><p>1ページのCVです。最終更新：2026年12月。</p></div>
   <div class="cvw">
     <a class="cvp" href="../cv/Joonyoung_Lee_CV.pdf?v=20261218b" target="_blank" rel="noopener" aria-label="CVをPDFで開く"><img src="../img/cv-preview.jpg?v=20261218b" alt="イ・ジュンヨンの1ページCVのプレビュー" loading="lazy" width="1020" height="1320"></a>
     <div class="cvs">
@@ -559,7 +559,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <div class="body">
         <figure class="big pic"><img src="../img/clark-y-deep-stall.jpg" alt="深い失速状態のClark-Y翼型まわりの速度場"><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="カラースケール：速度 0〜167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt">深い失速での速度の大きさ：ピッチングする翼から大きな渦が放出され、下流へ運ばれていきます。中間発表で使ったParaViewの出力です。</figcaption></figure>
         <div class="big"><div class="fig" id="regime"><svg id="af"></svg></div><p class="capt">迎角ごとに私が分類した流れの領域です。いずれも動的失速での角度です（無次元角速度 k ≈ 0.021）。翼型は標準のClark-Y座標から描いています。</p></div>
-        <p>メッシュを自作し、0°から60°まで連続的にピッチングするClark-Y翼型の2次元非圧縮性流れを解析しました。回転する内側メッシュをスリップ界面で固定の外側メッシュとつなぎ、予定していた固定迎角5ケースを1回の計算に置き換え、約21°で失速する様子を捉えました。</p>
+        <p>メッシュを自作し、0°から60°まで連続的にピッチングするClark-Y翼型の2次元非圧縮性流れを解析しました。回転する内側メッシュをスリップ界面で固定の外側メッシュとつなぎ、予定していた固定迎角5ケースを1回の計算に置き換えました。このピッチアップ計算では、迎角約21°で剥離が前縁まで達し、失速が生じました。</p>
         <div class="kn">
           <div><b class="num">≈ 21°</b><span>ピッチアップ中の失速</span></div>
           <div><b class="num">≈ 15° / 26°</b><span>剥離開始 / 深い失速</span></div>
@@ -576,12 +576,12 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="../img/clark-y-mesh-rotating-region.jpg" alt="翼まわりに円形の回転領域をもつ構造格子" loading="lazy"><span>回転領域とスリップ界面</span></div><div><img src="../img/clark-y-mesh-near-wall.jpg" alt="Clark-Y翼型まわりの構造格子の拡大" loading="lazy"><span>翼の近傍</span></div></div><figcaption class="capt">Pointwiseで作成したメッシュ。左：翼とともに回転する円形領域と、それにつながる固定の外側メッシュ。右：壁面と後流に沿って集中させたセル。</figcaption></figure>
         <figure class="big pic vid"><video data-rate="6" data-max="60" src="../img/clark-y-mesh-rotation.mp4" poster="../img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="翼をピッチアップさせる回転メッシュ"></video><figcaption class="capt"><b>回転メッシュの動き</b>円形の内側領域は翼とともに回転し、外側メッシュは固定されたままです。両者はスライディング界面で接しているので、壁面まわりのセルが歪むことはありません。</figcaption></figure>
-        <h2>自分の担当</h2>
+        <h2>担当範囲</h2>
         <ul>
-          <li>スライディング界面のトポロジーは先輩のスケッチに従い、Pointwiseのメッシュを作成</li>
+          <li>研究室の先輩のスケッチを参考にスライディング界面のトポロジーを決め、Pointwiseでメッシュを作成</li>
           <li>メッシュ変換パイプラインの実行とソルバの設定</li>
           <li>研究室のクラスタで5,000ステップの計算を実行し、ParaViewで後処理</li>
-          <li>入力ファイルと照合し、計算の粘性係数が飛行条件の空気と200倍ずれていることを特定</li>
+          <li>入力ファイルを飛行条件と照合し、計算の粘性係数が実際の空気より200倍小さく設定されていることを特定</li>
         </ul>
         <h2>結果</h2>
         <ul>
@@ -593,7 +593,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の速度場"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="カラースケール：速度 0〜167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt"><b>速度場、0° → 60°</b>動画の下のラベルに、各迎角での流れの領域を表示しています。</figcaption></figure>
         <figure class="big pic vid"><video data-rate="1.5" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の圧力場"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-pressure.png" alt="カラースケール：圧力 −30.0〜4.4 kPa" width="669" height="173" loading="lazy"></div><figcaption class="capt"><b>圧力場（同じ計算）</b>渦核はリング状の斑点として現れ、迎角が大きくなるにつれて翼から巻き離れ、下流へ移動していきます。</figcaption></figure>
         <p>注意点が2つあります。翼はk ≈ 0.021でピッチアップしているため、静的な風洞試験より失速が遅れて現れることがあります。また粘性係数のずれにより、この計算は飛行条件の約3.9 × 10⁶ではなくRe ≈ 7.8 × 10⁸に相当します。これらの角度は、まだ風洞データと比較していません。</p>
-        <h2>うまくいかなかったこと → 変えたこと</h2>
+        <h2>課題と改善策</h2>
         <ul>
           <li>最初の計算では壁面近傍のセルが境界層に対して粗すぎた → 壁面近傍のメッシュを作り直した。</li>
           <li>タイムステップ0.01ではCFL条件を満たせなかった → 半分の0.005にした。</li>
@@ -618,14 +618,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv" data-view="orifice-venturi" hidden>
   <div class="pband"><div class="w">
     <a class="back" href="#work">← プロジェクト一覧</a>
-    <h1>オリフィスとベンチュリ：研究室で初めてのCFD研究</h1>
+    <h1>オリフィスとベンチュリ：後流の流れと圧力の比較</h1>
     <p class="tl">研究室の導入課題として、古典的な内部流れの問題を題材に、メッシュからソルバ、LaTeXレポートまでの一連の流れをひと通り経験しました。</p>
   </div></div>
   <div class="w">
     <div class="pg">
       <div class="body">
         <figure class="big pic"><img src="../img/orifice-venturi-velocity-full.jpg" alt="t = 10 sにおけるオリフィス管（上）とベンチュリ管（下）全体の速度の大きさ"><div class="leg"><img class="lg" src="../img/orifice-venturi-legend-velocity.png" alt="カラースケール：速度 0〜50 m/s（両管共通）" width="640" height="180" loading="lazy"></div><figcaption class="capt">t = 10 sの速度の大きさ（同じ0〜50 m/sのカラースケール）：オリフィス（上）、ベンチュリ（下）、流れは左から右。オリフィスの後流は管全体に広がり、ベンチュリの乱れはスロート付近にとどまります。</figcaption></figure>
-        <p>同じ寸法のオリフィス管とベンチュリ管を流れる空気について2次元非圧縮性の解析を行い、両者を比較しました。オリフィスの鋭いエッジから放出された渦は、下流の管全体に広がりました。一方、スロートに丸みのあるベンチュリでは渦はスロート付近にとどまり、圧力低下の深さも約4分の1でした。</p>
+        <p>同じ寸法のオリフィス管とベンチュリ管を流れる空気について2次元非圧縮性の解析を行い、両者を比較しました。オリフィスの鋭いエッジから放出された渦は、下流の管全体に広がりました。一方、スロートに丸みのあるベンチュリでは渦はスロート付近にとどまり、後流の最低ゲージ圧もオリフィスの−4.8 kPaに対して−1.2 kPaにとどまりました。</p>
         <div class="kn">
           <div><b class="num">Re ≈ 1.85 × 10⁵</b><span>20 °Cの空気、U = 20 m/s、D = 140 mm</span></div>
           <div><b class="num">−4.8 kPa</b><span>後流の最低圧力（オリフィス）</span></div>
@@ -633,7 +633,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>背景</h2>
         <p>研究室に入って最初に与えられた小さな課題で、CFDの入門と、Pythonを組み合わせたLaTeXでのレポート作成を身につけるためのものでした。</p>
-        <h2>やったこと</h2>
+        <h2>取り組んだこと</h2>
         <ul>
           <li>研究室のPython前処理スクリプトで、両方の管のアイソジオメトリック（IGA）メッシュを再生成</li>
           <li>同一条件（すべりなし壁面、速度流入、圧力流出）で2つの非定常計算を実行</li>
@@ -644,7 +644,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <figure class="big pic pair"><div class="pp"><div><img src="../img/orifice-mesh-throat.jpg" alt="鋭いエッジをもつオリフィス板まわりのメッシュ" loading="lazy"><span>オリフィスのスロート</span></div><div><img src="../img/venturi-mesh-throat.jpg" alt="丸みのあるベンチュリのスロートまわりのメッシュ" loading="lazy"><span>ベンチュリのスロート</span></div></div><figcaption class="capt">スロート付近のIGAメッシュ。形状が最も急に変わる箇所、つまりオリフィスの鋭いエッジとベンチュリの曲面壁を最も細かくしています。</figcaption></figure>
         <h2>学んだこと</h2>
         <ul>
-          <li>研究用CFDのパイプラインが実際にどう回るか：メッシュ、ソルバ設定、生の出力、そして物理的に意味のあるプロットまで</li>
+          <li>研究用CFDの一連の流れ：メッシュ、ソルバ設定、生の出力から、物理的に意味のあるプロットまで</li>
           <li>速度と圧力をあわせて読むこと：低圧の点は渦核の位置にあり、鋭いエッジでの剥離が、オリフィスの圧力損失がベンチュリより大きい理由を説明している</li>
           <li>再現できるレポートの作り方：図表は手で写した数値ではなく、Pythonから直接生成</li>
         </ul>
@@ -666,14 +666,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv" data-view="counter-drone" hidden>
   <div class="pband"><div class="w">
     <a class="back" href="#work">← プロジェクト一覧</a>
-    <h1>非物理的な対ドローン構想：センサ・フライトコントローラ間リンクへのEMI</h1>
-    <p class="tl">兵役中に共同で書いた対ドローン（counter-UAS）の提案です。無線リンクではなく、ドローン内部のセンサバスを乱して小型ドローンを落とします。</p>
+    <h1>EMIを用いた対ドローン構想：センサ・フライトコントローラ間リンクへの干渉</h1>
+    <p class="tl">兵役中に、公開された研究をもとに共同で書いた対ドローン（counter-UAS）の提案です。無線リンクではなく、ドローン内部のセンサバスを乱して小型ドローンを無力化する方式を提案し、23件中4位で師団長賞を受賞しました。</p>
   </div></div>
   <div class="w">
     <div class="pg">
       <div class="body">
         <div class="big"><span class="art" data-art="chain"></span><p class="capt">システム構想：探知 → 識別の確認 → センサバスを通じた無力化 → 評価。</p></div>
-        <p>新兵教育隊の同期の助教と2人で、ドローンのIMUとフライトコントローラをつなぐ有線リンクに電磁干渉（EMI）を注入する移動式システムを提案しました。GNSSをジャミングしたり撃墜したりせずに、姿勢制御を崩す方式です。土台は査読付きのKAISTの研究（NDSS 2023）です。23件中4位で師団長賞を受賞し、将校・下士官のチームが並ぶ中で唯一の兵士だけのチームでした。</p>
+        <p>新兵教育隊の同期の助教と2人で、ドローンのIMUとフライトコントローラをつなぐ有線リンクに電磁干渉（EMI）を注入する移動式システムを提案しました。GNSSをジャミングしたり撃墜したりせずに、姿勢制御を崩すことを狙いました。土台は査読付きのKAISTの研究（NDSS 2023）です。23件中4位で師団長賞を受賞し、将校・下士官のチームが並ぶ中で唯一の兵士だけのチームでした。</p>
         <div class="kn">
           <div><b class="num">23件中4位</b><span>師団予選の応募作（1〜3位に次ぐ努力賞）</span></div>
           <div><b class="num">~150–310 kW</b><span>100 mで必要な推定出力。私たちが指摘した主な限界</span></div>
@@ -686,8 +686,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>レーダー、EO/IR、レーザー測距儀で探知し、交戦前にPTZカメラで目標を確認します。指向性のEMI放射装置で無力化し、未知の基板や電波の放射が認められない地域は迎撃ドローンが受け持ちます。</li>
           <li>実現可能性の検討では、実測値、シミュレーション値、外挿値を区別し、距離に応じて必要な出力がどう増えるかを追いました。</li>
         </ol>
-        <h2>自分の担当</h2>
-        <p>提案書は2人で調査・執筆したため、以下はすべて共同作業です。</p>
+        <h2>担当範囲</h2>
+        <p>調査と執筆はすべてチームメイトと共同で行いました。</p>
         <ul>
           <li>運用中の対ドローンシステムを調べ、空白（自律飛行ドローンへの対応、付随的被害の少なさ）を特定</li>
           <li>NDSS 2023の研究成果を、探知・識別・予備手段を備えたシステム構想に発展</li>
@@ -697,7 +697,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <p>この方式は報告されているEMP/HPEMシステムよりはるかに小さい出力で済みますが、実験室でも市販のフライトコントローラには0.1〜0.5 mの距離で10〜100 Wが必要でした。100 m先のドローンには数百kW級の送信機が要るため、現実的な最初の用途は近距離の防護です。ハードウェアは製作しておらず、数値はすべて原論文に基づいています。</p>
         <figure class="big pic cert"><img src="../img/counter-drone-award-certificate.jpg" alt="2024年8月1日付、韓国陸軍第5歩兵師団長名義の賞状" loading="lazy"><figcaption><b>賞状</b>師団予選、テーマ「移動式多機能アンチドローンシステムの開発」、2024年8月1日付の第5歩兵師団長賞（努力賞）。<span>師団長の氏名と公印は、セキュリティ上の理由で黒塗りにしています。</span></figcaption></figure>
         <h2>まとめと次のステップ</h2>
-        <p>攻撃手法そのものは簡単な部分でした。実際に配備できるかどうかは、探知、識別、遠距離での出力で決まります。次に進むなら、基板ごとのEMI脆弱性データベース、シールドルームでの出力と距離の測定、そして許可を得たうえでの屋外試験です。</p>
+        <p>実現可能性を検討した結果、探知・識別に加えて、遠距離で必要となる出力が配備の主な制約だと分かりました。次に進むなら、基板ごとのEMI脆弱性データベース、シールドルームでの出力と距離の測定、そして許可を得たうえでの屋外試験です。</p>
         <p class="ref">J. Jang, M. Cho, J. Kim, D. Kim, Y. Kim, "Paralyzing Drones via EMI Signal Injection on Sensory Communication Channels," NDSS 2023. <a href="https://doi.org/10.14722/ndss.2023.24616">doi:10.14722/ndss.2023.24616</a></p>
       </div>
       <aside class="facts"><dl>
@@ -722,7 +722,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big cert hero"><img src="../img/lf-robot-finished.jpg" alt="完成したライントレーサー"><figcaption><b>完成したロボット</b>前面プレートに電池ボックス、前脚にIRセンサ、後方に駆動輪。<span>上のハートは、面ファスナーを飾りとして形づくったものです。</span></figcaption></figure>
+        <figure class="big cert hero"><img src="../img/lf-robot-finished.jpg" alt="完成したライントレーサー"><figcaption><b>完成したロボット</b>前面プレートに電池ボックス、前脚にIRセンサ、後方に駆動輪。</figcaption></figure>
         <p>マイコンを使わず、IRセンサ2個、NANDゲート4個、MOSFETのモータスイッチでライントレーサーを作りました。1ビットのメモリ（S-Rラッチ）を加えると、ラインを見失うたびに止まっていたロボットが完走できるようになり、高速なギアボックスとPWMによる速度調整で3周29秒、8人中3位を記録しました。</p>
         <div class="kn">
           <div><b class="num">29 s</b><span>3周、8人中3位</span></div>
@@ -747,21 +747,21 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>前方にIR反射型センサ2個（TCRT5000ベース）を付け、それぞれのしきい値をトリマで調整しました。</li>
           <li>74HC00を、2つのインバータと、どちらのモータを回すかを決めるS-Rラッチとして配線しました。</li>
           <li>各モータは、フライバックダイオード付きのローサイドMOSFETでスイッチングします。</li>
-          <li>KiCadで自分で設計した555タイマーのPWM基板が、モータの平均電圧を決めます。</li>
+          <li>KiCadを使って設計した555タイマーのPWM基板が、モータの平均電圧を決めます。</li>
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-robot-logic-stage.jpg" alt="ロボットのシャーシ上のブレッドボード。論理IC、MOSFET 2個、LED 2個" loading="lazy"><span>論理回路部</span></div><div><img src="../img/lf-robot-underside.jpg" alt="ダブルギアボックス、モータ2個、IRセンサ2個が見えるロボットの裏面" loading="lazy"><span>裏面</span></div></div><figcaption class="capt">製作途中の様子。左：中央に74HC00、各モータ用のMOSFETドライバと状態表示LEDを載せたブレッドボード。右：裏面。後方にダブルギアボックスとモータ、前方にIRセンサ、その間にスライド式のスキッド。</figcaption></figure>
-        <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-pwm-board-front.jpg" alt="555タイマーIC、青い半固定抵抗2個、スライドスイッチを実装したPWM基板" loading="lazy"><span>部品面</span></div><div><img src="../img/lf-pwm-board-back.jpg" alt="PWM基板のはんだ面" loading="lazy"><span>はんだ面</span></div></div><figcaption class="capt">KiCadで設計し、手作業ではんだ付けしたPWM基板。左：555タイマー、周波数とデューティ比を調整する半固定抵抗2個、切替スイッチ。右：はんだ面。はんだ付けはすべて自分で行いました。</figcaption></figure>
-        <h2>自分の担当</h2>
+        <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-pwm-board-front.jpg" alt="555タイマーIC、青い半固定抵抗2個、スライドスイッチを実装したPWM基板" loading="lazy"><span>部品面</span></div><div><img src="../img/lf-pwm-board-back.jpg" alt="PWM基板のはんだ面" loading="lazy"><span>はんだ面</span></div></div><figcaption class="capt">KiCadで設計し、手作業ではんだ付けしたPWM基板。左：555タイマー、周波数とデューティ比を調整する半固定抵抗2個、切替スイッチ。右：はんだ面。</figcaption></figure>
+        <h2>担当範囲</h2>
         <ul>
           <li>シャーシとギアボックスを組み立て、センサを取り付けて調整</li>
           <li>回路図と照らし合わせて論理回路とMOSFETドライバ段を配線・デバッグ</li>
           <li>PWM基板を設計・はんだ付けし、ギア比、デューティ比、センサ位置を調整</li>
         </ul>
-        <h2>うまくいかなかったこと → 変えたこと</h2>
+        <h2>課題と改善策</h2>
         <ul>
           <li><b>ラインを見失うと停止（LF2）。</b>両センサが白の上にあると、どちらに曲がるか判断できなかった → 最後にラインを検出した側を記憶するS-Rラッチを追加。</li>
           <li><b>カーブで速すぎる。</b>車輪速度が3倍になると修正が追いつかなかった → 高速なギアボックスはそのままに、PWMでモータ電圧を下げた。</li>
-          <li><b>前方に置いた電池（後から気づいた点）。</b>重さがスライド式スキッドにかかり摩擦が増える → 次は駆動軸寄りに移す。検証していないため、ラップタイムの改善は主張しません。</li>
+          <li><b>前方に置いた電池（後から気づいた点）。</b>重さがスライド式スキッドにかかり摩擦が増える → 次は駆動軸寄りに移し、ラップタイムへの影響を確かめる予定。</li>
         </ul>
         <h2>まとめ</h2>
         <p>どんな速度向上よりも、1ビットのメモリのほうが重要でした。これがないと完走すらできず、入れてからは残りがチューニングの問題になりました。</p>
@@ -783,8 +783,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv" data-view="pill-dispenser" hidden>
   <div class="pband"><div class="w">
     <a class="back" href="#work">← プロジェクト一覧</a>
-    <h1>2段階の装填確認機能付きスマート薬ディスペンサー</h1>
-    <p class="tl">決まった時刻に1回分ずつ薬を出し、各スロットに薬があるかを確かめ、薬が取り出されるまで通知を続けるArduino製ディスペンサーです。設計と図面は完了し、現在製作中です。</p>
+    <h1>光学式の薬検知を備えたスマート薬ディスペンサー</h1>
+    <p class="tl">決まった時刻に1回分ずつ薬を出し、各スロットに薬があるかを確かめ、トレイが引き出されるまで通知を続ける、Arduinoを用いたディスペンサーです。設計と図面は完了し、現在製作中です。</p>
   </div></div>
   <div class="w">
     <div class="pg">
@@ -793,7 +793,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <p>決まった時刻に1回分の薬を引き出しトレイへ落とし、トレイが引き出されるまで通知を続ける15スロットの回転式ディスペンサーを設計しました。LEDとフォトレジスタが次のスロットに薬があるかを確認します。最初のセンサー配置では空と薬入りを区別できないとシミュレーションで分かり、部品を印刷する前に設計し直しました。</p>
         <div class="kn">
           <div><b class="num">1.77 vs 1.17</b><span>反射光の比、薬あり vs 空スロット（しきい値1.50）、シミュレーション</span></div>
-          <div><b class="num">1,000週で0回</b><span>空スロットからの排出。実際のファームウェアで実行</span></div>
+          <div><b class="num">0 / 1,000週</b><span>空スロットからの排出。実際のファームウェアを用いたシミュレーション</span></div>
           <div><b class="num">71 / 72</b><span>設計チェックに合格（1件は条件付き）、シミュレーション</span></div>
         </div>
         <h2>背景</h2>
@@ -802,21 +802,21 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <figure class="big pic"><img src="../img/pill-cad-parts.jpg" alt="Fusion 360で設計した5つの印刷部品：排出プレート、15スロットの回転盤、引き出しトレイ、センサーアーム、防塵カバー" loading="lazy"><figcaption class="capt"><b>5つの印刷部品、Fusion 360</b> 排出プレート（L1）、15スロットの回転盤（L2）、引き出しトレイ（L3）、センサーアーム（L4）、防塵カバー（L5）。すべて175 mmのベッドに収まり、サポートなしで印刷できます。</figcaption></figure>
         <ol>
           <li>ステッピングモータが回転盤を1回24°ずつ回します。23°の排出口はスロットより少し狭いため、真上のスロットだけが開き、薬はトレイへまっすぐ落ちます。</li>
-          <li>白色LEDとフォトレジスタが、黒い回転盤の次のスロットを上からのぞきます。LED点灯時の値から消灯時の値を引いて室内光を除き、キャリブレーションした指数と3回測定の中央値で判定します。</li>
-          <li>トレイを引き出すと床面のフォトレジスタに光が当たり、「服用済み」と記録されます。</li>
+          <li>回転盤の上に置いた白色LEDとフォトレジスタで、黒い回転盤の次のスロットからの反射光を測ります。LED点灯時の値から消灯時の値を引いて室内光を除き、キャリブレーションした指数と3回測定の中央値で判定します。</li>
+          <li>トレイを引き出すと床面のフォトレジスタに光が当たり、ファームウェアが「服用済み」と記録します。</li>
           <li>ファームウェアはmillis()ベースのノンブロッキングなステートマシン（8状態）です。絶対ステップの目標値と一方向の回転で、スロット位置がずれません。</li>
           <li>印刷の前に、AIの支援を受けたシミュレーションで寸法・センサー配置・ファームウェアを検証し、A3図面7枚を描きました。</li>
         </ol>
         <figure class="big pic"><img src="../img/pill-drawing-assembly.jpg" alt="図面1/7：平面図、正面図、断面A-A、部品表を含む組立図" loading="lazy"><figcaption class="capt"><b>図面1/7：組立図</b> 第三角法。クリックで拡大できます。<a href="../docs/pill-dispenser-drawings-revC.pdf" target="_blank" rel="noopener">図面一式 Rev C（PDF）</a></figcaption></figure>
-        <h2>自分の担当</h2>
+        <h2>担当範囲</h2>
         <ul>
-          <li>教員が求めた装填確認を含め、コンセプトと要求仕様を決定</li>
+          <li>教員が求めた薬の検知を含め、コンセプトと要求仕様を決定</li>
           <li>Fusion 360で5つの印刷部品をすべて設計し、図面を作成</li>
           <li>Arduinoのファームウェアを作成：ステートマシン、センシング、キャリブレーション、通知</li>
           <li>AIの支援を受けたシミュレーションで設計を検証し、結果をもとに再設計</li>
           <li>部品の印刷と組立（進行中）</li>
         </ul>
-        <h2>うまくいかなかった点 → 改善</h2>
+        <h2>課題と改善策</h2>
         <ul>
           <li><b>下から影を見る方式は失敗。</b>空と薬入りのスロットの値が重なりました（余裕 −0.48）。上から反射光を見る方式に変え、スロットの壁が光を反射しないよう回転盤を黒にしました。</li>
           <li><b>薬がスロット内のどこにでも止まる。</b>回転盤の中央（Ø64）を塞いで薬がセンサーの下に収まるようにし、最も低かった判定値が1.48から1.77に上がりました。</li>
@@ -824,15 +824,15 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ul>
         <h2>製作の進捗</h2>
         <figure class="big pic"><img src="../img/pill-build-l1-printed.jpg" alt="印刷したL1排出プレートと、円形の回転盤を印刷中のBambu Lab A1 miniプリンター" loading="lazy"><figcaption class="capt"><b>最初に印刷した部品、2026年12月</b> 手前がL1排出プレート、奥ではL2回転盤を印刷中です。</figcaption></figure>
-        <p>次は実物でのベンチテストです。照明のオンとオフで装填判定140回、排出50回、トレイ30回を試し、結果をここに追加します。</p>
+        <p>次は実物でのベンチテストです。照明のオンとオフで薬の検知判定140回、排出50回、トレイ30回を試す予定です。</p>
         <h2>まとめ</h2>
-        <p>印刷前にセンサーをシミュレーションしたことで、実物なら失敗していた配置を事前に外せました。</p>
+        <p>印刷前にセンサーをシミュレーションしたことで、空のスロットと薬の入ったスロットを区別できない配置を、印刷し直す前に見つけられました。</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>時期</dt><dd>2026年11月 – 進行中</dd></div>
         <div><dt>種別</dt><dd>授業課題、メカトロニクス実験（Advanced）、早稲田</dd></div>
         <div><dt>体制</dt><dd>個人</dd></div>
-        <div><dt>担当</dt><dd>コンセプト、CAD、ファームウェア、印刷、組立まですべて</dd></div>
+        <div><dt>担当</dt><dd>コンセプト、CAD、ファームウェア、3Dプリント、組立</dd></div>
         <div><dt>状況</dt><dd>設計・ファームウェア・図面は完了。製作中</dd></div>
         <div><dt>ツール</dt><dd>Arduino UNO R3（C++）、28BYJ-48ステッピングモータ＋ULN2003、LCD1602、フォトレジスタ、Fusion 360、FDM 3Dプリンター</dd></div>
         <div><dt>スキル</dt><dd>メカトロニクスのシステム設計、組込みC++、光学センシングとキャリブレーション、CADと機械図面、3Dプリント向け設計</dd></div>
@@ -861,9 +861,9 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>設計上の判断</h2>
         <ul>
-          <li>大きな切り欠き数個ではなく小さな穴を多数あけることで、取り除く材料が均等に分散し、板の一部だけが弱くなりません。</li>
+          <li>大きな切り欠き数個ではなく小さな穴を多数あけ、取り除く材料を板全体に均等に分散させました。</li>
           <li>穴の領域を囲む43 mmの枠は中実のまま残し、縁を保ちます。</li>
-          <li>穴ごとに内壁面が加わるので、材料を減らしても表面積は17%増えます。</li>
+          <li>穴ごとに内壁面が加わり、表面積は合計で17%増えました。</li>
         </ul>
         <h2>課題1：ツールに慣れる</h2>
         <figure class="big pic"><img src="../img/cad-snowman-fusion360.jpg" alt="回転体と押し出し形状で作った雪だるまモデルのFusion 360画面" loading="lazy"><figcaption class="capt"><b>課題1：初めてのFusion 360モデル</b>授業のチュートリアル動画に沿って、回転体で胴体を作り、帽子・ボタン・腕などの細部を押し出しで作った雪だるま。</figcaption></figure>
@@ -885,7 +885,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="pband"><div class="w">
     <a class="back" href="#skills">← スキル</a>
     <h1>MATLABによるSCARAの動作計画</h1>
-    <p class="tl">早稲田の「Fundamentals of Robotics」の最終課題：SCARAロボットが障害物を越えてAからCへ移動する動作を、位置・速度・加速度が滑らかになるように計画します。</p>
+    <p class="tl">早稲田の「Fundamentals of Robotics」の最終課題：SCARAロボットが障害物を越えてAからCへ6秒で移動する軌道をMATLABで設計しました。位置・速度・加速度はいずれも連続です。</p>
   </div></div>
   <div class="w">
     <div class="pg">
@@ -900,13 +900,13 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>計画の方法</h2>
         <ul>
-          <li>関節空間で計画しました。IKをA、B、Cの3点だけで解くので、ロボットが動く前に経路全体が決まり、毎ステップIKを解いて特異姿勢に陥ることもありません。</li>
+          <li>関節空間で計画しました。IKはA、B、Cの3点だけで解き、その間は関節角を補間するので、ロボットが動く前に経路全体が決まります。</li>
           <li>講義で扱ったLSPBでは加速度が不連続に跳びます。等速の中央区間はそのままに、各0.5 sのブレンドを、両端で位置と速度を合わせ加速度をゼロにする5次多項式に置き換えました。</li>
           <li>det J = L₁L₂ sin θ₂なので、特異姿勢はθ₂ = 0°または180°のときだけです。経路は90°〜120°に収まり、θ₂ ≥ 0°に制限して肘の解を1つに定めました。</li>
         </ul>
         <p>外部ライブラリの使用が認められていなかったため、運動学、ブレンド、グラフはすべて自作のMATLAB関数です。</p>
         <h2>結果</h2>
-        <figure class="big pic"><img src="../img/scara-joint-space.jpg" alt="関節θ1、θ2、d3、θ4の6秒間の位置・速度・加速度のMATLABグラフ" loading="lazy"><figcaption class="capt"><b>関節空間</b>θ₁、θ₂、d₃、θ₄の位置・速度・加速度。速度には平らな等速区間があり、加速度は各ブレンド区間で跳びなく滑らかに上下しています。</figcaption></figure>
+        <figure class="big pic"><img src="../img/scara-joint-space.jpg" alt="関節θ1、θ2、d3、θ4の6秒間の位置・速度・加速度のMATLABグラフ" loading="lazy"><figcaption class="capt"><b>関節空間</b>θ₁、θ₂、d₃、θ₄の位置・速度・加速度。速度には平らな等速区間があり、加速度は各ブレンド区間で連続的に変化します。</figcaption></figure>
         <figure class="big pic"><img src="../img/scara-cartesian.jpg" alt="直交座標x、y、zの6秒間の位置・速度・加速度のMATLABグラフ" loading="lazy"><figcaption class="capt"><b>直交座標空間</b>エンドエフェクタのx、y、z。zはB（t = 3 s）で最大40 mm。関節空間で計画しているため、xは80 mmにとどまらず、経由点の間で約90 mmまでずれます。</figcaption></figure>
         <figure class="big pic"><img src="../img/scara-euler.jpg" alt="Z-Y-Xオイラー角α、β、γの6秒間のMATLABグラフ" loading="lazy"><figcaption class="capt"><b>Z-Y-Xオイラー角</b>αは−90°から+90°へ変化します。βは0°のまま（グラフ上の値は10⁻¹⁵程度の丸め誤差）、γは180°のままです。</figcaption></figure>
       </div>
@@ -935,12 +935,12 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv s2" data-view="summary" hidden>
   <div class="w">
     <a class="back" href="#home">← ホーム</a>
-    <div class="top"><img src="../img/portrait.jpg" alt="" width="120" height="120"><div><h1>プロフィール概要</h1><ul class="ql"><li><b>現在：</b>早稲田大学 機械工学 3年（副専攻：応用力学・航空宇宙工学）</li><li><b>卒業予定：</b>2028年9月</li><li><b>希望：</b>機械・航空宇宙分野のR&amp;Dインターンシップ</li><li><b>関心：</b>ハードウェア（設計・製作・試験）とシミュレーション（CFD・CAE）</li></ul></div></div>
+    <div class="top"><img src="../img/portrait.jpg" alt="" width="120" height="120"><div><h1>プロフィール概要</h1><ul class="ql"><li><b>現在：</b>早稲田大学 機械工学 3年（副専攻：応用力学・航空宇宙工学）</li><li><b>卒業予定：</b>2028年9月</li><li><b>希望：</b>機械・航空宇宙分野のR&amp;Dインターンシップ</li><li><b>関心：</b>ハードウェア（設計・製作・試験）とシミュレーション（CFD・CAE）。小型ソーラーUAVの製作に向けて準備中</li></ul></div></div>
     <div class="grid">
-      <div><h2>強み</h2><ul><li>滝沢研二教授の研究室（<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>）で、メッシュから結果の図まで研究CFDを担当：Pointwise、IGA前処理、クラスタ計算、ParaView</li><li>自分の計算は自分で検証します。これまでに壁面近傍メッシュの解像度不足、CFL条件違反、粘性係数の200倍のずれを見つけました</li><li>ハードウェアも：自分で配線・はんだ付けした論理ゲートのロボット、Arduinoの薬ディスペンサー、MATLABの軌道計画、Fusion 360の図面</li><li>韓国語（ネイティブ）、英語（バイリンガル、TOEFL 112）、日本語（業務上の基本的なやり取りが可能）。ドイツ語は初級レベルで学習中</li></ul></div>
-      <div><h2>代表的な成果</h2><ul><li><a href="#clark-y">Clark-Yの失速過程</a>：0°→60°の回転メッシュ計算1回、約21°で失速</li><li><a href="#pill-dispenser">スマート薬ディスペンサー</a>：光学式の装填確認を備えたArduino製作、印刷前に再設計（進行中）</li><li><a href="#orifice-venturi">オリフィスとベンチュリ</a>：研究室で初めてのCFD、LaTeX＋Pythonでレポート</li><li><a href="#counter-drone">対ドローン提案</a>：師団長賞（努力賞）、23件中4位</li><li><a href="#lf-robot">論理ゲートのロボット</a>：3周29秒、8人中3位</li><li><a href="#scara">SCARAの軌道計画</a>：加速度まで連続な、MATLABでの関節空間軌道</li></ul></div>
+      <div><h2>強み</h2><ul><li>滝沢研二教授の研究室（<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>）で研究CFDを担当：Pointwiseでのメッシュ作成、IGA前処理、クラスタ計算、ParaViewでの後処理</li><li>計算結果の検証：Clark-Yの解析で、壁面近傍メッシュの解像度不足、CFL条件の違反、粘性係数の200倍の設定ミスを特定</li><li>ハードウェアとコード：自分で配線・はんだ付けした論理ゲートのロボット、Arduinoの薬ディスペンサー（製作中）、MATLABの軌道計画、Fusion 360の図面</li><li>韓国語（ネイティブ）、英語（バイリンガル、TOEFL 112）、日本語（業務上の基本的なやり取りが可能）。ドイツ語は初級レベルで学習中</li></ul></div>
+      <div><h2>代表プロジェクト</h2><ul><li><a href="#clark-y">Clark-Yの失速過程</a>：0°→60°の回転メッシュ計算1回、約21°で失速</li><li><a href="#pill-dispenser">スマート薬ディスペンサー</a>：光学式の薬検知を備えたArduino製作、印刷前に再設計（進行中）</li><li><a href="#orifice-venturi">オリフィスとベンチュリ</a>：研究室で初めてのCFD、LaTeX＋Pythonでレポート</li><li><a href="#counter-drone">対ドローン提案</a>：師団長賞（努力賞）、23件中4位</li><li><a href="#lf-robot">論理ゲートのロボット</a>：3周29秒、8人中3位</li><li><a href="#scara">SCARAの軌道計画</a>：加速度まで連続な、MATLABでの関節空間軌道</li></ul></div>
       <div><h2>エンジニアリング以外</h2><ul><li>サッカー：早稲田の韓国人サッカーサークルAKAONIでLW / LAM、大のメッシファン</li><li>バンドサークルの副代表・ドラム担当</li><li>2025年から3言語で数学・理科の家庭教師</li></ul></div>
-      <div><h2>その他</h2><ul><li>TU Delftの航空工学修了証、87%</li><li>IBディプロマ 40/45</li><li>小型ソーラーUAVの製作に向けて準備中</li></ul></div>
+      <div><h2>資格・修了</h2><ul><li>TU Delftの航空工学修了証、87%</li><li>IBディプロマ 40/45</li></ul></div>
     </div>
   </div>
 </article>

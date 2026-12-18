@@ -166,7 +166,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <section class="top">
     <div>
       <div class="id"><img src="../img/portrait.jpg" alt="이준영 프로필 사진" width="96" height="96"><div><h1>이준영<span class="ne" lang="en">Joonyoung Lee</span></h1></div></div>
-      <p class="role lead">와세다대학교 기계공학과에 재학 중입니다.</p><ul class="ql rq"><li><b>연구:</b> 타키자와 켄지 교수 유체-구조 연성해석(FSI) 연구실에서 격자 생성부터 결과 분석까지 유동 해석(CFD) 전 과정 수행</li><li><b>수업:</b> 로봇 제작 및 프로그래밍</li><li><b>희망 분야:</b> 기계·항공우주 R&amp;D 인턴십 (하드웨어·시뮬레이션 모두)</li></ul>
+      <p class="role lead">와세다대학교 기계공학과에 재학 중입니다.</p><ul class="ql rq"><li><b>연구:</b> 타키자와 켄지 교수의 유체-구조 연성해석(FSI) 연구실에서 격자 생성부터 유동장 분석까지 CFD 전 과정 담당</li><li><b>수업:</b> 로봇 설계·제작 및 프로그래밍</li><li><b>희망 분야:</b> 기계·항공우주 R&amp;D 인턴십 (하드웨어·시뮬레이션 모두)</li></ul>
       <div class="cta">
         <a class="btn fill" href="#work">프로젝트 보기</a>
         <a class="btn" href="https://www.linkedin.com/in/joonyoung-lee-mechaero/" target="_blank" rel="noopener">LinkedIn</a>
@@ -181,7 +181,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <div><span>졸업 예정</span><b class="num">2028.09</b></div>
       <div><span>연구</span><b><a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>, <a href="https://scholar.google.com/citations?user=yP6hAUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">타키자와 켄지</a> 교수</b></div>
       <div><span>연구 분야</span><b>CFD, 이동 격자, IGA</b></div>
-      <div class="wide"><span>언어</span><ul class="ql"><li>한국어: 모국어</li><li>영어: 원어민 수준 (TOEFL 112)</li><li>일본어: 업무상 기본적인 의사소통 가능</li><li>독일어: 기초, 학습 중</li></ul></div>
+      <div class="wide"><span>언어</span><ul class="ql"><li>한국어: 모국어</li><li>영어: 원어민 수준 (TOEFL 112)</li><li>일본어: 업무상 기본적인 의사소통 가능</li><li>독일어: 기초</li></ul></div>
     </div>
   </section>
 </div>
@@ -203,7 +203,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <canvas id="field"></canvas><canvas id="parts"></canvas><svg id="ov" aria-hidden="true"></svg>
     <div class="lbl">포텐셜 유동 · 주콥스키 익형 · α = <span id="aval">6</span>° · 쿠타 조건</div>
   </div>
-  <div class="vnote"><span>해석해를 브라우저에서 실시간으로 계산해 그린 그림입니다. 색은 속도 |u|/U∞, 선은 유선입니다. 연구실 데이터가 아닌 예시이며, 실제 연구 결과는 아래 프로젝트에서 볼 수 있습니다.</span><span><button id="am" type="button">α −2°</button> <button id="ap" type="button">α +2°</button></span></div>
+  <div class="vnote"><span>브라우저에서 해석해를 실시간으로 계산해 시각화한 예시입니다. 색은 속도 |u|/U∞, 선은 유선입니다. 연구실 데이터가 아니며, 연구실에서 수행한 CFD 해석 결과는 아래 프로젝트에서 볼 수 있습니다.</span><span><button id="am" type="button">α −2°</button> <button id="ap" type="button">α +2°</button></span></div>
 </div>
 
 <style>
@@ -240,7 +240,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="work">
-  <div class="shead"><h2>주요 프로젝트</h2><ul class="ql"><li><b>프로젝트 5건:</b> 연구실 CFD 연구 2건, 공모전 제안서 1건, 하드웨어 제작 2건 (1건 진행 중)</li><li><b>각 페이지 구성:</b> 결과 → 방법 → 담당 업무 → 개선 사항</li></ul></div>
+  <div class="shead"><h2>주요 프로젝트</h2><ul class="ql"><li><b>프로젝트 5건:</b> 연구실 CFD 연구 2건, 공모전 제안서 1건, 하드웨어 제작 2건 (1건 진행 중)</li></ul></div>
 
   <article class="sheet">
     <a class="sfig" href="#clark-y"><img class="ph" src="../img/clark-y-deep-stall.jpg" alt="깊은 실속 상태의 Clark-Y 익형 주위 속도장과 하류로 방출되는 와류" loading="lazy"><span class="cap">그림 1 · 깊은 실속 상태의 Clark-Y 속도장, ParaView</span></a>
@@ -262,8 +262,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <a class="sfig" href="#pill-dispenser"><img class="ph" src="../img/pill-render.jpg" alt="완성된 약 디스펜서 렌더: 앞면에 LCD, 상태 LED, 버튼, 서랍 트레이가 있는 박스와 위쪽의 검은 배출판, 덮개, 흰색 센서 암" loading="lazy"><span class="cap">그림 2 · 완성 예상 모습, CAD 치수로 만든 렌더</span></a>
     <div>
       <div class="kind">수업 프로젝트 · 메카트로닉스 실험 심화 · 2026.11 – 진행 중</div>
-      <h3><a class="tl" href="#pill-dispenser">장전 확인 기능을 갖춘 스마트 약 디스펜서</a></h3>
-      <p>처음부터 직접 설계한 Arduino 디스펜서입니다. stepper로 도는 15칸 회전판이 정해진 시간에 약을 내보내고, LED와 포토레지스터가 다음 칸이 비어 있지 않은지 확인합니다. 시뮬레이션에서 처음 센서 배치로는 안 된다는 결과가 나와, 출력 전에 다시 설계했습니다.</p>
+      <h3><a class="tl" href="#pill-dispenser">광학식 약 감지 기능을 갖춘 스마트 약 디스펜서</a></h3>
+      <p>15칸 Arduino 약 디스펜서를 직접 설계했습니다. 스테핑 모터로 구동하는 회전판이 정해진 시간에 약을 내보내고, LED와 포토레지스터가 다음 칸에 약이 있는지 확인합니다. 시뮬레이션에서 처음 센서 배치로는 빈칸과 약이 든 칸을 구분하지 못해, 출력 전에 반사광 방식으로 바꿨습니다.</p>
       <div class="spec">
         <div><b>0 / 1,000</b><span>시뮬레이션 주 중 빈 칸 배출</span></div>
         <div><b>7장</b><span>A3 도면, Fusion 360</span></div>
@@ -280,7 +280,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <p>연구실에서 처음 수행한 해석으로, 격자 생성부터 LaTeX 보고서 작성까지 맡았습니다. 오리피스의 날카로운 모서리에서 생긴 와류는 하류 배관 전체로 퍼진 반면, 벤투리에서는 목(throat) 부근에 머물렀습니다.</p>
       <div class="spec">
         <div><b>1.85 × 10⁵</b><span>레이놀즈 수</span></div>
-        <div><b>≈ 4×</b><span>벤투리의 후류 압력 강하가 더 작음</span></div>
+        <div><b>−4.8 / −1.2</b><span>kPa, 후류 최저 게이지압 (오리피스 / 벤투리)</span></div>
       </div>
       <p class="tags"><span>기술</span> CFD 기초, IGA, ParaView, Python, LaTeX</p>
       <a class="open" href="#orifice-venturi">자세히 보기 →</a>
@@ -291,8 +291,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <a class="sfig" href="#counter-drone"><span class="art" data-art="chain"></span><span class="cap">그림 4 · 시스템 개념</span></a>
     <div>
       <div class="kind">군 공모전 · 육군 제5군단 · 2024</div>
-      <h3><a class="tl" href="#counter-drone">비물리적 대드론 체계 개념</a></h3>
-      <p>신병교육대 조교 동기와 함께, IMU와 비행 제어기 사이 버스에 EMI를 주입해 소형 드론을 무력화하는 제안서를 썼습니다. NDSS 2023 연구를 바탕으로, 이 방식이 어디까지 통하는지도 따져 봤습니다.</p>
+      <h3><a class="tl" href="#counter-drone">EMI 기반 대드론 체계 개념</a></h3>
+      <p>신병교육대 조교 동기와 함께, IMU와 비행 제어기 사이 버스에 EMI를 주입해 소형 드론을 무력화하는 제안서를 썼습니다. NDSS 2023 연구를 바탕으로, 이 방식의 적용 범위와 한계도 분석했습니다.</p>
       <div class="spec">
         <div><b>4위</b><span>노력상 (1–3위 다음 순위)</span></div>
         <div><b>사단장상</b><span>제5보병사단</span></div>
@@ -433,7 +433,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="skills">
-  <div class="shead"><h2>기술 역량과 근거</h2><p>도구별로 실제 활용 내용과, 이를 확인할 수 있는 프로젝트를 함께 정리했습니다.</p></div>
+  <div class="shead"><h2>기술별 활용 사례</h2><p>도구별로 활용 내용과, 이를 확인할 수 있는 프로젝트를 함께 정리했습니다.</p></div>
   <div class="tw2"><table class="ev">
     <thead><tr><th>도구·기술</th><th>활용 내용</th><th>관련 프로젝트</th></tr></thead>
     <tbody>
@@ -478,7 +478,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="cv">
-  <div class="shead"><h2>CV</h2><p>인턴십 지원 시 실제로 제출하는 1페이지 CV입니다. 최종 수정: 2026년 12월.</p></div>
+  <div class="shead"><h2>CV</h2><p>1페이지 CV입니다. 최종 수정: 2026년 12월.</p></div>
   <div class="cvw">
     <a class="cvp" href="../cv/Joonyoung_Lee_CV.pdf?v=20261218b" target="_blank" rel="noopener" aria-label="CV를 PDF로 열기"><img src="../img/cv-preview.jpg?v=20261218b" alt="이준영의 1페이지 CV 미리보기" loading="lazy" width="1020" height="1320"></a>
     <div class="cvs">
@@ -557,7 +557,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <div class="body">
         <figure class="big pic"><img src="../img/clark-y-deep-stall.jpg" alt="깊은 실속 상태의 Clark-Y 익형 주위 속도장"><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="색 범례: 속도 0–167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt">깊은 실속 상태의 속도 크기: 피칭하는 익형에서 큰 와류가 떨어져 나와 하류로 흘러갑니다. 중간 발표에 사용한 ParaView 결과입니다.</figcaption></figure>
         <div class="big"><div class="fig" id="regime"><svg id="af"></svg></div><p class="capt">받음각에 따른 유동 영역 구분입니다. 동적 실속 기준 각도이며(무차원 피칭률 k ≈ 0.021), 익형은 표준 Clark-Y 좌표로 그렸습니다.</p></div>
-        <p>격자를 직접 만들고, 0°에서 60°까지 연속으로 피칭하는 Clark-Y 익형 주위의 2D 비압축성 유동을 해석했습니다. 회전하는 내부 격자를 슬립 인터페이스로 고정 외부 격자와 연결해, 계획했던 고정 받음각 해석 5회를 1회로 대체했고 약 21°에서 실속하는 것을 확인했습니다.</p>
+        <p>격자를 직접 만들고, 0°에서 60°까지 연속으로 피칭하는 Clark-Y 익형 주위의 2D 비압축성 유동을 해석했습니다. 회전하는 내부 격자를 슬립 인터페이스로 고정 외부 격자와 연결해, 계획했던 고정 받음각 해석 5회를 1회로 대체했습니다. 이 피치업 해석에서는 받음각 약 21°에서 박리가 앞전까지 진행해 실속이 나타났습니다.</p>
         <div class="kn">
           <div><b class="num">≈ 21°</b><span>피치업 중 실속</span></div>
           <div><b class="num">≈ 15° / 26°</b><span>박리 시작 / 깊은 실속</span></div>
@@ -576,10 +576,10 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <figure class="big pic vid"><video data-rate="6" data-max="60" src="../img/clark-y-mesh-rotation.mp4" poster="../img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="익형을 피치업시키는 회전 격자"></video><figcaption class="capt"><b>회전 격자의 움직임</b> 원형 내부 영역은 익형과 함께 회전하고 외부 격자는 고정되어 있습니다. 두 영역이 슬라이딩 인터페이스에서 맞닿기 때문에 벽면 주위 셀이 변형되지 않습니다.</figcaption></figure>
         <h2>담당 업무</h2>
         <ul>
-          <li>슬라이딩 인터페이스 토폴로지는 선배의 스케치를 따르고, Pointwise 격자를 직접 구축</li>
+          <li>연구실 선배의 스케치를 바탕으로 슬라이딩 인터페이스 토폴로지를 잡고, Pointwise 격자를 직접 구축</li>
           <li>격자 변환 파이프라인 실행과 솔버 설정</li>
-          <li>연구실 클러스터에서 5,000스텝 해석을 돌리고 ParaView로 후처리</li>
-          <li>입력 파일과 대조해, 해석의 점성계수가 비행 조건 공기와 200배 차이 나는 것을 발견</li>
+          <li>연구실 클러스터에서 5,000스텝 해석을 수행하고 ParaView로 후처리</li>
+          <li>입력 파일을 비행 조건과 대조해, 해석의 점성계수가 실제 공기보다 200배 작게 설정된 것을 발견</li>
         </ul>
         <h2>결과</h2>
         <ul>
@@ -597,7 +597,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>시간 간격 0.01에서 CFL 조건 위반 → 0.005로 절반 축소</li>
         </ul>
         <h2>교훈과 다음 단계</h2>
-        <p>입력 파일을 실제 비행 조건과 대조해 보니, 유동 그림만으로는 드러나지 않았을 오류가 잡혔습니다. 다음으로는 공력 이력에서 C<sub>L</sub>, C<sub>D</sub>, L/D를 추출하고, 벽면 근처 해상도(y+)를 확인한 뒤 공개된 풍동 데이터와 비교할 계획입니다.</p>
+        <p>입력 파일을 실제 비행 조건과 대조해, 유동장 그림만으로는 드러나지 않았을 점성계수 설정 오류를 찾아냈습니다. 다음으로는 공력 이력에서 C<sub>L</sub>, C<sub>D</sub>, L/D를 추출하고, 벽면 근처 해상도(y+)를 확인한 뒤 공개된 풍동 데이터와 비교할 계획입니다.</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>기간</dt><dd>2026.09 – 진행 중</dd></div>
@@ -616,21 +616,21 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv" data-view="orifice-venturi" hidden>
   <div class="pband"><div class="w">
     <a class="back" href="#work">← 전체 프로젝트</a>
-    <h1>오리피스 vs. 벤투리: 연구실 첫 CFD 과제</h1>
+    <h1>오리피스 vs. 벤투리: 후류 유동과 압력 비교</h1>
     <p class="tl">연구실 입문 과제로, 대표적인 내부 유동 문제를 대상으로 격자 생성 → 솔버 → LaTeX 보고서까지 전체 워크플로를 익혔습니다.</p>
   </div></div>
   <div class="w">
     <div class="pg">
       <div class="body">
         <figure class="big pic"><img src="../img/orifice-venturi-velocity-full.jpg" alt="t = 10 s에서 오리피스관(위)과 벤투리관(아래) 전체의 속도 크기"><div class="leg"><img class="lg" src="../img/orifice-venturi-legend-velocity.png" alt="색 범례: 속도 0–50 m/s (두 관 공통)" width="640" height="180" loading="lazy"></div><figcaption class="capt">t = 10 s의 속도 크기, 같은 0–50 m/s 색 스케일: 오리피스(위), 벤투리(아래), 유동은 왼쪽에서 오른쪽. 오리피스의 후류는 관 전체를 채우고, 벤투리의 교란은 목 부근에 머뭅니다.</figcaption></figure>
-        <p>같은 치수의 오리피스관과 벤투리관 내부 공기 유동을 2D 비압축성 해석으로 비교했습니다. 오리피스의 날카로운 모서리에서 떨어져 나온 와류는 하류 배관 전체로 퍼진 반면, 목이 둥근 벤투리에서는 와류가 목 부근에 머물렀고 후류 최저 압력의 크기도 약 1/4 수준이었습니다.</p>
+        <p>같은 치수의 오리피스관과 벤투리관 내부 공기 유동을 2D 비압축성 해석으로 비교했습니다. 오리피스의 날카로운 모서리에서 떨어져 나온 와류는 하류 배관 전체로 퍼진 반면, 목이 둥근 벤투리에서는 와류가 목 부근에 머물렀고, 후류의 압력 강하도 훨씬 작았습니다(최저 게이지압 −1.2 kPa, 오리피스는 −4.8 kPa).</p>
         <div class="kn">
           <div><b class="num">Re ≈ 1.85 × 10⁵</b><span>20 °C 공기, U = 20 m/s, D = 140 mm</span></div>
           <div><b class="num">−4.8 kPa</b><span>후류 최저 압력, 오리피스</span></div>
           <div><b class="num">−1.2 kPa</b><span>후류 최저 압력, 벤투리</span></div>
         </div>
         <h2>배경</h2>
-        <p>연구실에 들어가서 처음 받은 작은 과제로, CFD 입문과 Python을 곁들인 LaTeX 보고서 작성을 익히기 위한 것이었습니다.</p>
+        <p>연구실에 들어가서 처음 받은 작은 과제로, CFD 입문과 함께 Python으로 만든 그림·표를 LaTeX 보고서에 넣는 방법을 익히기 위한 것이었습니다.</p>
         <h2>담당 업무</h2>
         <ul>
           <li>연구실 Python 전처리 스크립트로 두 관의 아이소지오메트릭(IGA) 격자 재생성</li>
@@ -664,14 +664,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv" data-view="counter-drone" hidden>
   <div class="pband"><div class="w">
     <a class="back" href="#work">← 전체 프로젝트</a>
-    <h1>비물리적 대드론 개념: 센서–비행 제어기 링크를 겨냥한 EMI</h1>
-    <p class="tl">군 복무 중 공동으로 작성한 대드론(counter-UAS) 제안서입니다. 무선 링크 대신 드론 내부의 센서 버스를 교란해 소형 드론을 떨어뜨립니다.</p>
+    <h1>EMI 기반 대드론 개념: 센서–비행 제어기 링크 교란</h1>
+    <p class="tl">군 복무 중 공개된 연구를 바탕으로 공동 작성한 대드론(counter-UAS) 제안서입니다. 무선 링크 대신 드론 내부의 센서 버스를 교란해 소형 드론을 무력화하는 방식을 제안했고, 23개 출품작 중 4위로 사단장상을 받았습니다.</p>
   </div></div>
   <div class="w">
     <div class="pg">
       <div class="body">
         <div class="big"><span class="art" data-art="chain"></span><p class="capt">시스템 개념: 탐지 → 식별 확인 → 센서 버스를 통한 무력화 → 평가.</p></div>
-        <p>신병교육대 조교 동기와 함께, 드론의 IMU와 비행 제어기를 잇는 유선 링크에 전자기 간섭(EMI)을 주입하는 이동형 시스템을 제안했습니다. GNSS를 재밍하거나 격추하지 않고도 자세 제어를 무너뜨리는 방식입니다. 학회 심사를 거친 KAIST 연구(NDSS 2023)를 바탕으로 했습니다. 23개 출품작 중 4위로 사단장상을 받았고, 장교·부사관 팀 사이에서 유일한 병사 팀이었습니다.</p>
+        <p>신병교육대 조교 동기와 함께, 드론의 IMU와 비행 제어기를 잇는 유선 링크에 전자기 간섭(EMI)을 주입하는 이동형 시스템을 제안했습니다. 목표는 GNSS를 재밍하거나 격추하지 않고 자세 제어를 무너뜨리는 것이었습니다. 학회 심사를 거친 KAIST 연구(NDSS 2023)를 바탕으로 했습니다. 23개 출품작 중 4위로 사단장상을 받았고, 장교·부사관 팀 사이에서 유일한 병사 팀이었습니다.</p>
         <div class="kn">
           <div><b class="num">23개 중 4위</b><span>사단 예선 출품작 기준 (1–3위 다음 순위, 노력상)</span></div>
           <div><b class="num">~150–310 kW</b><span>100 m 거리에서 필요한 추정 출력 (제안서에서 지적한 핵심 한계)</span></div>
@@ -685,7 +685,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>실현 가능성을 따질 때는 측정값, 시뮬레이션 값, 외삽 값을 구분하고, 거리에 따라 필요 출력이 얼마나 커지는지 추적했습니다.</li>
         </ol>
         <h2>담당 업무</h2>
-        <p>제안서는 둘이 함께 조사하고 썼기 때문에, 아래는 모두 공동 작업입니다.</p>
+        <p>조사와 집필은 모두 팀원과 함께했습니다.</p>
         <ul>
           <li>운용 중인 대드론 체계를 조사해 빈틈(자율 비행 드론 대응, 부수 피해 최소화)을 찾아냄</li>
           <li>NDSS 2023 연구 결과를 탐지·식별·예비 수단까지 갖춘 시스템 개념으로 구체화</li>
@@ -695,7 +695,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <p>이 방식은 기존에 보고된 EMP/HPEM 체계보다 훨씬 적은 출력으로 충분하지만, 실험실에서도 상용 비행 제어기를 0.1–0.5 m 거리에서 교란하는 데 10–100 W가 필요했습니다. 100 m 거리의 드론이라면 수백 kW급 송신기가 필요하므로, 현실적인 첫 적용 분야는 근거리 방호입니다. 하드웨어는 만들지 않았고, 모든 수치는 원 논문에 근거합니다.</p>
         <figure class="big pic cert"><img src="../img/counter-drone-award-certificate.jpg" alt="2024년 8월 1일자 육군 제5보병사단장 명의의 상장" loading="lazy"><figcaption><b>상장</b> 「승진 과학기술강군」 공모전 사단 예선대회, 주제 「이동형 다기능 안티드론 시스템 개발」, 2024년 8월 1일자 제5보병사단장 상장(노력상). <span>보안상의 이유로 사단장 성명과 관인은 가렸습니다.</span></figcaption></figure>
         <h2>정리와 다음 단계</h2>
-        <p>공격 기법 자체는 쉬운 부분이었습니다. 실제로 배치할 수 있느냐는 탐지, 식별, 원거리 출력에 달려 있습니다. 다음 단계라면 보드별 EMI 취약성 데이터베이스, 차폐실에서의 출력–거리 측정, 그리고 허가를 받은 야외 시험입니다.</p>
+        <p>실현 가능성을 검토한 결과, 탐지·식별과 함께 원거리에서 필요한 출력이 실제 배치의 주요 제약으로 나타났습니다. 다음 단계라면 보드별 EMI 취약성 데이터베이스, 차폐실에서의 출력–거리 측정, 그리고 허가를 받은 야외 시험입니다.</p>
         <p class="ref">J. Jang, M. Cho, J. Kim, D. Kim, Y. Kim, "Paralyzing Drones via EMI Signal Injection on Sensory Communication Channels," NDSS 2023. <a href="https://doi.org/10.14722/ndss.2023.24616">doi:10.14722/ndss.2023.24616</a></p>
       </div>
       <aside class="facts"><dl>
@@ -720,7 +720,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big cert hero"><img src="../img/lf-robot-finished.jpg" alt="완성된 라인트레이서 로봇"><figcaption><b>완성된 로봇</b> 앞판에 배터리 박스, 앞다리에 IR 센서, 뒤쪽에 구동 바퀴. <span>위의 하트는 벨크로 끈을 장식용으로 모양 낸 것입니다.</span></figcaption></figure>
+        <figure class="big cert hero"><img src="../img/lf-robot-finished.jpg" alt="완성된 라인트레이서 로봇"><figcaption><b>완성된 로봇</b> 앞판에 배터리 박스, 앞다리에 IR 센서, 뒤쪽에 구동 바퀴.</figcaption></figure>
         <p>마이크로컨트롤러 없이 IR 센서 2개, NAND 게이트 4개, MOSFET 모터 스위치로 라인트레이서를 만들었습니다. 1비트 메모리(S-R 래치)를 넣자 선을 놓칠 때마다 멈추던 로봇이 코스를 완주했고, 더 빠른 기어박스와 PWM 속도 조절로 3바퀴 29초, 8명 중 3위를 기록했습니다.</p>
         <div class="kn">
           <div><b class="num">29 s</b><span>3바퀴, 8명 중 3위</span></div>
@@ -748,7 +748,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>KiCad로 직접 설계한 555 타이머 PWM 보드가 모터 평균 전압을 정합니다.</li>
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-robot-logic-stage.jpg" alt="로봇 섀시 위의 브레드보드: 논리 칩, MOSFET 2개, LED 2개" loading="lazy"><span>논리 회로부</span></div><div><img src="../img/lf-robot-underside.jpg" alt="더블 기어박스, 모터 2개, IR 센서 2개가 보이는 로봇 아랫면" loading="lazy"><span>아랫면</span></div></div><figcaption class="capt">제작 중인 모습. 왼쪽: 가운데에 74HC00이 있고 모터마다 MOSFET 드라이버와 상태 LED가 달린 브레드보드. 오른쪽: 아랫면. 뒤쪽에 더블 기어박스와 모터, 앞쪽에 IR 센서, 그 사이에 슬라이딩 스키드.</figcaption></figure>
-        <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-pwm-board-front.jpg" alt="555 타이머 IC, 파란색 트리머 저항 2개, 슬라이드 스위치를 단 PWM 보드" loading="lazy"><span>부품면</span></div><div><img src="../img/lf-pwm-board-back.jpg" alt="PWM 보드의 납땜면" loading="lazy"><span>납땜면</span></div></div><figcaption class="capt">KiCad로 설계하고 손으로 직접 납땜한 PWM 보드. 왼쪽: 555 타이머, 주파수와 듀티를 조절하는 트리머 2개, 선택 스위치. 오른쪽: 납땜면. 납땜은 전부 제가 했습니다.</figcaption></figure>
+        <figure class="big pic pair"><div class="pp"><div><img src="../img/lf-pwm-board-front.jpg" alt="555 타이머 IC, 파란색 트리머 저항 2개, 슬라이드 스위치를 단 PWM 보드" loading="lazy"><span>부품면</span></div><div><img src="../img/lf-pwm-board-back.jpg" alt="PWM 보드의 납땜면" loading="lazy"><span>납땜면</span></div></div><figcaption class="capt">KiCad로 설계하고 손으로 직접 납땜한 PWM 보드. 왼쪽: 555 타이머, 주파수와 듀티를 조절하는 트리머 2개, 선택 스위치. 오른쪽: 납땜면.</figcaption></figure>
         <h2>담당 업무</h2>
         <ul>
           <li>섀시와 기어박스를 조립하고 센서를 장착·보정</li>
@@ -759,7 +759,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <ul>
           <li><b>선을 놓치면 그대로 정지 (LF2).</b> 두 센서가 모두 흰색 위에 있으면 어느 쪽으로 돌지 알 수 없었음 → 마지막으로 선을 본 쪽을 기억하는 S-R 래치 추가.</li>
           <li><b>커브에서 너무 빠름.</b> 바퀴 속도가 3배가 되자 보정이 따라가지 못함 → 빠른 기어박스는 두고 PWM으로 모터 전압을 낮춤.</li>
-          <li><b>앞쪽에 둔 배터리 (나중에 깨달은 점).</b> 무게가 슬라이딩 스키드에 실려 마찰이 커짐 → 다음에는 구동축 쪽으로 옮길 계획. 시험하지 않았으므로 랩타임 개선은 주장하지 않습니다.</li>
+          <li><b>앞쪽에 둔 배터리 (나중에 깨달은 점).</b> 무게가 슬라이딩 스키드에 실려 마찰이 커짐 → 다음에는 구동축 쪽으로 옮기고 랩타임을 비교해 볼 계획.</li>
         </ul>
         <h2>핵심 정리</h2>
         <p>어떤 속도 개선보다 1비트 메모리 하나가 더 중요했습니다. 메모리가 없으면 완주조차 못 했고, 넣은 뒤로는 나머지가 튜닝 문제가 됐습니다.</p>
@@ -781,8 +781,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv" data-view="pill-dispenser" hidden>
   <div class="pband"><div class="w">
     <a class="back" href="#work">← 전체 프로젝트</a>
-    <h1>2단계 장전 확인 기능을 갖춘 스마트 약 디스펜서</h1>
-    <p class="tl">정해진 시간에 약을 한 번 분량씩 내보내고, 칸마다 약이 있는지 확인하고, 약을 꺼낼 때까지 알림을 계속하는 Arduino 디스펜서입니다. 설계와 도면은 끝났고 지금 제작 중입니다.</p>
+    <h1>광학식 약 감지 기능을 갖춘 스마트 약 디스펜서</h1>
+    <p class="tl">정해진 시간에 약을 한 번 분량씩 내보내고, 칸마다 약이 있는지 확인하고, 트레이를 꺼낼 때까지 알림을 계속하는 Arduino 디스펜서입니다. 설계와 도면은 끝났고 지금 제작 중입니다.</p>
   </div></div>
   <div class="w">
     <div class="pg">
@@ -795,20 +795,20 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <div><b class="num">71 / 72</b><span>설계 검사 통과 (1개 조건부), 시뮬레이션</span></div>
         </div>
         <h2>배경</h2>
-        <p>메카트로닉스 실험 심화 수업의 최종 과제이고, 주제는 직접 골랐습니다. 하루에 약을 여러 번 먹는 사람은 이번 약을 먹었는지 헷갈리기 쉽습니다. 조건은 수업 키트 전자 부품만 사용, USB 5 V 전원, 출력 부품 175 mm 이하, 하루 2회 × 7일이었습니다. 교수님이 여기에 하나를 더하셨습니다. 약 자체를 감지하고, 무엇을 넣어야 하는지 사용자에게 알려 줄 것.</p>
+        <p>메카트로닉스 실험 심화 수업의 최종 과제이고, 주제는 직접 골랐습니다. 하루에 약을 여러 번 먹는 사람은 이번 약을 먹었는지 헷갈리기 쉽습니다. 조건은 수업 키트 전자 부품만 사용, USB 5 V 전원, 출력 부품 175 mm 이하, 하루 2회 × 7일이었습니다. 교수님의 추가 요구사항은 약 자체를 감지하고, 무엇을 넣어야 하는지 사용자에게 알려 주는 것이었습니다.</p>
         <h2>방법</h2>
         <figure class="big pic"><img src="../img/pill-cad-parts.jpg" alt="Fusion 360으로 설계한 출력 부품 5개: 배출판, 15칸 회전판, 서랍 트레이, 센서 암, 먼지 덮개" loading="lazy"><figcaption class="capt"><b>출력 부품 5개, Fusion 360</b> 배출판(L1), 15칸 회전판(L2), 서랍 트레이(L3), 센서 암(L4), 먼지 덮개(L5). 모두 175 mm 베드에 들어가고 서포트 없이 출력됩니다.</figcaption></figure>
         <ol>
           <li>stepper가 회전판을 1회당 24°씩 돌립니다. 23° 배출구가 칸보다 조금 좁아서 배출구 위의 칸만 열리고, 약은 트레이로 곧장 떨어집니다.</li>
-          <li>흰색 LED와 포토레지스터가 검은 회전판의 다음 칸을 내려다봅니다. LED를 켠 값에서 끈 값을 빼서 실내 조명을 지우고, 보정한 지수와 3회 측정의 중앙값으로 판정합니다.</li>
-          <li>트레이를 꺼내면 바닥의 포토레지스터가 드러나고, 이때 "복용함"으로 기록됩니다.</li>
+          <li>흰색 LED와 포토레지스터가 검은 회전판의 다음 칸을 내려다봅니다. LED를 켰을 때의 측정값에서 껐을 때의 측정값을 빼 실내 조명의 영향을 없애고, 보정한 지수와 3회 측정의 중앙값으로 판정합니다.</li>
+          <li>트레이를 꺼내면 바닥의 포토레지스터가 드러나고, 펌웨어는 이를 "복용함"으로 기록합니다.</li>
           <li>펌웨어는 millis() 기반의 논블로킹 state machine(상태 8개)입니다. 절대 스텝 목표와 한 방향 회전으로 칸 위치가 어긋나지 않습니다.</li>
           <li>출력 전에 AI의 도움을 받은 시뮬레이션으로 치수, 센서 배치, 펌웨어를 검증하고, A3 도면 7장을 그렸습니다.</li>
         </ol>
         <figure class="big pic"><img src="../img/pill-drawing-assembly.jpg" alt="도면 1/7: 평면도, 정면도, 단면 A-A, 부품표가 있는 조립도" loading="lazy"><figcaption class="capt"><b>도면 1/7: 조립도</b> 제3각법. 클릭하면 확대됩니다. <a href="../docs/pill-dispenser-drawings-revC.pdf" target="_blank" rel="noopener">전체 도면 Rev C (PDF)</a></figcaption></figure>
         <h2>담당 업무</h2>
         <ul>
-          <li>교수님이 요구한 장전 확인 기능을 포함해 컨셉과 요구 사항 정의</li>
+          <li>교수님이 요구한 약 감지 기능을 포함해 컨셉과 요구 사항 정의</li>
           <li>Fusion 360으로 출력 부품 5개를 모두 설계하고 도면 작성</li>
           <li>Arduino 펌웨어 작성: state machine, 센싱, 보정, 알림</li>
           <li>AI의 도움을 받은 시뮬레이션으로 설계를 검증하고 결과를 보고 재설계</li>
@@ -822,15 +822,15 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ul>
         <h2>제작 현황</h2>
         <figure class="big pic"><img src="../img/pill-build-l1-printed.jpg" alt="출력한 L1 배출판과, 원형 회전판을 출력 중인 Bambu Lab A1 mini 프린터" loading="lazy"><figcaption class="capt"><b>처음 출력한 부품, 2026년 12월</b> 앞은 L1 배출판, 뒤에서는 L2 회전판이 출력되고 있습니다.</figcaption></figure>
-        <p>다음은 실물 벤치 테스트입니다. 조명을 켜고 끈 상태에서 장전 판정 140회, 배출 50회, 트레이 30회를 시험하고, 결과를 여기에 추가하겠습니다.</p>
+        <p>다음은 실물 벤치 테스트입니다. 조명을 켜고 끈 상태에서 약 감지 판정 140회, 배출 50회, 트레이 30회를 시험할 예정입니다.</p>
         <h2>핵심 정리</h2>
-        <p>출력 전에 센서를 시뮬레이션한 덕분에, 실물에서 실패했을 배치를 미리 걸러냈습니다.</p>
+        <p>출력 전에 센서를 시뮬레이션한 덕분에, 빈칸과 약이 든 칸을 구분하지 못하는 배치를 부품을 다시 출력하기 전에 잡아냈습니다.</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>기간</dt><dd>2026.11 – 진행 중</dd></div>
         <div><dt>유형</dt><dd>수업 프로젝트, 메카트로닉스 실험 심화, 와세다</dd></div>
         <div><dt>팀</dt><dd>개인</dd></div>
-        <div><dt>담당</dt><dd>컨셉, CAD, 펌웨어, 출력, 조립까지 전부</dd></div>
+        <div><dt>담당</dt><dd>컨셉, CAD, 펌웨어, 3D 프린팅, 조립</dd></div>
         <div><dt>진행 상황</dt><dd>설계, 펌웨어, 도면 완료. 제작 중</dd></div>
         <div><dt>도구</dt><dd>Arduino UNO R3 (C++), 28BYJ-48 stepper + ULN2003, LCD1602, 포토레지스터, Fusion 360, FDM 3D 프린팅</dd></div>
         <div><dt>기술</dt><dd>메카트로닉스 시스템 설계, 임베디드 C++, 광학 센싱과 보정, CAD와 기계 도면, 3D 프린팅용 설계</dd></div>
@@ -859,9 +859,9 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>설계 판단</h2>
         <ul>
-          <li>큰 구멍 몇 개 대신 작은 구멍을 여러 개 뚫어, 덜어 낸 재료가 고르게 퍼지고 특정 부분만 약해지지 않습니다.</li>
+          <li>큰 구멍 몇 개 대신 작은 구멍을 여러 개 뚫어, 덜어 낸 재료를 판 전체에 고르게 분산했습니다.</li>
           <li>구멍 영역 둘레의 43 mm 테두리는 그대로 남겨 가장자리를 지킵니다.</li>
-          <li>구멍마다 안쪽 벽면이 생겨서, 재료를 덜어 냈는데도 표면적은 17% 늘어납니다.</li>
+          <li>구멍마다 안쪽 벽면이 생겨 전체 표면적이 17% 늘었습니다.</li>
         </ul>
         <h2>과제 1: 툴 익히기</h2>
         <figure class="big pic"><img src="../img/cad-snowman-fusion360.jpg" alt="회전체와 돌출 형상으로 만든 눈사람 모델의 Fusion 360 화면" loading="lazy"><figcaption class="capt"><b>과제 1: 첫 Fusion 360 모델</b> 수업 튜토리얼 영상을 따라 회전체로 몸통을 만들고, 모자·단추·팔 같은 디테일은 돌출로 만든 눈사람.</figcaption></figure>
@@ -883,7 +883,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="pband"><div class="w">
     <a class="back" href="#skills">← 기술 역량</a>
     <h1>MATLAB으로 구현한 SCARA 동작 계획</h1>
-    <p class="tl">와세다 「Fundamentals of Robotics」 기말 프로젝트입니다. SCARA 로봇이 장애물을 넘어 A에서 C로 이동하도록 위치·속도·가속도가 매끄러운 궤적을 계획했습니다.</p>
+    <p class="tl">와세다 「Fundamentals of Robotics」 기말 프로젝트입니다. SCARA 로봇이 장애물을 넘어 A에서 C로 6초 동안 이동하는 궤적을 MATLAB으로 계획했습니다. 위치·속도·가속도가 모두 연속입니다.</p>
   </div></div>
   <div class="w">
     <div class="pg">
@@ -898,13 +898,13 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>계획 방법</h2>
         <ul>
-          <li>관절 공간에서 계획했습니다. A, B, C에서만 IK를 풀면 로봇이 움직이기 전에 전체 경로가 정해지고, 매 스텝 IK를 풀다가 특이 자세에 빠질 일도 없습니다.</li>
+          <li>관절 공간에서 계획했습니다. A, B, C에서만 IK를 풀고 그 사이는 관절각을 보간하므로, 로봇이 움직이기 전에 전체 경로가 정해집니다.</li>
           <li>강의에서 배운 LSPB는 가속도가 불연속적으로 튑니다. 등속 중간 구간은 그대로 두고, 각 0.5 s 블렌드를 양 끝에서 위치·속도를 맞추고 가속도를 0으로 만드는 5차 다항식으로 바꿨습니다.</li>
           <li>det J = L₁L₂ sin θ₂이므로 특이점은 θ₂ = 0° 또는 180°뿐입니다. 경로는 90°–120° 사이에 머물고, θ₂ ≥ 0°로 제한해 팔꿈치 해를 하나로 정했습니다.</li>
         </ul>
         <p>외부 라이브러리 사용이 허용되지 않아, 기구학, 블렌드, 그래프는 모두 직접 작성한 MATLAB 함수입니다.</p>
         <h2>결과</h2>
-        <figure class="big pic"><img src="../img/scara-joint-space.jpg" alt="관절 θ1, θ2, d3, θ4의 6초간 위치·속도·가속도 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>관절 공간</b> θ₁, θ₂, d₃, θ₄의 위치, 속도, 가속도. 속도에는 평평한 등속 구간이 있고, 가속도는 각 블렌드 구간에서 튀는 곳 없이 매끄럽게 올라갔다 내려옵니다.</figcaption></figure>
+        <figure class="big pic"><img src="../img/scara-joint-space.jpg" alt="관절 θ1, θ2, d3, θ4의 6초간 위치·속도·가속도 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>관절 공간</b> θ₁, θ₂, d₃, θ₄의 위치, 속도, 가속도. 속도에는 평평한 등속 구간이 있고, 가속도는 각 블렌드 구간에서 끊김 없이 연속적으로 변합니다.</figcaption></figure>
         <figure class="big pic"><img src="../img/scara-cartesian.jpg" alt="직교 좌표 x, y, z의 6초간 위치·속도·가속도 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>직교 좌표 공간</b> 엔드 이펙터의 x, y, z. z는 B(t = 3 s)에서 최댓값 40 mm. 관절 공간에서 계획했기 때문에, x는 80 mm에 머물지 않고 경유점 사이에서 약 90 mm까지 벗어납니다.</figcaption></figure>
         <figure class="big pic"><img src="../img/scara-euler.jpg" alt="Z-Y-X 오일러 각 α, β, γ의 6초간 MATLAB 그래프" loading="lazy"><figcaption class="capt"><b>Z-Y-X 오일러 각</b> α는 −90°에서 +90°로 변합니다. β는 0°로 유지되고 (그래프의 값은 10⁻¹⁵ 수준의 반올림 오차), γ는 180°로 유지됩니다.</figcaption></figure>
       </div>
@@ -933,12 +933,12 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv s2" data-view="summary" hidden>
   <div class="w">
     <a class="back" href="#home">← 홈</a>
-    <div class="top"><img src="../img/portrait.jpg" alt="" width="120" height="120"><div><h1>한눈에 보는 프로필</h1><ul class="ql"><li><b>현재:</b> 와세다대학교 기계공학과 3학년 (부전공: 응용역학 및 항공우주공학)</li><li><b>졸업 예정:</b> 2028년 9월</li><li><b>희망 분야:</b> 기계·항공우주 R&amp;D 인턴십</li><li><b>관심 분야:</b> 하드웨어(설계·제작·시험)와 시뮬레이션(CFD·CAE)</li></ul></div></div>
+    <div class="top"><img src="../img/portrait.jpg" alt="" width="120" height="120"><div><h1>한눈에 보는 프로필</h1><ul class="ql"><li><b>현재:</b> 와세다대학교 기계공학과 3학년 (부전공: 응용역학 및 항공우주공학)</li><li><b>졸업 예정:</b> 2028년 9월</li><li><b>희망 분야:</b> 기계·항공우주 R&amp;D 인턴십</li><li><b>관심 분야:</b> 하드웨어(설계·제작·시험)와 시뮬레이션(CFD·CAE), 소형 태양광 UAV 제작 준비 중</li></ul></div></div>
     <div class="grid">
-      <div><h2>강점</h2><ul><li>타키자와 켄지 교수 연구실(<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>)에서 격자부터 결과 그림까지 연구용 CFD 수행: Pointwise, IGA 전처리, 클러스터 계산, ParaView</li><li>제 해석은 직접 검증합니다. 지금까지 벽면 근처 격자 해상도 부족, CFL 위반, 점성계수 200배 불일치를 잡아냈습니다</li><li>하드웨어도 직접: 배선·납땜한 논리 게이트 로봇, Arduino 약 디스펜서, MATLAB 궤적 계획, Fusion 360 도면</li><li>한국어(모국어), 영어(원어민 수준, TOEFL 112), 일본어(업무상 기본적인 의사소통 가능). 독일어는 기초 단계로 학습 중</li></ul></div>
-      <div><h2>대표 성과</h2><ul><li><a href="#clark-y">Clark-Y 실속 해석</a>: 0°→60° 회전 격자 해석 1회, 약 21°에서 실속</li><li><a href="#pill-dispenser">스마트 약 디스펜서</a>: 광학식 장전 확인 기능을 넣은 Arduino 제작, 출력 전에 재설계 (진행 중)</li><li><a href="#orifice-venturi">오리피스 vs. 벤투리</a>: 연구실 첫 CFD 과제, LaTeX + Python으로 보고서 작성</li><li><a href="#counter-drone">대드론 제안서</a>: 사단장상(노력상), 23개 출품작 중 4위</li><li><a href="#lf-robot">논리 게이트 로봇</a>: 3바퀴 29초, 8명 중 3위</li><li><a href="#scara">SCARA 궤적 계획</a>: 가속도까지 연속인 MATLAB 관절 공간 궤적</li></ul></div>
+      <div><h2>강점</h2><ul><li>타키자와 켄지 교수 연구실(<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>)에서 연구용 CFD 수행: Pointwise 격자 생성, IGA 전처리, 클러스터 계산, ParaView 후처리</li><li>해석 결과 직접 점검: Clark-Y 해석에서 벽면 근처 격자 해상도 부족, CFL 조건 위반, 점성계수 200배 설정 오류를 발견</li><li>하드웨어와 코드: 배선·납땜한 논리 게이트 로봇, Arduino 약 디스펜서(제작 중), MATLAB 궤적 계획, Fusion 360 도면</li><li>한국어(모국어), 영어(원어민 수준, TOEFL 112), 일본어(업무상 기본적인 의사소통 가능). 독일어는 기초 단계로 학습 중</li></ul></div>
+      <div><h2>대표 프로젝트</h2><ul><li><a href="#clark-y">Clark-Y 실속 해석</a>: 0°→60° 회전 격자 해석 1회, 약 21°에서 실속</li><li><a href="#pill-dispenser">스마트 약 디스펜서</a>: 광학식 약 감지 기능을 넣은 Arduino 제작, 출력 전에 재설계 (진행 중)</li><li><a href="#orifice-venturi">오리피스 vs. 벤투리</a>: 연구실 첫 CFD 과제, LaTeX + Python으로 보고서 작성</li><li><a href="#counter-drone">대드론 제안서</a>: 사단장상(노력상), 23개 출품작 중 4위</li><li><a href="#lf-robot">논리 게이트 로봇</a>: 3바퀴 29초, 8명 중 3위</li><li><a href="#scara">SCARA 궤적 계획</a>: 가속도까지 연속인 MATLAB 관절 공간 궤적</li></ul></div>
       <div><h2>공학 밖에서</h2><ul><li>축구: 와세다 한인 축구부 AKAONI에서 LW / LAM, 메시 팬</li><li>밴드 동아리 부회장 겸 드러머</li><li>2025년부터 3개 국어로 수학·과학 과외</li></ul></div>
-      <div><h2>기타</h2><ul><li>TU Delft 항공공학 수료증, 87%</li><li>IB 디플로마 40/45</li><li>소형 태양광 UAV 제작을 준비 중</li></ul></div>
+      <div><h2>자격·수료</h2><ul><li>TU Delft 항공공학 수료증, 87%</li><li>IB 디플로마 40/45</li></ul></div>
     </div>
   </div>
 </article>

@@ -162,9 +162,9 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <section class="top">
     <div>
       <div class="id"><img src="img/portrait.jpg" alt="Portrait of Joonyoung Lee" width="96" height="96"><div><h1>Joonyoung Lee</h1></div></div>
-      <p class="role lead">Mechanical engineering student at Waseda University.</p><ul class="ql rq"><li><b>Research:</b> flow simulation (CFD) from mesh to result, Prof. Kenji Takizawa's fluid–structure interaction lab</li><li><b>Coursework:</b> build and program robots</li><li><b>Looking for:</b> mechanical / aerospace R&amp;D internships, hardware and simulation</li></ul>
+      <p class="role lead">Mechanical engineering student at Waseda University.</p><ul class="ql rq"><li><b>Research:</b> CFD from mesh generation to flow analysis in Prof. Kenji Takizawa's fluid–structure interaction lab</li><li><b>Coursework:</b> robot design, assembly and programming</li><li><b>Looking for:</b> mechanical / aerospace R&amp;D internships, hardware and simulation</li></ul>
       <div class="cta">
-        <a class="btn fill" href="#work">See the work</a>
+        <a class="btn fill" href="#work">View projects</a>
         <a class="btn" href="https://www.linkedin.com/in/joonyoung-lee-mechaero/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="#summary">2-minute summary</a>
         <a class="btn" href="cv/Joonyoung_Lee_CV.pdf?v=20261218b" target="_blank" rel="noopener">CV</a>
@@ -177,7 +177,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <div><span>Graduating</span><b class="num">Sep 2028</b></div>
       <div><span>Research</span><b><a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>, Prof. <a href="https://scholar.google.com/citations?user=yP6hAUIAAAAJ&amp;hl=en" target="_blank" rel="noopener">K. Takizawa</a></b></div>
       <div><span>Focus</span><b>CFD, moving meshes, IGA</b></div>
-      <div class="wide"><span>Languages</span><ul class="ql"><li>Korean: native</li><li>English: bilingual (TOEFL 112)</li><li>Japanese: limited working</li><li>German: beginner, learning</li></ul></div>
+      <div class="wide"><span>Languages</span><ul class="ql"><li>Korean: native</li><li>English: bilingual (TOEFL 112)</li><li>Japanese: limited working</li><li>German: beginner</li></ul></div>
     </div>
   </section>
 </div>
@@ -236,14 +236,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="work">
-  <div class="shead"><h2>Selected work</h2><ul class="ql"><li><b>5 projects:</b> 2 lab CFD studies, 1 competition proposal, 2 hardware builds (1 in progress)</li><li><b>Each write-up:</b> result → method → my part → what I changed</li></ul></div>
+  <div class="shead"><h2>Selected work</h2><ul class="ql"><li><b>5 projects:</b> 2 lab CFD studies, 1 competition proposal, 2 hardware builds (1 in progress)</li></ul></div>
 
   <article class="sheet">
     <a class="sfig" href="#clark-y"><img class="ph" src="img/clark-y-deep-stall.jpg" alt="Velocity field around the Clark-Y airfoil in deep stall, with vortices shed downstream" loading="lazy"><span class="cap">Fig. 1 · Clark-Y in deep stall, velocity, ParaView</span></a>
     <div>
       <div class="kind">Research · Takizawa Lab · Sep 2026 – ongoing</div>
       <h3><a class="tl" href="#clark-y">Clark-Y airfoil through stall</a></h3>
-      <p>I built the mesh and ran one rotating-mesh CFD simulation that pitches a Clark-Y from 0° to 60°, following the airfoil from attached flow to deep stall in a single run.</p>
+      <p>I built the mesh and ran a rotating-mesh CFD simulation that pitches a Clark-Y from 0° to 60° in one run, from attached flow to deep stall.</p>
       <div class="spec">
         <div><b>≈ 21°</b><span>stall angle, pitching up</span></div>
         <div><b>1 run</b><span>instead of 5 fixed-angle cases</span></div>
@@ -258,8 +258,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <a class="sfig" href="#pill-dispenser"><img class="ph" src="img/pill-render.jpg" alt="Render of the finished pill dispenser: box with LCD, status LED, button and pull-out tray at the front, black outlet plate, disc cover and white sensor arm on top" loading="lazy"><span class="cap">Fig. 2 · Expected finished look, render from the CAD</span></a>
     <div>
       <div class="kind">Course project · Mechatronics Laboratory Advanced · Nov 2026 – ongoing</div>
-      <h3><a class="tl" href="#pill-dispenser">Smart pill dispenser with a load check</a></h3>
-      <p>An Arduino dispenser I designed from scratch. A 15-slot disc on a stepper drops each dose on schedule, and an LED and photoresistor check that the next slot isn't empty. Simulation showed my first sensor layout would fail, so I redesigned it before printing.</p>
+      <h3><a class="tl" href="#pill-dispenser">Smart pill dispenser with optical pill detection</a></h3>
+      <p>I designed a 15-slot Arduino dispenser: a stepper-driven disc drops each dose on schedule, and an LED and photoresistor check that the next slot holds a pill. Simulation showed my first sensor layout couldn't tell empty slots from full ones, so I switched to reflected-light sensing before printing.</p>
       <div class="spec">
         <div><b>0 / 1,000</b><span>simulated weeks with an empty dispense</span></div>
         <div><b>7 sheets</b><span>A3 drawing set, Fusion 360</span></div>
@@ -276,7 +276,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <p>My first lab simulation, from mesh to a LaTeX report. Vortices from the orifice's sharp edge filled the downstream pipe; in the Venturi they stayed near the throat.</p>
       <div class="spec">
         <div><b>1.85 × 10⁵</b><span>Reynolds number</span></div>
-        <div><b>≈ 4×</b><span>shallower pressure dips, Venturi</span></div>
+        <div><b>−4.8 / −1.2</b><span>kPa, lowest wake gauge pressure, orifice / Venturi</span></div>
       </div>
       <p class="tags"><span>Skills</span> CFD fundamentals, IGA, ParaView, Python, LaTeX</p>
       <a class="open" href="#orifice-venturi">Open project →</a>
@@ -288,7 +288,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div>
       <div class="kind">Military competition · ROK Army 5th Corps · 2024</div>
       <h3><a class="tl" href="#counter-drone">Non-kinetic counter-drone concept</a></h3>
-      <p>With a fellow assistant drill instructor from my intake, I wrote a proposal to bring down small drones by injecting EMI into the bus between the IMU and the flight controller. It builds on NDSS 2023 research and works out how far the idea can reach.</p>
+      <p>With a fellow assistant drill instructor from my intake, I wrote a proposal to bring down small drones by injecting EMI into the bus between the IMU and the flight controller. It builds on NDSS 2023 research and assesses the method's range and limits.</p>
       <div class="spec">
         <div><b>4th place</b><span>Effort Award, after the 1st–3rd prizes</span></div>
         <div><b>Commendation</b><span>Division Commander</span></div>
@@ -304,7 +304,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div>
       <div class="kind">Course project · Mechatronics Laboratory · May – Jul 2026</div>
       <h3><a class="tl" href="#lf-robot">Line-following robot from logic gates</a></h3>
-      <p>No microcontroller: two IR sensors, NAND logic, an S-R latch as one bit of memory, MOSFET drivers and a 555 PWM board I designed in KiCad.</p>
+      <p>No microcontroller: NAND logic steers it, and an S-R latch remembers the last correction so it can find the line again. I also designed its 555 PWM board in KiCad.</p>
       <div class="spec">
         <div><b>29 s</b><span>3 laps, 3rd of 8</span></div>
         <div><b>114.7 → 38.2</b><span>gear ratio</span></div>
@@ -365,7 +365,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   </div>
   <div class="roles">
     <div class="rl"><div class="hd"><h3>Undergraduate Student Researcher</h3><span class="d">Apr 2026 – now</span></div><div class="o"><a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">Team for Advanced Flow Simulation and Modeling (T★AFSM)</a>, Waseda</div><ul><li>Meshing (Pointwise), IGA preprocessing, solver setup, cluster runs and ParaView post-processing for 2D flow simulations</li><li>Projects: <a href="#orifice-venturi">orifice vs. Venturi</a>, <a href="#clark-y">Clark-Y through stall</a></li></ul></div>
-    <div class="rl"><div class="hd"><h3>Drummer, Band Manager, Vice President</h3><span class="d">Apr 2023 – Sep 2026</span></div><div class="o">JOEUM, Waseda University band club</div><ul><li>Vice president and drummer (Apr 2026 – Sep 2026): ran club operations and represented the club at university events</li><li>Joined in Apr 2023, left for military service that September, and came back as band manager and drummer (Sep 2025 – Apr 2026). On a break since Sep 2026</li></ul></div>
+    <div class="rl"><div class="hd"><h3>Drummer, Band Manager, Vice President</h3><span class="d">Apr 2023 – Sep 2026</span></div><div class="o">JOEUM, Waseda University band club</div><ul><li>Vice president and drummer (Apr 2026 – Sep 2026): ran club operations and represented the club at university events</li><li>Joined in Apr 2023, left for military service that September, and returned as band manager and drummer (Sep 2025 – Apr 2026). On a break since Sep 2026</li></ul></div>
     <div class="rl"><div class="hd"><h3>Private Tutor</h3><span class="d">Apr 2025 – now</span></div><div class="o">Freelance, Tokyo</div><ul><li>IGCSE and IB mathematics: conceptual clarity and exam strategy</li><li>Several students reached 95%+ on final mathematics exams</li></ul></div>
     <div class="rl"><div class="hd"><h3>Teaching Staff</h3><span class="d">May 2025 – Sep 2025</span></div><div class="o">Tokyo Global Academy, Shinjuku (part-time)</div><ul><li>Chemistry and English (TOEFL, SAT) for middle and high school students, in English, Japanese and Korean</li></ul></div>
     <div class="rl wide"><div class="hd"><h3>Assistant Drill Instructor</h3><span class="d">Sep 2023 – Mar 2025</span></div><div class="o">5th Infantry Division, Republic of Korea Army</div><ul><li>Basic training and discipline for 3,000+ new recruits</li><li>Best Drill Assistant at brigade and battalion level</li><li>Commendation for the <a href="#counter-drone">counter-drone proposal</a></li></ul><div class="gal">
@@ -429,7 +429,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="skills">
-  <div class="shead"><h2>Skills, with evidence</h2><p>Each tool is listed with what I actually did with it and where you can see it.</p></div>
+  <div class="shead"><h2>Technical skills</h2><p>Each tool with what I did with it and the project where you can see it.</p></div>
   <div class="tw2"><table class="ev">
     <thead><tr><th>Tool or skill</th><th>What I did with it</th><th>Evidence</th></tr></thead>
     <tbody>
@@ -474,7 +474,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 </style>
 <div class="w">
 <section class="sec" id="cv">
-  <div class="shead"><h2>CV</h2><p>My one-page CV, the same file I send with internship applications. Last updated December 2026.</p></div>
+  <div class="shead"><h2>CV</h2><p>My one-page CV, last updated December 2026.</p></div>
   <div class="cvw">
     <a class="cvp" href="cv/Joonyoung_Lee_CV.pdf?v=20261218b" target="_blank" rel="noopener" aria-label="Open the CV as a PDF"><img src="img/cv-preview.jpg?v=20261218b" alt="Preview of Joonyoung Lee's one-page CV" loading="lazy" width="1020" height="1320"></a>
     <div class="cvs">
@@ -572,10 +572,10 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <figure class="big pic vid"><video data-rate="6" data-max="60" src="img/clark-y-mesh-rotation.mp4" poster="img/clark-y-mesh-rotation-poster.jpg" controls muted playsinline preload="metadata" aria-label="The rotating mesh pitching the airfoil up"></video><figcaption class="capt"><b>Rotating mesh in motion</b> The circular inner region turns with the airfoil while the outer mesh stays fixed; the two meet at the sliding interface, so the cells around the wall never distort.</figcaption></figure>
         <h2>My contribution</h2>
         <ul>
-          <li>Built the Pointwise mesh, following a senior's sketch for the sliding-interface topology</li>
+          <li>Built the Pointwise mesh, starting from a senior lab member's sketch of the sliding-interface topology</li>
           <li>Ran the mesh conversion pipeline and set up the solver</li>
           <li>Ran the 5,000-step case on the lab cluster and post-processed it in ParaView</li>
-          <li>Found that the run's viscosity was 200× off from air at the flight condition by checking it against the input file</li>
+          <li>Checked the input file against the flight condition and found the viscosity was 200× lower than air's</li>
         </ul>
         <h2>Results</h2>
         <ul>
@@ -590,7 +590,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <h2>What didn't work → what changed</h2>
         <ul>
           <li>The first run's near-wall cells were too coarse for the boundary layer → rebuilt the near-wall mesh.</li>
-          <li>A time step of 0.01 broke the CFL limit → halved it to 0.005.</li>
+          <li>A time step of 0.01 violated the CFL condition → halved it to 0.005.</li>
         </ul>
         <h2>Takeaway and next</h2>
         <p>Checking the input file against the real flight condition caught an error the flow plots alone would not have shown. Next, I want to extract C<sub>L</sub>, C<sub>D</sub> and L/D from the force history, check near-wall resolution (y+), and compare with published wind-tunnel data.</p>
@@ -612,14 +612,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv" data-view="orifice-venturi" hidden>
   <div class="pband"><div class="w">
     <a class="back" href="#work">← All projects</a>
-    <h1>Orifice vs. Venturi: My First Lab CFD Study</h1>
+    <h1>Orifice vs. Venturi: Wake Flow and Pressure</h1>
     <p class="tl">My lab onboarding project: the full workflow from mesh to solver to a LaTeX report, on a classic internal-flow problem.</p>
   </div></div>
   <div class="w">
     <div class="pg">
       <div class="body">
         <figure class="big pic"><img src="img/orifice-venturi-velocity-full.jpg" alt="Velocity magnitude along the full orifice pipe (top) and Venturi pipe (bottom) at t = 10 s"><div class="leg"><img class="lg" src="img/orifice-venturi-legend-velocity.png" alt="Colour scale: velocity, 0 to 50 m/s (both pipes)" width="640" height="180" loading="lazy"></div><figcaption class="capt">Velocity magnitude at t = 10 s on the same 0–50 m/s colour scale: orifice (top), Venturi (bottom), flow left to right. The orifice wake fills the pipe; the Venturi disturbance stays near the throat.</figcaption></figure>
-        <p>I ran 2D incompressible simulations of air flowing through an orifice pipe and a Venturi pipe of the same size and compared the two. Vortices shed from the orifice's sharp edge spread through the whole downstream pipe. In the Venturi, with its rounded throat, they stayed near the throat, and its pressure dips were about four times shallower.</p>
+        <p>I ran 2D incompressible simulations of air flowing through an orifice pipe and a Venturi pipe of the same size and compared the two. Vortices shed from the orifice's sharp edge spread through the whole downstream pipe. In the Venturi, with its rounded throat, they stayed near the throat, and the pressure drop in the wake was much smaller: −1.2 kPa at its lowest, against −4.8 kPa for the orifice.</p>
         <div class="kn">
           <div><b class="num">Re ≈ 1.85 × 10⁵</b><span>air at 20 °C, U = 20 m/s, D = 140 mm</span></div>
           <div><b class="num">−4.8 kPa</b><span>lowest wake pressure, orifice</span></div>
@@ -661,13 +661,13 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="pband"><div class="w">
     <a class="back" href="#work">← All projects</a>
     <h1>Non-Kinetic Counter-Drone Concept: EMI on the Sensor-to-Flight-Controller Link</h1>
-    <p class="tl">A counter-UAS proposal I co-wrote during military service. It brings small drones down by disrupting their internal sensor bus instead of their radio link.</p>
+    <p class="tl">A counter-UAS concept I co-wrote during military service, based on published research: bring small drones down by disrupting their internal sensor bus instead of their radio link. It placed 4th of 23 entries and earned a Division Commander's Commendation.</p>
   </div></div>
   <div class="w">
     <div class="pg">
       <div class="body">
         <div class="big"><span class="art" data-art="chain"></span><p class="capt">System concept: detect, confirm identity, neutralize through the sensor bus, then assess.</p></div>
-        <p>With a fellow assistant drill instructor from my intake, I proposed a mobile system that injects electromagnetic interference (EMI) into the wired link between a drone's IMU and its flight controller. That breaks attitude control without jamming GNSS or shooting the drone down. The idea builds on peer-reviewed KAIST research (NDSS 2023). The proposal placed 4th of 23 entries and earned a Division Commander's Commendation, and we were the only enlisted team in a field of officers and NCOs.</p>
+        <p>With a fellow assistant drill instructor from my intake, I proposed a mobile system that injects electromagnetic interference (EMI) into the wired link between a drone's IMU and its flight controller. The aim was to break attitude control without jamming GNSS or shooting the drone down. The idea builds on peer-reviewed KAIST research (NDSS 2023). The proposal placed 4th of 23 entries and earned a Division Commander's Commendation, and we were the only enlisted team in a field of officers and NCOs.</p>
         <div class="kn">
           <div><b class="num">4th of 23</b><span>entries in the division round (Effort Award, after the 1st–3rd prizes)</span></div>
           <div><b class="num">~150–310 kW</b><span>estimated power at 100 m, the main limit we flagged</span></div>
@@ -681,7 +681,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>For feasibility, we kept measured, simulated and extrapolated figures apart and traced how the required power grows with distance.</li>
         </ol>
         <h2>My contribution</h2>
-        <p>We researched and wrote the proposal together, so all of this was shared work.</p>
+        <p>I shared all research and writing with my teammate.</p>
         <ul>
           <li>Surveyed fielded counter-UAS systems and found the gap: autonomous drones and low collateral risk</li>
           <li>Turned the NDSS 2023 findings into a system concept with detection, identification and a fallback</li>
@@ -691,7 +691,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <p>The method needs far less power than reported EMP/HPEM systems, but in the lab, commercial flight controllers needed 10–100 W at 0.1–0.5 m. A drone at 100 m would take a transmitter in the hundreds of kW, so the realistic first use is close-range protection. We built no hardware, and every number traces back to the source paper.</p>
         <figure class="big pic cert"><img src="img/counter-drone-award-certificate.jpg" alt="Award certificate from the Commanding General of the ROK Army 5th Infantry Division, dated 1 August 2024" loading="lazy"><figcaption><b>Award</b> From the Commanding General of the 5th Infantry Division, 1 August 2024, for "Development of a Mobile Multi-Function Anti-Drone System" in the division preliminary round. <span>The commander's name and seal are redacted for security reasons.</span></figcaption></figure>
         <h2>Takeaway and next</h2>
-        <p>The attack itself was the easy part. Whether it could ever be fielded depends on detection, identification and power at range. Next would be a per-board susceptibility database, power-versus-distance tests in a shielded chamber, and then licensed outdoor trials.</p>
+        <p>Our feasibility assessment pointed to power at range as the main constraint on fielding it, alongside detection and identification. Next would be a per-board susceptibility database, power-versus-distance tests in a shielded chamber, and then licensed outdoor trials.</p>
         <p class="ref">J. Jang, M. Cho, J. Kim, D. Kim, Y. Kim, "Paralyzing Drones via EMI Signal Injection on Sensory Communication Channels," NDSS 2023. <a href="https://doi.org/10.14722/ndss.2023.24616">doi:10.14722/ndss.2023.24616</a></p>
       </div>
       <aside class="facts"><dl>
@@ -716,7 +716,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="w">
     <div class="pg">
       <div class="body">
-        <figure class="big cert hero"><img src="img/lf-robot-finished.jpg" alt="The finished line-following robot"><figcaption><b>Finished robot</b> Battery box on the front plate, IR sensors on the front legs, drive wheels at the rear. <span>The heart on top is a velcro strap I shaped as decoration.</span></figcaption></figure>
+        <figure class="big cert hero"><img src="img/lf-robot-finished.jpg" alt="The finished line-following robot"><figcaption><b>Finished robot</b> Battery box on the front plate, IR sensors on the front legs, drive wheels at the rear.</figcaption></figure>
         <p>I built a line follower with two IR sensors, four NAND gates and MOSFET motor switches, and no microcontroller. Adding one bit of memory (an S-R latch) turned a robot that stopped whenever it lost the line into one that finished the course. A faster gearbox with PWM speed control then got it to 29 s for 3 laps, 3rd of 8.</p>
         <div class="kn">
           <div><b class="num">29 s</b><span>3 laps, 3rd of 8</span></div>
@@ -744,7 +744,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>A 555-timer PWM board I designed in KiCad sets the average motor voltage.</li>
         </ol>
         <figure class="big pic pair"><div class="pp"><div><img src="img/lf-robot-logic-stage.jpg" alt="Breadboard on the robot chassis with the logic chip, two MOSFETs and two LEDs" loading="lazy"><span>Logic stage</span></div><div><img src="img/lf-robot-underside.jpg" alt="Underside of the robot showing the double gearbox, two motors and two IR sensors" loading="lazy"><span>Underside</span></div></div><figcaption class="capt">Build in progress. Left: the breadboard with the 74HC00 in the middle and a MOSFET driver and status LED for each motor. Right: the underside, with the double gearbox and motors at the rear, the IR sensors at the front and the sliding skid between them.</figcaption></figure>
-        <figure class="big pic pair"><div class="pp"><div><img src="img/lf-pwm-board-front.jpg" alt="Assembled PWM board with a 555 timer IC, two blue trimmer potentiometers and a slide switch" loading="lazy"><span>Component side</span></div><div><img src="img/lf-pwm-board-back.jpg" alt="Solder side of the PWM board" loading="lazy"><span>Solder side</span></div></div><figcaption class="capt">The PWM board I designed in KiCad and soldered by hand. Left: the 555 timer, two trimmers for frequency and duty, and a selector switch. Right: the solder side; every joint is my own work.</figcaption></figure>
+        <figure class="big pic pair"><div class="pp"><div><img src="img/lf-pwm-board-front.jpg" alt="Assembled PWM board with a 555 timer IC, two blue trimmer potentiometers and a slide switch" loading="lazy"><span>Component side</span></div><div><img src="img/lf-pwm-board-back.jpg" alt="Solder side of the PWM board" loading="lazy"><span>Solder side</span></div></div><figcaption class="capt">The PWM board I designed in KiCad and soldered by hand. Left: the 555 timer, two trimmers for frequency and duty, and a selector switch. Right: the solder side.</figcaption></figure>
         <h2>My contribution</h2>
         <ul>
           <li>Assembled the chassis and gearbox, then mounted and calibrated the sensors</li>
@@ -755,7 +755,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <ul>
           <li><b>Lost line meant a dead stop (LF2).</b> With both sensors on white, the logic couldn't tell which way to turn → added the S-R latch to remember the last side that saw the line.</li>
           <li><b>Too fast for the curves.</b> At 3× wheel speed the corrections couldn't keep up → kept the fast gearbox and lowered the motor voltage with PWM.</li>
-          <li><b>Battery at the front (found in hindsight).</b> Its weight loads the sliding skid and adds drag → next time it goes toward the drive axle. I didn't test this, so I claim no lap-time gain.</li>
+          <li><b>Battery at the front (found in hindsight).</b> Its weight loads the sliding skid and adds drag → next time I'd move it toward the drive axle and time the laps to see whether it helps.</li>
         </ul>
         <h2>Takeaway</h2>
         <p>One bit of memory mattered more than any speed upgrade. Without it the robot couldn't finish; with it, the rest was tuning.</p>
@@ -777,8 +777,8 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv" data-view="pill-dispenser" hidden>
   <div class="pband"><div class="w">
     <a class="back" href="#work">← All projects</a>
-    <h1>Smart Pill Dispenser with a Two-Stage Load Check</h1>
-    <p class="tl">An Arduino dispenser that drops each dose on schedule, checks every slot for a missing pill, and keeps alerting until the dose is taken. Design and drawings done; build in progress.</p>
+    <h1>Smart Pill Dispenser with Optical Pill Detection</h1>
+    <p class="tl">An Arduino dispenser that drops each dose on schedule, checks every slot for a missing pill, and keeps alerting until the tray is pulled out. Design and drawings done; build in progress.</p>
   </div></div>
   <div class="w">
     <div class="pg">
@@ -797,14 +797,14 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <ol>
           <li>A stepper turns the disc 24° per dose. The 23° outlet is slightly narrower than a slot, so only the slot above it opens, and pills drop straight into the tray.</li>
           <li>A white LED and a photoresistor look down into the next slot on the black disc. Subtracting an LED-off reading from an LED-on reading removes room light, and a calibrated exponent plus the median of 3 readings makes each call.</li>
-          <li>Pulling the tray out uncovers a floor photoresistor, which logs the dose as taken.</li>
+          <li>Pulling the tray out uncovers a floor photoresistor, and the firmware logs that as the dose taken.</li>
           <li>The firmware is a non-blocking 8-state machine on millis(). Absolute step targets and forward-only rotation keep the slots aligned.</li>
           <li>Before printing, I checked the geometry, sensor layout and firmware with AI-assisted simulations, then drew a 7-sheet A3 drawing set.</li>
         </ol>
         <figure class="big pic"><img src="img/pill-drawing-assembly.jpg" alt="Drawing sheet 1 of 7: general assembly with top view, front view, section A-A and parts list" loading="lazy"><figcaption class="capt"><b>Sheet 1 of 7: general assembly</b> Third-angle projection. Click to zoom. <a href="docs/pill-dispenser-drawings-revC.pdf" target="_blank" rel="noopener">Full drawing set, Rev C (PDF)</a></figcaption></figure>
         <h2>My contribution</h2>
         <ul>
-          <li>Defined the concept and requirements, including the load check my professor asked for</li>
+          <li>Defined the concept and requirements, including the pill detection my professor asked for</li>
           <li>Designed all 5 printed parts in Fusion 360 and drew the drawing set</li>
           <li>Wrote the Arduino firmware: state machine, sensing, calibration and alerts</li>
           <li>Tested the design with AI-assisted simulations and redesigned from the results</li>
@@ -818,15 +818,15 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </ul>
         <h2>Build progress</h2>
         <figure class="big pic"><img src="img/pill-build-l1-printed.jpg" alt="The printed L1 outlet plate next to a Bambu Lab A1 mini printer that is printing the round disc" loading="lazy"><figcaption class="capt"><b>First printed part, Dec 2026</b> The L1 outlet plate in front, with the L2 disc printing behind it.</figcaption></figure>
-        <p>Next come bench tests on the real build: 140 load checks with the lights on and off, 50 dispenses and 30 tray cycles. The results will go here.</p>
+        <p>Next come bench tests on the real build: 140 pill-detection checks with the lights on and off, 50 dispenses and 30 tray cycles.</p>
         <h2>Takeaway</h2>
-        <p>Simulating the sensor before printing caught a layout that would have failed on the bench.</p>
+        <p>Simulating the sensor before printing caught a layout that couldn't tell empty slots from full ones, before it cost a reprint.</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>Date</dt><dd>Nov 2026 – ongoing</dd></div>
         <div><dt>Type</dt><dd>Course project, Mechatronics Laboratory Advanced, Waseda</dd></div>
         <div><dt>Team</dt><dd>Individual</dd></div>
-        <div><dt>My role</dt><dd>All of it: concept, CAD, firmware, printing and assembly</dd></div>
+        <div><dt>My role</dt><dd>Concept, CAD, firmware, 3D printing and assembly</dd></div>
         <div><dt>Status</dt><dd>Design, firmware and drawings done; build in progress</dd></div>
         <div><dt>Tools</dt><dd>Arduino UNO R3 (C++), 28BYJ-48 stepper + ULN2003, LCD1602, photoresistors, Fusion 360, FDM 3D printing</dd></div>
         <div><dt>Skills</dt><dd>Mechatronic system design, embedded C++, optical sensing and calibration, CAD and engineering drawings, design for 3D printing</dd></div>
@@ -846,7 +846,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div class="pg">
       <div class="body">
         <figure class="big pic"><img src="img/cad-steel-plate-drawing.jpg" alt="Fusion 360 drawing sheet of a 500 by 500 by 10 mm steel plate with a 24 by 24 grid of 10 mm through-holes, front, side and isometric views"><figcaption class="capt"><b>Assignment 2: drawing</b> 500 × 500 × 10 mm steel plate with 576 Ø10 through-holes on an 18 mm pitch. Click to read the dimensions.</figcaption></figure>
-        <p>The brief was to keep a square steel plate's outer dimensions (0.5 m × 0.5 m × 10 mm) while making it lighter and better at getting rid of heat, without giving up structural rigidity. I answered with a regular grid of small through-holes that stops 43 mm from every edge, so the plate keeps a solid frame around the perforated field.</p>
+        <p>The brief was to keep a square steel plate's outer dimensions (0.5 m × 0.5 m × 10 mm) and its structural rigidity while making it lighter and better at dissipating heat. I answered with a regular grid of small through-holes that stops 43 mm from every edge, so the plate keeps a solid frame around the perforated field.</p>
         <div class="kn">
           <div><b class="num">−18%</b><span>mass: 16.07 kg vs 19.6 kg solid</span></div>
           <div><b class="num">+17%</b><span>surface area: 6105 vs 5200 cm²</span></div>
@@ -855,9 +855,9 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>Design choices</h2>
         <ul>
-          <li>Many small holes instead of a few big cut-outs spread the removed material evenly, so no part of the plate is left weak.</li>
+          <li>Many small holes instead of a few big cut-outs spread the removed material evenly across the plate.</li>
           <li>A solid 43 mm frame around the hole field keeps the edges intact.</li>
-          <li>Each hole adds its inner wall, so the surface area goes up 17% even though material comes out.</li>
+          <li>The inner walls of the holes increase the total surface area by 17%.</li>
         </ul>
         <h2>Assignment 1: learning the tool</h2>
         <figure class="big pic"><img src="img/cad-snowman-fusion360.jpg" alt="Fusion 360 screenshot of a snowman model built from revolved and extruded bodies" loading="lazy"><figcaption class="capt"><b>Assignment 1: first Fusion 360 model</b> A snowman built from revolved bodies with extruded details (hat, buttons, arms), following the course's tutorial video.</figcaption></figure>
@@ -879,7 +879,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
   <div class="pband"><div class="w">
     <a class="back" href="#skills">← Skills</a>
     <h1>SCARA Motion Planning in MATLAB</h1>
-    <p class="tl">Final project for Fundamentals of Robotics at Waseda: plan a SCARA robot's move from A to C over an obstacle, with smooth position, velocity and acceleration.</p>
+    <p class="tl">Final project for Fundamentals of Robotics at Waseda: I planned a SCARA robot's 6-second move from A to C over an obstacle in MATLAB, with continuous position, velocity and acceleration.</p>
   </div></div>
   <div class="w">
     <div class="pg">
@@ -894,7 +894,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         </div>
         <h2>How I planned it</h2>
         <ul>
-          <li>I planned in joint space. Solving IK only at A, B and C fixes the whole path before the robot moves and avoids solving IK at every step, where a singular pose could appear.</li>
+          <li>I planned in joint space: IK only at A, B and C, then interpolation of the joint angles between them, so the whole path is fixed before the robot moves.</li>
           <li>The lecture's LSPB profile has jumps in acceleration, so I kept its constant-velocity middle and replaced each 0.5 s blend with a quintic that matches position and velocity and brings acceleration to zero at both ends.</li>
           <li>det J = L₁L₂ sin θ₂, so the arm is singular only at θ₂ = 0° or 180°. The path stays between 90° and 120°, and limiting θ₂ ≥ 0° picks a single elbow solution.</li>
         </ul>
@@ -929,12 +929,12 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
 <article class="pv s2" data-view="summary" hidden>
   <div class="w">
     <a class="back" href="#home">← Home</a>
-    <div class="top"><img src="img/portrait.jpg" alt="" width="120" height="120"><div><h1>Profile at a glance</h1><ul class="ql"><li><b>Now:</b> 3rd-year Mechanical Engineering, Waseda University (minor in Applied Mechanics and Aerospace Engineering)</li><li><b>Graduating:</b> Sep 2028</li><li><b>Looking for:</b> mechanical / aerospace R&amp;D internships</li><li><b>Interests:</b> hardware (design, build, test) and simulation (CFD, CAE)</li></ul></div></div>
+    <div class="top"><img src="img/portrait.jpg" alt="" width="120" height="120"><div><h1>Profile at a glance</h1><ul class="ql"><li><b>Now:</b> Third-year mechanical engineering student, Waseda University (minor in Applied Mechanics and Aerospace Engineering)</li><li><b>Graduating:</b> Sep 2028</li><li><b>Looking for:</b> mechanical / aerospace R&amp;D internships</li><li><b>Interests:</b> hardware (design, build, test) and simulation (CFD, CAE); building toward a small solar UAV</li></ul></div></div>
     <div class="grid">
-      <div><h2>Strengths</h2><ul><li>Research CFD from mesh to plots in Prof. Kenji Takizawa's lab (<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>): Pointwise, IGA preprocessing, cluster runs, ParaView</li><li>I check my own runs. So far I've caught an under-resolved near-wall mesh, a CFL violation and a 200× viscosity mismatch</li><li>Hardware too: a logic-gate robot I wired and soldered, an Arduino pill dispenser, a MATLAB trajectory planner, Fusion 360 drawings</li><li>Korean (native), English (bilingual, TOEFL 112), Japanese (limited working); learning German (beginner)</li></ul></div>
-      <div><h2>Best evidence</h2><ul><li><a href="#clark-y">Clark-Y through stall</a>: one 0°→60° rotating-mesh run; stall at ≈ 21°</li><li><a href="#pill-dispenser">Smart pill dispenser</a>: Arduino build with an optical pill check, redesigned before printing (in progress)</li><li><a href="#orifice-venturi">Orifice vs. Venturi</a>: first lab CFD, report in LaTeX + Python</li><li><a href="#counter-drone">Counter-drone proposal</a>: Division Commander's Commendation, 4th of 23 entries</li><li><a href="#lf-robot">Logic-gate robot</a>: 29 s for 3 laps, 3rd of 8</li><li><a href="#scara">SCARA planner</a>: MATLAB joint-space trajectory with continuous acceleration</li></ul></div>
+      <div><h2>Strengths</h2><ul><li>CFD in Prof. Kenji Takizawa's lab (<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>): Pointwise meshing, IGA preprocessing, cluster runs and ParaView post-processing</li><li>Verified my own runs: in the Clark-Y study I caught an under-resolved near-wall mesh, a CFL violation and a 200× viscosity error</li><li>Hardware and code: a logic-gate robot I wired and soldered, an Arduino pill dispenser (in progress), a MATLAB trajectory planner, Fusion 360 drawings</li><li>Korean (native), English (bilingual, TOEFL 112), Japanese (limited working); learning German (beginner)</li></ul></div>
+      <div><h2>Project highlights</h2><ul><li><a href="#clark-y">Clark-Y through stall</a>: one 0°→60° rotating-mesh run; stall at ≈ 21°</li><li><a href="#pill-dispenser">Smart pill dispenser</a>: Arduino build with optical pill detection, redesigned before printing (in progress)</li><li><a href="#orifice-venturi">Orifice vs. Venturi</a>: first lab CFD, report in LaTeX + Python</li><li><a href="#counter-drone">Counter-drone proposal</a>: Division Commander's Commendation, 4th of 23 entries</li><li><a href="#lf-robot">Logic-gate robot</a>: 29 s for 3 laps, 3rd of 8</li><li><a href="#scara">SCARA planner</a>: MATLAB joint-space trajectory with continuous acceleration</li></ul></div>
       <div><h2>Beyond engineering</h2><ul><li>Football: LW / LAM for AKAONI, Waseda's Korean football club; big Messi fan</li><li>Band club VP and drummer</li><li>Maths and science tutor in three languages since 2025</li></ul></div>
-      <div><h2>Also</h2><ul><li>TU Delft Aeronautical Engineering certificate, 87%</li><li>IB Diploma 40/45</li><li>Building toward a small solar UAV</li></ul></div>
+      <div><h2>Credentials</h2><ul><li>TU Delft Aeronautical Engineering certificate, 87%</li><li>IB Diploma 40/45</li></ul></div>
     </div>
   </div>
 </article>
