@@ -245,7 +245,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <h3><a class="tl" href="#clark-y">Clark-Y airfoil through stall</a></h3>
       <p>I built the mesh and ran a rotating-mesh CFD simulation that pitches a Clark-Y from 0° to 60° in one run, from attached flow to deep stall.</p>
       <div class="spec">
-        <div><b>≈ 21°</b><span>stall angle, pitching up</span></div>
+        <div><b>≈ 28°</b><span>full stall, pitching up</span></div>
         <div><b>1 run</b><span>instead of 5 fixed-angle cases</span></div>
         <div><b>12,638</b><span>IGA elements, 24-zone mesh</span></div>
       </div>
@@ -553,15 +553,15 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <div class="body">
         <figure class="big pic"><img src="img/clark-y-deep-stall.jpg" alt="Velocity field around the Clark-Y airfoil in deep stall"><div class="leg"><img class="lg" src="img/clark-y-legend-velocity.png" alt="Colour scale: velocity, 0 to 167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt">Velocity magnitude in deep stall: large vortices shed from the pitching airfoil and carried downstream. ParaView output from my midterm presentation.</figcaption></figure>
         <div class="big"><div class="fig" id="regime"><svg id="af"></svg></div><p class="capt">Flow regimes I identified, by angle of attack. These are dynamic-stall angles (reduced pitch rate k ≈ 0.021). Airfoil drawn from the standard Clark-Y coordinates.</p></div>
-        <p>I built the mesh and ran a 2D incompressible flow simulation of a Clark-Y airfoil pitching continuously from 0° to 60°. A rotating inner mesh, joined to a fixed outer mesh through a slip interface, replaced five planned fixed-angle runs with one and showed the airfoil stalling at about 21°.</p>
+        <p>I built the mesh and ran a 2D incompressible flow simulation of a Clark-Y airfoil pitching continuously from 0° to 60°. A rotating inner mesh, joined to a fixed outer mesh through a slip interface, replaced five planned fixed-angle runs with one and showed lift collapsing (full stall) at about 28°.</p>
         <div class="kn">
-          <div><b class="num">≈ 21°</b><span>stall during pitch-up</span></div>
-          <div><b class="num">≈ 15° / 26°</b><span>separation onset / deep stall</span></div>
+          <div><b class="num">15.4</b><span>max L/D, at α ≈ 7.5°</span></div>
+          <div><b class="num">≈ 15° / 28°</b><span>stall onset / full stall</span></div>
           <div><b class="num">1 run</b><span>in place of 5 planned fixed-angle runs</span></div>
           <div><b class="num">12,638</b><span>IGA elements, 14,110 control points</span></div>
         </div>
         <h2>Why</h2>
-        <p>I came across the Clark-Y while designing my own solar UAV; its flat lower surface makes it easy to build. I wanted to see how it behaves from cruise to well past stall, and eventually to get C<sub>L</sub>, C<sub>D</sub> and L/D against α.</p>
+        <p>I came across the Clark-Y while designing my own solar UAV; its flat lower surface makes it easy to build. I wanted to see how it behaves from cruise to well past stall, and to get C<sub>L</sub>, C<sub>D</sub> and L/D against α.</p>
         <h2>How</h2>
         <ol>
           <li>Built a 24-zone structured mesh in Pointwise with a circular rotating region, a blunt trailing edge and two wake blocks.</li>
@@ -580,10 +580,13 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <h2>Results</h2>
         <ul>
           <li>α ≤ 11.5°: attached flow</li>
-          <li>α ≈ 15°: separation starts near the trailing edge</li>
-          <li>α ≈ 21°: separation reaches the leading edge and the airfoil stalls</li>
-          <li>α ≥ 26°: deep stall with large leading-edge vortices</li>
+          <li>α ≈ 15°: separation starts near the trailing edge (stall onset)</li>
+          <li>α ≈ 17–18°: vortices are shed from the trailing edge</li>
+          <li>α ≈ 21°: separation reaches the leading edge</li>
+          <li>α ≈ 26°: large leading-edge vortices are shed</li>
+          <li>α ≈ 28°: lift collapses, C<sub>L</sub> 2.70 → 0.89 (full stall)</li>
         </ul>
+        <p>From the surface forces, C<sub>L</sub> rises linearly up to α ≈ 15° and reaches 2.70 before the collapse. The maximum L/D is about 15.4 at α ≈ 7.5°, and for α ≥ 45° C<sub>D</sub> is larger than C<sub>L</sub>.</p>
         <figure class="big pic vid"><video data-rate="1.8" data-max="60" data-reg="1" src="img/clark-y-velocity.mp4" poster="img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="Velocity field over the full 0 to 60 degree pitch-up"></video><div class="leg"><img class="lg" src="img/clark-y-legend-velocity.png" alt="Colour scale: velocity, 0 to 167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt"><b>Velocity field, 0° → 60°</b> The label under the video names the regime at each angle.</figcaption></figure>
         <figure class="big pic vid"><video data-rate="1.8" data-max="60" data-reg="1" src="img/clark-y-pressure.mp4" poster="img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="Pressure field over the full 0 to 60 degree pitch-up"></video><div class="leg"><img class="lg" src="img/clark-y-legend-pressure.png" alt="Colour scale: pressure, −30.9 to 4.4 kPa" width="669" height="164" loading="lazy"></div><figcaption class="capt"><b>Pressure field, same run</b> The vortex cores show up as ringed spots that roll off the airfoil and travel downstream as the angle of attack grows.</figcaption></figure>
         <p>Two caveats. The airfoil pitches up at k ≈ 0.021, so stall can come later than in a static wind-tunnel test. The viscosity mismatch also puts the run at Re ≈ 7.8 × 10⁸ instead of about 3.9 × 10⁶. I haven't checked these angles against wind-tunnel data yet.</p>
@@ -593,7 +596,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>A time step of 0.01 violated the CFL condition → halved it to 0.005.</li>
         </ul>
         <h2>Takeaway and next</h2>
-        <p>Checking the input file against the real flight condition caught an error the flow plots alone would not have shown. Next, I want to extract C<sub>L</sub>, C<sub>D</sub> and L/D from the force history, check near-wall resolution (y+), and compare with published wind-tunnel data.</p>
+        <p>Checking the input file against the real flight condition caught an error the flow plots alone would not have shown. Next, I want to check near-wall resolution (y+) and compare C<sub>L</sub> and C<sub>D</sub> with published wind-tunnel data.</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>Date</dt><dd>Sep 2026 – ongoing</dd></div>
@@ -601,7 +604,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <div><dt>Team</dt><dd>Individual, advised by Thejaka Jayasinghe</dd></div>
         <div><dt>My role</dt><dd>Meshing, preprocessing, solver setup, simulation, analysis</dd></div>
         <div><dt>Tools</dt><dd>Pointwise, in-house IGA flow solver, ParaView, Linux cluster</dd></div>
-        <div><dt>Status</dt><dd>Phase 1 (flow visualization) complete; force coefficients in progress</dd></div>
+        <div><dt>Status</dt><dd>Flow visualization and force coefficients (C<sub>L</sub>, C<sub>D</sub>, L/D) complete</dd></div>
         <div><dt>Skills</dt><dd>CFD, moving-mesh simulation (ST-SI), isogeometric analysis</dd></div>
       </dl></aside>
     </div>
@@ -932,7 +935,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div class="top"><img src="img/portrait.jpg" alt="" width="120" height="120"><div><h1>Profile at a glance</h1><ul class="ql"><li><b>Now:</b> Third-year mechanical engineering student, Waseda University (minor in Applied Mechanics and Aerospace Engineering)</li><li><b>Graduating:</b> Sep 2028</li><li><b>Looking for:</b> mechanical / aerospace R&amp;D internships</li><li><b>Interests:</b> hardware (design, build, test) and simulation (CFD, CAE); building toward a small solar UAV</li></ul></div></div>
     <div class="grid">
       <div><h2>Strengths</h2><ul><li>CFD in Prof. Kenji Takizawa's lab (<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>): Pointwise meshing, IGA preprocessing, cluster runs and ParaView post-processing</li><li>Identified insufficient near-wall mesh resolution, a CFL condition violation and a factor-of-200 viscosity discrepancy in the Clark-Y simulation</li><li>Hardware and code: a logic-gate robot I wired and soldered, an Arduino pill dispenser (in progress), a MATLAB trajectory planner, Fusion 360 drawings</li><li>Korean (native), English (bilingual, TOEFL 112), Japanese (limited working); learning German (beginner)</li></ul></div>
-      <div><h2>Project highlights</h2><ul><li><a href="#clark-y">Clark-Y through stall</a>: one 0°→60° rotating-mesh run; stall at ≈ 21°</li><li><a href="#pill-dispenser">Smart pill dispenser</a>: Arduino build with optical pill detection, redesigned before printing (in progress)</li><li><a href="#orifice-venturi">Orifice vs. Venturi</a>: first lab CFD, report in LaTeX + Python</li><li><a href="#counter-drone">Counter-drone proposal</a>: Division Commander's Commendation, 4th of 23 entries</li><li><a href="#lf-robot">Logic-gate robot</a>: 29 s for 3 laps, 3rd of 8</li><li><a href="#scara">SCARA planner</a>: MATLAB joint-space trajectory with continuous acceleration</li></ul></div>
+      <div><h2>Project highlights</h2><ul><li><a href="#clark-y">Clark-Y through stall</a>: one 0°→60° rotating-mesh run; max L/D ≈ 15.4, full stall at ≈ 28°</li><li><a href="#pill-dispenser">Smart pill dispenser</a>: Arduino build with optical pill detection, redesigned before printing (in progress)</li><li><a href="#orifice-venturi">Orifice vs. Venturi</a>: first lab CFD, report in LaTeX + Python</li><li><a href="#counter-drone">Counter-drone proposal</a>: Division Commander's Commendation, 4th of 23 entries</li><li><a href="#lf-robot">Logic-gate robot</a>: 29 s for 3 laps, 3rd of 8</li><li><a href="#scara">SCARA planner</a>: MATLAB joint-space trajectory with continuous acceleration</li></ul></div>
       <div><h2>Beyond engineering</h2><ul><li>Football: LW / LAM for AKAONI, Waseda's Korean football club; big Messi fan</li><li>Band club VP and drummer</li><li>Maths and science tutor in three languages since 2025</li></ul></div>
       <div><h2>Credentials</h2><ul><li>TU Delft Aeronautical Engineering certificate, 87%</li><li>IB Diploma 40/45</li></ul></div>
     </div>
@@ -1090,7 +1093,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- Clark-Y outline (standard coordinates, % chord) ---------- */
 const pts=[[0,3.5],[1.25,5.45],[2.5,6.5],[5,7.9],[7.5,8.85],[10,9.6],[15,10.69],[20,11.36],[30,11.7],[40,11.4],[50,10.52],[60,9.15],[70,7.35],[80,5.22],[90,2.8],[95,1.49],[100,.12],[100,0],[80,0],[60,0],[40,0],[30,0],[20,.03],[15,.15],[10,.42],[7.5,.63],[5,.93],[2.5,1.47],[1.25,1.93]].map(([x,y])=>[x/100,y/100]);
 const foil=(cx,cy,c,a)=>{const r=a*Math.PI/180,co=Math.cos(r),si=Math.sin(r);return pts.map(([x,y],k)=>{const dx=x-.25;return (k?'L':'M')+(cx+(dx*co+y*si)*c).toFixed(1)+' '+(cy-(-dx*si+y*co)*c).toFixed(1)}).join('')+'Z'};
-const bands=[[0,15,.14],[15,21,.38],[21,26,.68],[26,61,1]];
+const bands=[[0,15,.14],[15,21,.38],[21,28,.68],[28,61,1]];
 const mixv=(a,base,acc)=>{const b=bands.find(b=>a>=b[0]&&a<b[1]);return `color-mix(in srgb, ${acc} ${Math.round(b[2]*100)}%, ${base})`};
 const amix=a=>mixv(a,'var(--bg)','var(--aa)');
 const arrow=(x1,y,x2)=>`<path d="M${x1} ${y}H${x2}m-7 -5l7 5l-7 5" fill="none" stroke="var(--am)" stroke-width="1.5"/>`;
@@ -1195,7 +1198,7 @@ document.getElementById('ap').addEventListener('click',()=>setA(2));
 
 /* ---------- Clark-Y regime figure on the project page ---------- */
 const s=document.getElementById('af');
-const cols=[{a:0,t:'Attached flow'},{a:15,t:'Separation starts'},{a:21,t:'Stall'},{a:26,t:'Deep stall'},{a:60,t:'End of sweep'}];
+const cols=[{a:0,t:'Attached flow'},{a:15,t:'Stall onset'},{a:21,t:'LE separation'},{a:28,t:'Full stall'},{a:60,t:'End of sweep'}];
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const small=W<520,cw=W/cols.length,c=Math.min(cw*.72,130,(H-150)/.96);
@@ -1208,7 +1211,7 @@ const draw=()=>{
     g+=`<path d="${foil(cx,cy,c,o.a)}" fill="${fa(o.a)}" stroke="var(--ink)" stroke-width="1.2"/><text class="b" x="${cx}" y="${ly}" text-anchor="middle">${o.a}°</text>`;
     if(!small)g+=`<text class="m" x="${cx}" y="${ly+19}" text-anchor="middle">${o.t}</text>`;
     g+=`<line x1="${cx}" y1="${small?ly+8:ly+28}" x2="${x(o.a)}" y2="${by-3}" stroke="var(--mute)"/>`});
-  [0,15,21,26,60].forEach(a=>{g+=`<text class="m" x="${x(a)}" y="${by+bh+19}" text-anchor="middle">${a}°</text>`});
+  [0,15,21,28,60].forEach(a=>{g+=`<text class="m" x="${x(a)}" y="${by+bh+19}" text-anchor="middle">${a}°</text>`});
   if(!small)g+=`<text class="m" x="${x(43)}" y="${by+bh+19}" text-anchor="middle">angle of attack α</text>`;
   s.innerHTML=g};
 const ra=new ResizeObserver(draw);ra.observe(s);
@@ -1231,11 +1234,11 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
 
 /* ---------- live angle-of-attack readout under the Clark-Y videos ---------- */
-const REG=[[0,15,'Attached flow',.14],[15,17,'Trailing-edge separation',.3],[17,21,'Vortex shedding',.45],[21,26,'Stall',.7],[26,61,'Deep stall',1]];
+const REG=[[0,15,'Attached flow',.14],[15,17,'Trailing-edge separation',.3],[17,21,'Trailing-edge vortex shedding',.45],[21,26,'Leading-edge separation',.6],[26,28,'Leading-edge vortex shedding',.8],[28,61,'Full stall',1]];
 document.querySelectorAll('video[data-rate]').forEach(v=>{
   const rate=+v.dataset.rate,amax=+v.dataset.max,reg=!!v.dataset.reg;
   const ab=document.createElement('div');ab.className='ab';
-  const ticks=reg?[0,15,21,26,60]:[0,15,30,45,60];
+  const ticks=reg?[0,15,21,28,60]:[0,15,30,45,60];
   ab.innerHTML=`<div class="ar"><span class="av">α = 0.0°</span>${reg?'<span class="ag">Attached flow</span>':''}<span class="an">α read from the video frames · drag the bar to scrub</span></div><div class="at" role="slider" tabindex="0" aria-label="Angle of attack" aria-valuemin="0" aria-valuemax="${amax}" aria-valuenow="0">${reg?REG.map(r=>`<i style="left:${r[0]/amax*100}%;width:${(Math.min(r[1],amax)-r[0])/amax*100}%;background:color-mix(in srgb, var(--acc) ${r[3]*100}%, var(--bg))"></i>`).join(''):''}<u></u><b></b></div><div class="ax">${ticks.map((t,i)=>`<span class="${i&&i<ticks.length-1&&reg?'o':''}" style="left:${t/amax*100}%">${t}°</span>`).join('')}</div>`;
   v.after(ab);
   const av=ab.querySelector('.av'),ag=ab.querySelector('.ag'),bar=ab.querySelector('.at'),mk=bar.querySelector('b'),fill=bar.querySelector('u');

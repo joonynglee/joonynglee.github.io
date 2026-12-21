@@ -251,7 +251,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <h3><a class="tl" href="#clark-y">Clark-Y翼型の失速過程を追う</a></h3>
       <p>Pointwiseでメッシュを作成し、Clark-Yを0°から60°までピッチングさせる回転メッシュCFDを実行しました。付着流れから深い失速までを、1回の計算で追っています。</p>
       <div class="spec">
-        <div><b>≈ 21°</b><span>失速角（ピッチアップ時）</span></div>
+        <div><b>≈ 28°</b><span>完全失速（ピッチアップ時）</span></div>
         <div><b>計算1回</b><span>固定迎角5ケースの代わりに</span></div>
         <div><b>12,638</b><span>IGA要素、24ゾーンのメッシュ</span></div>
       </div>
@@ -559,15 +559,15 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <div class="body">
         <figure class="big pic"><img src="../img/clark-y-deep-stall.jpg" alt="深い失速状態のClark-Y翼型まわりの速度場"><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="カラースケール：速度 0〜167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt">深い失速での速度の大きさ：ピッチングする翼から大きな渦が放出され、下流へ運ばれていきます。中間発表で使ったParaViewの出力です。</figcaption></figure>
         <div class="big"><div class="fig" id="regime"><svg id="af"></svg></div><p class="capt">迎角ごとに私が分類した流れの領域です。いずれも動的失速での角度です（無次元角速度 k ≈ 0.021）。翼型は標準のClark-Y座標から描いています。</p></div>
-        <p>メッシュを自作し、0°から60°まで連続的にピッチングするClark-Y翼型の2次元非圧縮性流れを解析しました。回転する内側メッシュをスリップ界面で固定の外側メッシュとつなぎ、予定していた固定迎角5ケースを1回の計算に置き換えました。このピッチアップ計算では、迎角約21°で剥離が前縁まで達し、失速が生じました。</p>
+        <p>メッシュを自作し、0°から60°まで連続的にピッチングするClark-Y翼型の2次元非圧縮性流れを解析しました。回転する内側メッシュをスリップ界面で固定の外側メッシュとつなぎ、予定していた固定迎角5ケースを1回の計算に置き換えました。このピッチアップ計算では、迎角約28°で揚力が急減し、完全失速が生じました。</p>
         <div class="kn">
-          <div><b class="num">≈ 21°</b><span>ピッチアップ中の失速</span></div>
-          <div><b class="num">≈ 15° / 26°</b><span>剥離開始 / 深い失速</span></div>
+          <div><b class="num">15.4</b><span>最大揚抗比 L/D（α ≈ 7.5°）</span></div>
+          <div><b class="num">≈ 15° / 28°</b><span>失速開始 / 完全失速</span></div>
           <div><b class="num">計算1回</b><span>予定していた固定迎角5ケースの代わりに</span></div>
           <div><b class="num">12,638</b><span>IGA要素、制御点14,110個</span></div>
         </div>
         <h2>背景</h2>
-        <p>Clark-Yは個人で設計しているソーラーUAVで出会った翼型で、下面が平らなので製作しやすいのが特徴です。巡航から失速をはるかに超える迎角までの振る舞いを確かめ、最終的にはαに対するC<sub>L</sub>、C<sub>D</sub>、L/Dを求めることが目的でした。</p>
+        <p>Clark-Yは個人で設計しているソーラーUAVで出会った翼型で、下面が平らなので製作しやすいのが特徴です。巡航から失速をはるかに超える迎角までの振る舞いを確かめ、αに対するC<sub>L</sub>、C<sub>D</sub>、L/Dを求めることが目的でした。</p>
         <h2>手法</h2>
         <ol>
           <li>Pointwiseで、円形の回転領域、ブラント後縁、2つの後流ブロックをもつ24ゾーンの構造格子を作成しました。</li>
@@ -586,10 +586,13 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <h2>結果</h2>
         <ul>
           <li>α ≤ 11.5°：付着流れ</li>
-          <li>α ≈ 15°：後縁付近で剥離が始まる</li>
-          <li>α ≈ 21°：剥離が前縁まで達し、翼が失速</li>
-          <li>α ≥ 26°：前縁の大きな渦を伴う深い失速（ディープストール）</li>
+          <li>α ≈ 15°：後縁付近で剥離が始まる（失速開始）</li>
+          <li>α ≈ 17–18°：後縁から渦が放出される</li>
+          <li>α ≈ 21°：剥離が前縁まで達する</li>
+          <li>α ≈ 26°：前縁から大きな渦が放出される</li>
+          <li>α ≈ 28°：揚力が急減、C<sub>L</sub> 2.70 → 0.89（完全失速）</li>
         </ul>
+        <p>翼面に働く力から求めたC<sub>L</sub>は、α ≈ 15°まで線形に増加し、急減する直前に2.70まで上がります。最大揚抗比L/Dはα ≈ 7.5°で約15.4で、α ≥ 45°ではC<sub>D</sub>がC<sub>L</sub>を上回ります。</p>
         <figure class="big pic vid"><video data-rate="1.8" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の速度場"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="カラースケール：速度 0〜167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt"><b>速度場、0° → 60°</b>動画の下のラベルに、各迎角での流れの領域を表示しています。</figcaption></figure>
         <figure class="big pic vid"><video data-rate="1.8" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°から60°までのピッチアップ全体の圧力場"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-pressure.png" alt="カラースケール：圧力 −30.9〜4.4 kPa" width="669" height="164" loading="lazy"></div><figcaption class="capt"><b>圧力場（同じ計算）</b>渦核はリング状の斑点として現れ、迎角が大きくなるにつれて翼から巻き離れ、下流へ移動していきます。</figcaption></figure>
         <p>注意点が2つあります。翼はk ≈ 0.021でピッチアップしているため、静的な風洞試験より失速が遅れて現れることがあります。また粘性係数のずれにより、この計算は飛行条件の約3.9 × 10⁶ではなくRe ≈ 7.8 × 10⁸に相当します。これらの角度は、まだ風洞データと比較していません。</p>
@@ -599,7 +602,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>タイムステップ0.01ではCFL条件を満たせなかった → 半分の0.005にした。</li>
         </ul>
         <h2>学びと次のステップ</h2>
-        <p>入力ファイルを実際の飛行条件と照らし合わせたことで、流れの図だけでは見えなかった誤りを見つけられました。次は、空力の時刻歴からC<sub>L</sub>、C<sub>D</sub>、L/Dを抽出し、壁面近傍の解像度（y+）を確認したうえで、公開されている風洞データと比較する予定です。</p>
+        <p>入力ファイルを実際の飛行条件と照らし合わせたことで、流れの図だけでは見えなかった誤りを見つけられました。次は、壁面近傍の解像度（y+）を確認し、C<sub>L</sub>とC<sub>D</sub>を公開されている風洞データと比較する予定です。</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>期間</dt><dd>2026年9月 – 進行中</dd></div>
@@ -607,7 +610,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <div><dt>体制</dt><dd>個人（指導：Thejaka Jayasinghe）</dd></div>
         <div><dt>担当</dt><dd>メッシュ作成、前処理、ソルバ設定、計算、分析</dd></div>
         <div><dt>ツール</dt><dd>Pointwise、研究室独自のIGA流体ソルバ、ParaView、Linuxクラスタ</dd></div>
-        <div><dt>状況</dt><dd>フェーズ1（流れの可視化）完了、空力係数は解析中</dd></div>
+        <div><dt>状況</dt><dd>流れの可視化と空力係数（C<sub>L</sub>、C<sub>D</sub>、L/D）の解析が完了</dd></div>
         <div><dt>スキル</dt><dd>CFD、移動メッシュ解析（ST-SI）、アイソジオメトリック解析</dd></div>
       </dl></aside>
     </div>
@@ -938,7 +941,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div class="top"><img src="../img/portrait.jpg" alt="" width="120" height="120"><div><h1>プロフィール概要</h1><ul class="ql"><li><b>現在：</b>早稲田大学 機械工学 3年（副専攻：応用力学・航空宇宙工学）</li><li><b>卒業予定：</b>2028年9月</li><li><b>希望：</b>機械・航空宇宙分野のR&amp;Dインターンシップ</li><li><b>関心：</b>ハードウェア（設計・製作・試験）とシミュレーション（CFD・CAE）。小型ソーラーUAVの製作に向けて準備中</li></ul></div></div>
     <div class="grid">
       <div><h2>強み</h2><ul><li>滝沢研二教授の研究室（<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>）で研究CFDを担当：Pointwiseでのメッシュ作成、IGA前処理、クラスタ計算、ParaViewでの後処理</li><li>Clark-Yの解析で、壁面近傍メッシュの解像度不足、CFL条件の違反、粘性係数の200倍の設定ミスを特定</li><li>ハードウェアとコード：自分で配線・はんだ付けした論理ゲートのロボット、Arduinoの薬ディスペンサー（製作中）、MATLABの軌道計画、Fusion 360の図面</li><li>韓国語（ネイティブ）、英語（バイリンガル、TOEFL 112）、日本語（業務上の基本的なやり取りが可能）。ドイツ語は初級レベルで学習中</li></ul></div>
-      <div><h2>代表プロジェクト</h2><ul><li><a href="#clark-y">Clark-Yの失速過程</a>：0°→60°の回転メッシュ計算1回、約21°で失速</li><li><a href="#pill-dispenser">スマート薬ディスペンサー</a>：Arduinoを用いた設計、シミュレーションで光学センサーの配置を改善してから印刷（製作中）</li><li><a href="#orifice-venturi">オリフィスとベンチュリ</a>：研究室で初めてのCFD、LaTeX＋Pythonでレポート</li><li><a href="#counter-drone">対ドローン提案</a>：師団長賞（努力賞）、23件中4位</li><li><a href="#lf-robot">論理ゲートのロボット</a>：3周29秒、8人中3位</li><li><a href="#scara">SCARAの軌道計画</a>：加速度まで連続な、MATLABでの関節空間軌道</li></ul></div>
+      <div><h2>代表プロジェクト</h2><ul><li><a href="#clark-y">Clark-Yの失速過程</a>：0°→60°の回転メッシュ計算1回、最大L/D ≈ 15.4、約28°で完全失速</li><li><a href="#pill-dispenser">スマート薬ディスペンサー</a>：Arduinoを用いた設計、シミュレーションで光学センサーの配置を改善してから印刷（製作中）</li><li><a href="#orifice-venturi">オリフィスとベンチュリ</a>：研究室で初めてのCFD、LaTeX＋Pythonでレポート</li><li><a href="#counter-drone">対ドローン提案</a>：師団長賞（努力賞）、23件中4位</li><li><a href="#lf-robot">論理ゲートのロボット</a>：3周29秒、8人中3位</li><li><a href="#scara">SCARAの軌道計画</a>：加速度まで連続な、MATLABでの関節空間軌道</li></ul></div>
       <div><h2>エンジニアリング以外</h2><ul><li>サッカー：早稲田の韓国人サッカーサークルAKAONIでLW / LAM、大のメッシファン</li><li>バンドサークルの副代表・ドラム担当</li><li>2025年から3言語で数学・理科の家庭教師</li></ul></div>
       <div><h2>資格・修了</h2><ul><li>TU Delftの航空工学修了証、87%</li><li>IBディプロマ 40/45</li></ul></div>
     </div>
@@ -1096,7 +1099,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- Clark-Y outline (standard coordinates, % chord) ---------- */
 const pts=[[0,3.5],[1.25,5.45],[2.5,6.5],[5,7.9],[7.5,8.85],[10,9.6],[15,10.69],[20,11.36],[30,11.7],[40,11.4],[50,10.52],[60,9.15],[70,7.35],[80,5.22],[90,2.8],[95,1.49],[100,.12],[100,0],[80,0],[60,0],[40,0],[30,0],[20,.03],[15,.15],[10,.42],[7.5,.63],[5,.93],[2.5,1.47],[1.25,1.93]].map(([x,y])=>[x/100,y/100]);
 const foil=(cx,cy,c,a)=>{const r=a*Math.PI/180,co=Math.cos(r),si=Math.sin(r);return pts.map(([x,y],k)=>{const dx=x-.25;return (k?'L':'M')+(cx+(dx*co+y*si)*c).toFixed(1)+' '+(cy-(-dx*si+y*co)*c).toFixed(1)}).join('')+'Z'};
-const bands=[[0,15,.14],[15,21,.38],[21,26,.68],[26,61,1]];
+const bands=[[0,15,.14],[15,21,.38],[21,28,.68],[28,61,1]];
 const mixv=(a,base,acc)=>{const b=bands.find(b=>a>=b[0]&&a<b[1]);return `color-mix(in srgb, ${acc} ${Math.round(b[2]*100)}%, ${base})`};
 const amix=a=>mixv(a,'var(--bg)','var(--aa)');
 const arrow=(x1,y,x2)=>`<path d="M${x1} ${y}H${x2}m-7 -5l7 5l-7 5" fill="none" stroke="var(--am)" stroke-width="1.5"/>`;
@@ -1201,7 +1204,7 @@ document.getElementById('ap').addEventListener('click',()=>setA(2));
 
 /* ---------- Clark-Y regime figure on the project page ---------- */
 const s=document.getElementById('af');
-const cols=[{a:0,t:'付着流れ'},{a:15,t:'剥離開始'},{a:21,t:'失速'},{a:26,t:'深い失速'},{a:60,t:'スイープ終了'}];
+const cols=[{a:0,t:'付着流れ'},{a:15,t:'失速開始'},{a:21,t:'前縁剥離'},{a:28,t:'完全失速'},{a:60,t:'スイープ終了'}];
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const small=W<520,cw=W/cols.length,c=Math.min(cw*.72,130,(H-150)/.96);
@@ -1214,7 +1217,7 @@ const draw=()=>{
     g+=`<path d="${foil(cx,cy,c,o.a)}" fill="${fa(o.a)}" stroke="var(--ink)" stroke-width="1.2"/><text class="b" x="${cx}" y="${ly}" text-anchor="middle">${o.a}°</text>`;
     if(!small)g+=`<text class="m" x="${cx}" y="${ly+19}" text-anchor="middle">${o.t}</text>`;
     g+=`<line x1="${cx}" y1="${small?ly+8:ly+28}" x2="${x(o.a)}" y2="${by-3}" stroke="var(--mute)"/>`});
-  [0,15,21,26,60].forEach(a=>{g+=`<text class="m" x="${x(a)}" y="${by+bh+19}" text-anchor="middle">${a}°</text>`});
+  [0,15,21,28,60].forEach(a=>{g+=`<text class="m" x="${x(a)}" y="${by+bh+19}" text-anchor="middle">${a}°</text>`});
   if(!small)g+=`<text class="m" x="${x(43)}" y="${by+bh+19}" text-anchor="middle">迎角 α</text>`;
   s.innerHTML=g};
 const ra=new ResizeObserver(draw);ra.observe(s);
@@ -1237,11 +1240,11 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
 
 /* ---------- live angle-of-attack readout under the Clark-Y videos ---------- */
-const REG=[[0,15,'付着流れ',.14],[15,17,'後縁剥離',.3],[17,21,'渦放出',.45],[21,26,'失速',.7],[26,61,'深い失速',1]];
+const REG=[[0,15,'付着流れ',.14],[15,17,'後縁剥離',.3],[17,21,'後縁からの渦放出',.45],[21,26,'前縁剥離',.6],[26,28,'前縁からの渦放出',.8],[28,61,'完全失速',1]];
 document.querySelectorAll('video[data-rate]').forEach(v=>{
   const rate=+v.dataset.rate,amax=+v.dataset.max,reg=!!v.dataset.reg;
   const ab=document.createElement('div');ab.className='ab';
-  const ticks=reg?[0,15,21,26,60]:[0,15,30,45,60];
+  const ticks=reg?[0,15,21,28,60]:[0,15,30,45,60];
   ab.innerHTML=`<div class="ar"><span class="av">α = 0.0°</span>${reg?'<span class="ag">付着流れ</span>':''}<span class="an">動画のフレームから読み取ったα · バーをドラッグして移動</span></div><div class="at" role="slider" tabindex="0" aria-label="迎角" aria-valuemin="0" aria-valuemax="${amax}" aria-valuenow="0">${reg?REG.map(r=>`<i style="left:${r[0]/amax*100}%;width:${(Math.min(r[1],amax)-r[0])/amax*100}%;background:color-mix(in srgb, var(--acc) ${r[3]*100}%, var(--bg))"></i>`).join(''):''}<u></u><b></b></div><div class="ax">${ticks.map((t,i)=>`<span class="${i&&i<ticks.length-1&&reg?'o':''}" style="left:${t/amax*100}%">${t}°</span>`).join('')}</div>`;
   v.after(ab);
   const av=ab.querySelector('.av'),ag=ab.querySelector('.ag'),bar=ab.querySelector('.at'),mk=bar.querySelector('b'),fill=bar.querySelector('u');

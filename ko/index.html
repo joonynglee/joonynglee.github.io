@@ -249,7 +249,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <h3><a class="tl" href="#clark-y">Clark-Y 익형의 실속 과정 해석</a></h3>
       <p>격자를 직접 생성하고, Clark-Y 익형을 0°에서 60°까지 피칭시키는 회전 격자 CFD 해석을 수행했습니다. 부착 유동부터 깊은 실속(deep stall)까지 전 과정을 한 번의 해석으로 추적했습니다.</p>
       <div class="spec">
-        <div><b>≈ 21°</b><span>실속각 (피치업 중)</span></div>
+        <div><b>≈ 28°</b><span>완전 실속 (피치업 중)</span></div>
         <div><b>해석 1회</b><span>고정 받음각 해석 5회를 대체</span></div>
         <div><b>12,638</b><span>IGA 요소, 24-zone 격자</span></div>
       </div>
@@ -557,15 +557,15 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
       <div class="body">
         <figure class="big pic"><img src="../img/clark-y-deep-stall.jpg" alt="깊은 실속 상태의 Clark-Y 익형 주위 속도장"><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="색 범례: 속도 0–167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt">깊은 실속 상태의 속도 크기: 피칭하는 익형에서 큰 와류가 떨어져 나와 하류로 흘러갑니다. 중간 발표에 사용한 ParaView 결과입니다.</figcaption></figure>
         <div class="big"><div class="fig" id="regime"><svg id="af"></svg></div><p class="capt">받음각에 따른 유동 영역 구분입니다. 동적 실속 기준 각도이며(무차원 피칭률 k ≈ 0.021), 익형은 표준 Clark-Y 좌표로 그렸습니다.</p></div>
-        <p>격자를 직접 만들고, 0°에서 60°까지 연속으로 피칭하는 Clark-Y 익형 주위의 2D 비압축성 유동을 해석했습니다. 회전하는 내부 격자를 슬립 인터페이스로 고정 외부 격자와 연결해, 계획했던 고정 받음각 해석 5회를 1회로 대체했습니다. 이 피치업 해석에서는 받음각 약 21°에서 박리가 앞전까지 진행해 실속이 나타났습니다.</p>
+        <p>격자를 직접 만들고, 0°에서 60°까지 연속으로 피칭하는 Clark-Y 익형 주위의 2D 비압축성 유동을 해석했습니다. 회전하는 내부 격자를 슬립 인터페이스로 고정 외부 격자와 연결해, 계획했던 고정 받음각 해석 5회를 1회로 대체했습니다. 이 피치업 해석에서는 받음각 약 28°에서 양력이 급감하며 완전 실속(full stall)이 나타났습니다.</p>
         <div class="kn">
-          <div><b class="num">≈ 21°</b><span>피치업 중 실속</span></div>
-          <div><b class="num">≈ 15° / 26°</b><span>박리 시작 / 깊은 실속</span></div>
+          <div><b class="num">15.4</b><span>최대 L/D (α ≈ 7.5°)</span></div>
+          <div><b class="num">≈ 15° / 28°</b><span>실속 시작 / 완전 실속</span></div>
           <div><b class="num">해석 1회</b><span>계획했던 고정 받음각 해석 5회를 대체</span></div>
           <div><b class="num">12,638</b><span>IGA 요소, 제어점 14,110개</span></div>
         </div>
         <h2>배경</h2>
-        <p>Clark-Y는 개인 태양광 UAV를 설계하면서 알게 된 익형으로, 아랫면이 평평해서 만들기 쉽습니다. 순항부터 실속을 한참 넘는 받음각까지 이 익형이 어떻게 거동하는지 보고, 최종적으로 α에 따른 C<sub>L</sub>, C<sub>D</sub>, L/D를 얻는 것이 목표였습니다.</p>
+        <p>Clark-Y는 개인 태양광 UAV를 설계하면서 알게 된 익형으로, 아랫면이 평평해서 만들기 쉽습니다. 순항부터 실속을 한참 넘는 받음각까지 이 익형이 어떻게 거동하는지 보고, α에 따른 C<sub>L</sub>, C<sub>D</sub>, L/D를 구하는 것이 목표였습니다.</p>
         <h2>방법</h2>
         <ol>
           <li>Pointwise로 원형 회전 영역, 블런트 뒷전, 후류 블록 2개를 갖춘 24-zone 정렬 격자를 만들었습니다.</li>
@@ -584,10 +584,13 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <h2>결과</h2>
         <ul>
           <li>α ≤ 11.5°: 부착 유동</li>
-          <li>α ≈ 15°: 뒷전 근처에서 박리 시작</li>
-          <li>α ≈ 21°: 박리가 앞전까지 도달하며 실속</li>
-          <li>α ≥ 26°: 앞전의 큰 와류를 동반한 깊은 실속(deep stall)</li>
+          <li>α ≈ 15°: 뒷전 근처에서 박리 시작 (실속 시작)</li>
+          <li>α ≈ 17–18°: 뒷전에서 와류 방출</li>
+          <li>α ≈ 21°: 박리가 앞전까지 도달</li>
+          <li>α ≈ 26°: 앞전에서 큰 와류 방출</li>
+          <li>α ≈ 28°: 양력 급감, C<sub>L</sub> 2.70 → 0.89 (완전 실속)</li>
         </ul>
+        <p>익형 표면의 힘으로 구한 C<sub>L</sub>은 α ≈ 15°까지 선형으로 증가하고, 급감 직전 2.70까지 올라갑니다. 최대 L/D는 α ≈ 7.5°에서 약 15.4이며, α ≥ 45°에서는 C<sub>D</sub>가 C<sub>L</sub>보다 커집니다.</p>
         <figure class="big pic vid"><video data-rate="1.8" data-max="60" data-reg="1" src="../img/clark-y-velocity.mp4" poster="../img/clark-y-velocity-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 속도장"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-velocity.png" alt="색 범례: 속도 0–167.5 m/s" width="631" height="170" loading="lazy"></div><figcaption class="capt"><b>속도장, 0° → 60°</b> 영상 아래 라벨에 각도별 유동 영역이 표시됩니다.</figcaption></figure>
         <figure class="big pic vid"><video data-rate="1.8" data-max="60" data-reg="1" src="../img/clark-y-pressure.mp4" poster="../img/clark-y-pressure-poster.jpg" controls muted playsinline preload="metadata" aria-label="0°에서 60°까지 전체 피치업 구간의 압력장"></video><div class="leg"><img class="lg" src="../img/clark-y-legend-pressure.png" alt="색 범례: 압력 −30.9–4.4 kPa" width="669" height="164" loading="lazy"></div><figcaption class="capt"><b>압력장 (같은 해석)</b> 와류 중심은 고리 모양의 저압 점으로 나타나며, 받음각이 커질수록 익형에서 떨어져 하류로 이동합니다.</figcaption></figure>
         <p>주의할 점이 두 가지 있습니다. 익형이 k ≈ 0.021로 피치업하므로 정적 풍동 시험보다 실속이 늦게 나타날 수 있습니다. 또 점성계수 차이 때문에 이 해석은 비행 조건(약 3.9 × 10⁶)이 아니라 Re ≈ 7.8 × 10⁸에 해당합니다. 이 각도들은 아직 풍동 데이터와 비교하지 않았습니다.</p>
@@ -597,7 +600,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
           <li>시간 간격 0.01에서 CFL 조건 위반 → 0.005로 절반 축소</li>
         </ul>
         <h2>교훈과 다음 단계</h2>
-        <p>입력 파일을 실제 비행 조건과 대조해, 유동장 그림만으로는 드러나지 않았을 점성계수 설정 오류를 찾아냈습니다. 다음으로는 공력 이력에서 C<sub>L</sub>, C<sub>D</sub>, L/D를 추출하고, 벽면 근처 해상도(y+)를 확인한 뒤 공개된 풍동 데이터와 비교할 계획입니다.</p>
+        <p>입력 파일을 실제 비행 조건과 대조해, 유동장 그림만으로는 드러나지 않았을 점성계수 설정 오류를 찾아냈습니다. 다음으로는 벽면 근처 해상도(y+)를 확인하고, C<sub>L</sub>, C<sub>D</sub>를 공개된 풍동 데이터와 비교할 계획입니다.</p>
       </div>
       <aside class="facts"><dl>
         <div><dt>기간</dt><dd>2026.09 – 진행 중</dd></div>
@@ -605,7 +608,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
         <div><dt>팀</dt><dd>개인 (지도: Thejaka Jayasinghe)</dd></div>
         <div><dt>담당</dt><dd>격자 생성, 전처리, 솔버 설정, 해석, 분석</dd></div>
         <div><dt>도구</dt><dd>Pointwise, 연구실 자체 IGA 유동 솔버, ParaView, 리눅스 클러스터</dd></div>
-        <div><dt>진행 상황</dt><dd>1단계(유동 가시화) 완료, 공력 계수 분석 진행 중</dd></div>
+        <div><dt>진행 상황</dt><dd>유동 가시화 및 공력 계수(C<sub>L</sub>, C<sub>D</sub>, L/D) 분석 완료</dd></div>
         <div><dt>기술</dt><dd>CFD, 이동 격자 해석 (ST-SI), 아이소지오메트릭 해석</dd></div>
       </dl></aside>
     </div>
@@ -936,7 +939,7 @@ ul.ql b{font-weight:600;color:var(--ink);display:inline}
     <div class="top"><img src="../img/portrait.jpg" alt="" width="120" height="120"><div><h1>한눈에 보는 프로필</h1><ul class="ql"><li><b>현재:</b> 와세다대학교 기계공학과 3학년 (부전공: 응용역학 및 항공우주공학)</li><li><b>졸업 예정:</b> 2028년 9월</li><li><b>희망 분야:</b> 기계·항공우주 R&amp;D 인턴십</li><li><b>관심 분야:</b> 하드웨어(설계·제작·시험)와 시뮬레이션(CFD·CAE), 소형 태양광 UAV 제작 준비 중</li></ul></div></div>
     <div class="grid">
       <div><h2>강점</h2><ul><li>타키자와 켄지 교수 연구실(<a href="https://www.jp.tafsm.org/en/" target="_blank" rel="noopener">T★AFSM</a>)에서 연구용 CFD 수행: Pointwise 격자 생성, IGA 전처리, 클러스터 계산, ParaView 후처리</li><li>Clark-Y 해석에서 벽면 근처 격자 해상도 부족, CFL 조건 위반, 점성계수 200배 설정 오류를 발견</li><li>하드웨어와 코드: 배선·납땜한 논리 게이트 로봇, Arduino 약 디스펜서(제작 중), MATLAB 궤적 계획, Fusion 360 도면</li><li>한국어(모국어), 영어(원어민 수준, TOEFL 112), 일본어(업무상 기본적인 의사소통 가능). 독일어는 기초 단계로 학습 중</li></ul></div>
-      <div><h2>대표 프로젝트</h2><ul><li><a href="#clark-y">Clark-Y 실속 해석</a>: 0°→60° 회전 격자 해석 1회, 약 21°에서 실속</li><li><a href="#pill-dispenser">스마트 약 디스펜서</a>: Arduino 기반 설계, 시뮬레이션으로 광학 센서 배치를 개선한 뒤 출력 (제작 중)</li><li><a href="#orifice-venturi">오리피스 vs. 벤투리</a>: 연구실 첫 CFD 과제, LaTeX + Python으로 보고서 작성</li><li><a href="#counter-drone">대드론 제안서</a>: 사단장상(노력상), 23개 출품작 중 4위</li><li><a href="#lf-robot">논리 게이트 로봇</a>: 3바퀴 29초, 8명 중 3위</li><li><a href="#scara">SCARA 궤적 계획</a>: 가속도까지 연속인 MATLAB 관절 공간 궤적</li></ul></div>
+      <div><h2>대표 프로젝트</h2><ul><li><a href="#clark-y">Clark-Y 실속 해석</a>: 0°→60° 회전 격자 해석 1회, 최대 L/D ≈ 15.4, 약 28°에서 완전 실속</li><li><a href="#pill-dispenser">스마트 약 디스펜서</a>: Arduino 기반 설계, 시뮬레이션으로 광학 센서 배치를 개선한 뒤 출력 (제작 중)</li><li><a href="#orifice-venturi">오리피스 vs. 벤투리</a>: 연구실 첫 CFD 과제, LaTeX + Python으로 보고서 작성</li><li><a href="#counter-drone">대드론 제안서</a>: 사단장상(노력상), 23개 출품작 중 4위</li><li><a href="#lf-robot">논리 게이트 로봇</a>: 3바퀴 29초, 8명 중 3위</li><li><a href="#scara">SCARA 궤적 계획</a>: 가속도까지 연속인 MATLAB 관절 공간 궤적</li></ul></div>
       <div><h2>공학 밖에서</h2><ul><li>축구: 와세다 한인 축구부 AKAONI에서 LW / LAM, 메시 팬</li><li>밴드 동아리 부회장 겸 드러머</li><li>2025년부터 3개 국어로 수학·과학 과외</li></ul></div>
       <div><h2>자격·수료</h2><ul><li>TU Delft 항공공학 수료증, 87%</li><li>IB 디플로마 40/45</li></ul></div>
     </div>
@@ -1094,7 +1097,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- Clark-Y outline (standard coordinates, % chord) ---------- */
 const pts=[[0,3.5],[1.25,5.45],[2.5,6.5],[5,7.9],[7.5,8.85],[10,9.6],[15,10.69],[20,11.36],[30,11.7],[40,11.4],[50,10.52],[60,9.15],[70,7.35],[80,5.22],[90,2.8],[95,1.49],[100,.12],[100,0],[80,0],[60,0],[40,0],[30,0],[20,.03],[15,.15],[10,.42],[7.5,.63],[5,.93],[2.5,1.47],[1.25,1.93]].map(([x,y])=>[x/100,y/100]);
 const foil=(cx,cy,c,a)=>{const r=a*Math.PI/180,co=Math.cos(r),si=Math.sin(r);return pts.map(([x,y],k)=>{const dx=x-.25;return (k?'L':'M')+(cx+(dx*co+y*si)*c).toFixed(1)+' '+(cy-(-dx*si+y*co)*c).toFixed(1)}).join('')+'Z'};
-const bands=[[0,15,.14],[15,21,.38],[21,26,.68],[26,61,1]];
+const bands=[[0,15,.14],[15,21,.38],[21,28,.68],[28,61,1]];
 const mixv=(a,base,acc)=>{const b=bands.find(b=>a>=b[0]&&a<b[1]);return `color-mix(in srgb, ${acc} ${Math.round(b[2]*100)}%, ${base})`};
 const amix=a=>mixv(a,'var(--bg)','var(--aa)');
 const arrow=(x1,y,x2)=>`<path d="M${x1} ${y}H${x2}m-7 -5l7 5l-7 5" fill="none" stroke="var(--am)" stroke-width="1.5"/>`;
@@ -1199,7 +1202,7 @@ document.getElementById('ap').addEventListener('click',()=>setA(2));
 
 /* ---------- Clark-Y regime figure on the project page ---------- */
 const s=document.getElementById('af');
-const cols=[{a:0,t:'부착 유동'},{a:15,t:'박리 시작'},{a:21,t:'실속'},{a:26,t:'깊은 실속'},{a:60,t:'스윕 종료'}];
+const cols=[{a:0,t:'부착 유동'},{a:15,t:'실속 시작'},{a:21,t:'앞전 박리'},{a:28,t:'완전 실속'},{a:60,t:'스윕 종료'}];
 const draw=()=>{
   const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const small=W<520,cw=W/cols.length,c=Math.min(cw*.72,130,(H-150)/.96);
@@ -1212,7 +1215,7 @@ const draw=()=>{
     g+=`<path d="${foil(cx,cy,c,o.a)}" fill="${fa(o.a)}" stroke="var(--ink)" stroke-width="1.2"/><text class="b" x="${cx}" y="${ly}" text-anchor="middle">${o.a}°</text>`;
     if(!small)g+=`<text class="m" x="${cx}" y="${ly+19}" text-anchor="middle">${o.t}</text>`;
     g+=`<line x1="${cx}" y1="${small?ly+8:ly+28}" x2="${x(o.a)}" y2="${by-3}" stroke="var(--mute)"/>`});
-  [0,15,21,26,60].forEach(a=>{g+=`<text class="m" x="${x(a)}" y="${by+bh+19}" text-anchor="middle">${a}°</text>`});
+  [0,15,21,28,60].forEach(a=>{g+=`<text class="m" x="${x(a)}" y="${by+bh+19}" text-anchor="middle">${a}°</text>`});
   if(!small)g+=`<text class="m" x="${x(43)}" y="${by+bh+19}" text-anchor="middle">받음각 α</text>`;
   s.innerHTML=g};
 const ra=new ResizeObserver(draw);ra.observe(s);
@@ -1235,11 +1238,11 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
 
 /* ---------- live angle-of-attack readout under the Clark-Y videos ---------- */
-const REG=[[0,15,'부착 유동',.14],[15,17,'뒷전 박리',.3],[17,21,'와류 방출',.45],[21,26,'실속',.7],[26,61,'깊은 실속',1]];
+const REG=[[0,15,'부착 유동',.14],[15,17,'뒷전 박리',.3],[17,21,'뒷전 와류 방출',.45],[21,26,'앞전 박리',.6],[26,28,'앞전 와류 방출',.8],[28,61,'완전 실속',1]];
 document.querySelectorAll('video[data-rate]').forEach(v=>{
   const rate=+v.dataset.rate,amax=+v.dataset.max,reg=!!v.dataset.reg;
   const ab=document.createElement('div');ab.className='ab';
-  const ticks=reg?[0,15,21,26,60]:[0,15,30,45,60];
+  const ticks=reg?[0,15,21,28,60]:[0,15,30,45,60];
   ab.innerHTML=`<div class="ar"><span class="av">α = 0.0°</span>${reg?'<span class="ag">부착 유동</span>':''}<span class="an">영상 프레임에서 읽은 α · 막대를 드래그해 탐색</span></div><div class="at" role="slider" tabindex="0" aria-label="받음각" aria-valuemin="0" aria-valuemax="${amax}" aria-valuenow="0">${reg?REG.map(r=>`<i style="left:${r[0]/amax*100}%;width:${(Math.min(r[1],amax)-r[0])/amax*100}%;background:color-mix(in srgb, var(--acc) ${r[3]*100}%, var(--bg))"></i>`).join(''):''}<u></u><b></b></div><div class="ax">${ticks.map((t,i)=>`<span class="${i&&i<ticks.length-1&&reg?'o':''}" style="left:${t/amax*100}%">${t}°</span>`).join('')}</div>`;
   v.after(ab);
   const av=ab.querySelector('.av'),ag=ab.querySelector('.ag'),bar=ab.querySelector('.at'),mk=bar.querySelector('b'),fill=bar.querySelector('u');
